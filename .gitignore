@@ -10,3 +10,7 @@
 *.keystore
 *.p12
 *.pem
+
+__pycache__/
+*.pyc
+.venv/
