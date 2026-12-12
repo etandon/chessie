@@ -19,6 +19,7 @@ val BoardDark = Color(0xFF8FBF7F)
 val WhitePiece = Color(0xFFFFF9EC)
 
 val LocalReducedMotion = staticCompositionLocalOf { false }
+val LocalHighContrast = staticCompositionLocalOf { false }
 
 private val ChessieColors = lightColorScheme(
     primary = Grass,

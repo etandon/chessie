@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -52,6 +55,8 @@ import com.chessie.app.ui.theme.Cream
 import com.chessie.app.ui.theme.Grass
 import com.chessie.app.ui.theme.Sunny
 import com.chessie.app.ui.theme.Warm
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 fun HomeScreen(
@@ -68,6 +73,7 @@ fun HomeScreen(
     onStickers: () -> Unit,
 ) {
     var showReset by remember { mutableStateOf(false) }
+    var showGate by remember { mutableStateOf(false) }
     val checkSolved = packs.firstOrNull { it.id == "check" }
         ?.puzzles?.count { (progress.completed[it.id] ?: 0) > 0 } ?: 0
     val mateLocked = checkSolved < 5
@@ -104,7 +110,7 @@ fun HomeScreen(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .clickable(interactionSource = settingsInteraction, indication = null, onClick = onSettings)
+                    .clickable(interactionSource = settingsInteraction, indication = null) { showGate = true }
                     .testTag("settings-button")
                     .semantics { contentDescription = "Settings for grown-ups" },
                 contentAlignment = Alignment.Center,
@@ -240,6 +246,42 @@ fun HomeScreen(
             fontSize = if (nextPackId == null) 22 else 30,
             containerColor = Grass,
             contentColor = Cocoa,
+        )
+    }
+
+    if (showGate) {
+        val holdScope = rememberCoroutineScope()
+        AlertDialog(
+            onDismissRequest = { showGate = false },
+            containerColor = Cream,
+            title = { Text("For grown-ups", color = Cocoa, fontWeight = FontWeight.Bold) },
+            text = { Text("Hold the button for 2 seconds to open settings.", color = Cocoa.copy(alpha = 0.8f)) },
+            confirmButton = {
+                Box(
+                    modifier = Modifier
+                        .height(52.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Sunny)
+                        .pointerInput(Unit) {
+                            detectTapGestures(onPress = {
+                                val job = holdScope.launch {
+                                    delay(1600)
+                                    showGate = false
+                                    onSettings()
+                                }
+                                tryAwaitRelease()
+                                job.cancel()
+                            })
+                        }
+                        .testTag("parent-gate-hold"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("Hold to open", color = Cocoa, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showGate = false }) { Text("Cancel", color = Cocoa) }
+            },
         )
     }
 

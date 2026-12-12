@@ -44,6 +44,7 @@ import com.chessie.app.ui.screens.SettingsScreen
 import com.chessie.app.ui.screens.StickerBookScreen
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
+import com.chessie.app.ui.theme.LocalHighContrast
 import com.chessie.app.ui.theme.LocalReducedMotion
 import java.time.LocalDate
 
@@ -175,7 +176,10 @@ fun ChessieApp() {
         }
     }
 
-    CompositionLocalProvider(LocalReducedMotion provides progress.reducedMotion) {
+    CompositionLocalProvider(
+        LocalReducedMotion provides progress.reducedMotion,
+        LocalHighContrast provides progress.highContrast,
+    ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -260,10 +264,12 @@ fun ChessieApp() {
             Screen.Settings -> {
                 SettingsScreen(
                     progress = progress,
+                    packs = homePacks,
                     audio = audio,
                     onSound = { progress = progressStore.setSound(it) },
                     onVoice = { progress = progressStore.setVoice(it) },
                     onMotion = { progress = progressStore.setReducedMotion(it) },
+                    onContrast = { progress = progressStore.setHighContrast(it) },
                     onReset = {
                         progress = progressStore.reset()
                         screen = Screen.Home

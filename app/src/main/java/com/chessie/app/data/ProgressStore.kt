@@ -6,6 +6,7 @@ data class ProgressSnapshot(
     val sound: Boolean = true,
     val voice: Boolean = true,
     val reducedMotion: Boolean = false,
+    val highContrast: Boolean = false,
     val lastPackId: String? = null,
     val introSeen: Set<String> = emptySet(),
     val streak: Int = 0,
@@ -25,6 +26,8 @@ interface ProgressStore {
     fun setVoice(enabled: Boolean): ProgressSnapshot
 
     fun setReducedMotion(enabled: Boolean): ProgressSnapshot
+
+    fun setHighContrast(enabled: Boolean): ProgressSnapshot
 
     fun recordDailySolve(date: String): ProgressSnapshot
 
@@ -64,6 +67,11 @@ class InMemoryProgressStore(initial: ProgressSnapshot = ProgressSnapshot()) : Pr
         return state
     }
 
+    override fun setHighContrast(enabled: Boolean): ProgressSnapshot {
+        state = state.copy(highContrast = enabled)
+        return state
+    }
+
     override fun recordDailySolve(date: String): ProgressSnapshot {
         if (state.lastDaily == date) return state
         val yesterday = runCatching { java.time.LocalDate.parse(date).minusDays(1).toString() }.getOrNull()
@@ -92,6 +100,7 @@ class InMemoryProgressStore(initial: ProgressSnapshot = ProgressSnapshot()) : Pr
             sound = state.sound,
             voice = state.voice,
             reducedMotion = state.reducedMotion,
+            highContrast = state.highContrast,
         )
         return state
     }
@@ -135,6 +144,12 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         return next
     }
 
+    override fun setHighContrast(enabled: Boolean): ProgressSnapshot {
+        val next = snapshot().copy(highContrast = enabled)
+        save(next)
+        return next
+    }
+
     override fun recordDailySolve(date: String): ProgressSnapshot {
         val current = snapshot()
         if (current.lastDaily == date) return current
@@ -169,6 +184,7 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             sound = current.sound,
             voice = current.voice,
             reducedMotion = current.reducedMotion,
+            highContrast = current.highContrast,
         )
         save(next)
         return next
@@ -190,6 +206,7 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             .put("settings", org.json.JSONObject().put("sound", snapshot.sound).put("voice", snapshot.voice))
             .put("lastPack", snapshot.lastPackId ?: "")
             .put("reducedMotion", snapshot.reducedMotion)
+            .put("highContrast", snapshot.highContrast)
             .put("introSeen", org.json.JSONArray(snapshot.introSeen.toList()))
             .put("streak", snapshot.streak)
             .put("lastDaily", snapshot.lastDaily ?: "")
@@ -213,6 +230,7 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         val sound = settings?.optBoolean("sound", true) ?: true
         val voice = settings?.optBoolean("voice", true) ?: true
         val reducedMotion = root.optBoolean("reducedMotion", false)
+        val highContrast = root.optBoolean("highContrast", false)
         val streak = root.optInt("streak", 0)
         val lastDaily = root.optString("lastDaily").takeIf { it.isNotBlank() }
         val dailyDates = LinkedHashSet<String>()
@@ -236,6 +254,7 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             sound = sound,
             voice = voice,
             reducedMotion = reducedMotion,
+            highContrast = highContrast,
             lastPackId = lastPack,
             introSeen = introSeen,
             streak = streak,

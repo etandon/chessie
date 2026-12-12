@@ -43,6 +43,7 @@ import com.chessie.app.ui.theme.Berry
 import com.chessie.app.ui.theme.BoardDark
 import com.chessie.app.ui.theme.BoardLight
 import com.chessie.app.ui.theme.Cocoa
+import com.chessie.app.ui.theme.LocalHighContrast
 import com.chessie.app.ui.theme.LocalReducedMotion
 import com.chessie.app.ui.theme.Sky
 import com.chessie.app.ui.theme.Sunny
@@ -67,6 +68,9 @@ fun ChessBoard(
 ) {
     val density = LocalDensity.current
     val reduced = LocalReducedMotion.current
+    val highContrast = LocalHighContrast.current
+    val lightSquare = if (highContrast) androidx.compose.ui.graphics.Color(0xFFFFF6DC) else BoardLight
+    val darkSquare = if (highContrast) androidx.compose.ui.graphics.Color(0xFF3F6B3A) else BoardDark
     val shake = remember { Animatable(0f) }
     LaunchedEffect(wobbleId) {
         if (wobbleId > 0 && !reduced) {
@@ -116,7 +120,7 @@ fun ChessBoard(
                 for (file in 0..7) {
                     val dark = (file + rank) % 2 == 0
                     drawRect(
-                        color = if (dark) BoardDark else BoardLight,
+                        color = if (dark) darkSquare else lightSquare,
                         topLeft = Offset(file * squareSize, (7 - rank) * squareSize),
                         size = Size(squareSize, squareSize),
                     )

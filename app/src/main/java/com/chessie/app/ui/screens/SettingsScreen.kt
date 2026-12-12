@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Switch
@@ -36,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
 import com.chessie.app.data.ProgressSnapshot
+import com.chessie.app.puzzles.PuzzlePack
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
 import com.chessie.app.ui.theme.Grass
@@ -45,16 +48,22 @@ import androidx.compose.material3.AlertDialog
 @Composable
 fun SettingsScreen(
     progress: ProgressSnapshot,
+    packs: List<PuzzlePack>,
     audio: ChessieAudio,
     onSound: (Boolean) -> Unit,
     onVoice: (Boolean) -> Unit,
     onMotion: (Boolean) -> Unit,
+    onContrast: (Boolean) -> Unit,
     onReset: () -> Unit,
     onBack: () -> Unit,
 ) {
     var showReset by remember { mutableStateOf(false) }
     Column(
-        modifier = Modifier.fillMaxSize().background(Cream).padding(horizontal = 18.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Cream)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 18.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().height(64.dp),
@@ -80,6 +89,28 @@ fun SettingsScreen(
             fontSize = 13.sp,
             lineHeight = 18.sp,
         )
+        Spacer(Modifier.height(14.dp))
+        Text("Progress", color = Cocoa, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatTile("⭐", "${progress.stars}", "stars", Modifier.weight(1f))
+            StatTile("🧩", "${progress.completed.size}", "puzzles", Modifier.weight(1f))
+            StatTile("🔥", "${progress.streak}", "day streak", Modifier.weight(1f))
+            StatTile("🏅", "${progress.stickers.size}/12", "stickers", Modifier.weight(1f))
+        }
+        Spacer(Modifier.height(8.dp))
+        for (pack in packs) {
+            val solved = pack.puzzles.count { (progress.completed[it.id] ?: 0) > 0 }
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(pack.emoji, fontSize = 13.sp)
+                Spacer(Modifier.width(6.dp))
+                Text(pack.title, color = Cocoa.copy(alpha = 0.78f), fontSize = 12.sp, modifier = Modifier.weight(1f))
+                Text("$solved/${pack.puzzles.size}", color = Cocoa.copy(alpha = 0.7f), fontSize = 12.sp)
+            }
+        }
         Spacer(Modifier.height(18.dp))
         SettingRow(
             title = "Sound effects",
@@ -102,6 +133,13 @@ fun SettingsScreen(
             tag = "settings-motion",
             onChecked = onMotion,
         )
+        SettingRow(
+            title = "High-contrast board",
+            detail = "Darker squares and stronger outlines",
+            checked = progress.highContrast,
+            tag = "settings-contrast",
+            onChecked = onContrast,
+        )
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             TextButton(
@@ -118,7 +156,7 @@ fun SettingsScreen(
             onClick = { showReset = true },
             modifier = Modifier.testTag("settings-reset"),
         ) { Text("Start the adventure over", color = Cocoa.copy(alpha = 0.7f)) }
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(16.dp))
         Text(
             "No ads. No accounts. No internet needed.",
             color = Cocoa.copy(alpha = 0.45f),
@@ -140,6 +178,21 @@ fun SettingsScreen(
                 TextButton(onClick = { showReset = false }) { Text("Keep my stars", color = Cocoa) }
             },
         )
+    }
+}
+
+@Composable
+private fun StatTile(emoji: String, value: String, label: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(Sunny.copy(alpha = 0.16f))
+            .padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(emoji, fontSize = 16.sp)
+        Text(value, color = Cocoa, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(label, color = Cocoa.copy(alpha = 0.65f), fontSize = 9.sp)
     }
 }
 

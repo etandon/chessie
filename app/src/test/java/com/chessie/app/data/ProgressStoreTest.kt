@@ -106,10 +106,14 @@ class ProgressStoreTest {
         assertFalse(store.snapshot().reducedMotion)
         assertTrue(store.setReducedMotion(true).reducedMotion)
         assertTrue(store.snapshot().reducedMotion)
+        assertFalse(store.snapshot().highContrast)
+        assertTrue(store.setHighContrast(true).highContrast)
+        assertTrue(store.snapshot().highContrast)
 
         val reset = store.reset()
         assertEquals(null, reset.lastPackId)
         assertTrue(reset.introSeen.isEmpty())
         assertTrue(reset.reducedMotion)
+        assertTrue(reset.highContrast)
     }
 }
