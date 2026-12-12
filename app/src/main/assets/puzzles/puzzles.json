@@ -1872,6 +1872,255 @@
           "explanation": "The rook traps the king. Checkmate!"
         }
       ]
+    },
+    {
+      "id": "tactics",
+      "title": "Tricky Tricks",
+      "emoji": "\ud83e\udde9",
+      "color": "#A5D6A7",
+      "description": "Hanging pieces, forks, and back-rank mates.",
+      "puzzles": [
+        {
+          "id": "tactic-hanging-1",
+          "kind": "tactic",
+          "fen": "q6k/8/8/8/8/8/8/R5K1 w - - 0 1",
+          "solutions": [
+            "a1a8"
+          ],
+          "instruction": "Take the piece that is not defended!",
+          "hint": "Take the hanging queen!",
+          "difficulty": 1,
+          "explanation": "That piece was hanging. Free material!"
+        },
+        {
+          "id": "tactic-hanging-2",
+          "kind": "tactic",
+          "fen": "7k/8/7q/8/8/8/6K1/2B5 w - - 0 1",
+          "solutions": [
+            "c1h6"
+          ],
+          "instruction": "Take the piece that is not defended!",
+          "hint": "The bishop sees a big piece.",
+          "difficulty": 1,
+          "explanation": "That piece was hanging. Free material!"
+        },
+        {
+          "id": "tactic-hanging-3",
+          "kind": "tactic",
+          "fen": "7k/8/8/3q4/8/2N5/8/K7 w - - 0 1",
+          "solutions": [
+            "c3d5"
+          ],
+          "instruction": "Take the piece that is not defended!",
+          "hint": "The knight can grab the queen.",
+          "difficulty": 1,
+          "explanation": "That piece was hanging. Free material!"
+        },
+        {
+          "id": "tactic-hanging-4",
+          "kind": "tactic",
+          "fen": "7k/8/8/8/8/8/7K/R5r1 w - - 0 1",
+          "solutions": [
+            "a1g1"
+          ],
+          "instruction": "Take the piece that is not defended!",
+          "hint": "Take the checker!",
+          "difficulty": 1,
+          "explanation": "That piece was hanging. Free material!"
+        },
+        {
+          "id": "tactic-hanging-5",
+          "kind": "tactic",
+          "fen": "6k1/8/8/3q4/8/8/8/3R2K1 w - - 0 1",
+          "solutions": [
+            "d1d5"
+          ],
+          "instruction": "Take the piece that is not defended!",
+          "hint": "The rook can take the queen.",
+          "difficulty": 1,
+          "explanation": "That piece was hanging. Free material!"
+        },
+        {
+          "id": "tactic-hanging-6",
+          "kind": "tactic",
+          "fen": "7k/8/8/8/8/8/2q5/1B5K w - - 0 1",
+          "solutions": [
+            "b1c2"
+          ],
+          "instruction": "Take the piece that is not defended!",
+          "hint": "A little bishop, a big snack.",
+          "difficulty": 1,
+          "explanation": "That piece was hanging. Free material!"
+        },
+        {
+          "id": "tactic-fork-1",
+          "kind": "tactic",
+          "fen": "6k1/3q4/8/8/4N3/8/8/7K w - - 0 1",
+          "solutions": [
+            "e4f6"
+          ],
+          "instruction": "Find the fork! One move attacks two pieces.",
+          "hint": "Jump to fork the king and queen.",
+          "difficulty": 2,
+          "explanation": "The forking piece attacks the king and another big piece."
+        },
+        {
+          "id": "tactic-fork-2",
+          "kind": "tactic",
+          "fen": "4q1k1/8/8/8/4N3/8/8/7K w - - 0 1",
+          "solutions": [
+            "e4f6"
+          ],
+          "instruction": "Find the fork! One move attacks two pieces.",
+          "hint": "One jump, two targets.",
+          "difficulty": 2,
+          "explanation": "The forking piece attacks the king and another big piece."
+        },
+        {
+          "id": "tactic-fork-3",
+          "kind": "tactic",
+          "fen": "3r4/8/8/6k1/8/8/8/3Q3K w - - 0 1",
+          "solutions": [
+            "d1d5"
+          ],
+          "instruction": "Find the fork! One move attacks two pieces.",
+          "hint": "Check the king and eye the rook.",
+          "difficulty": 2,
+          "explanation": "The forking piece attacks the king and another big piece."
+        },
+        {
+          "id": "tactic-fork-4",
+          "kind": "tactic",
+          "fen": "4r1k1/8/8/8/4N3/8/8/7K w - - 0 1",
+          "solutions": [
+            "e4f6"
+          ],
+          "instruction": "Find the fork! One move attacks two pieces.",
+          "hint": "The knight can hit both.",
+          "difficulty": 2,
+          "explanation": "The forking piece attacks the king and another big piece."
+        },
+        {
+          "id": "tactic-fork-5",
+          "kind": "tactic",
+          "fen": "4k3/8/8/5q2/2N5/8/8/7K w - - 0 1",
+          "solutions": [
+            "c4d6"
+          ],
+          "instruction": "Find the fork! One move attacks two pieces.",
+          "hint": "Fork the king and queen!",
+          "difficulty": 2,
+          "explanation": "The forking piece attacks the king and another big piece."
+        },
+        {
+          "id": "tactic-fork-6",
+          "kind": "tactic",
+          "fen": "6k1/8/8/3q4/4N3/8/8/K7 w - - 0 1",
+          "solutions": [
+            "e4f6"
+          ],
+          "instruction": "Find the fork! One move attacks two pieces.",
+          "hint": "A royal fork!",
+          "difficulty": 2,
+          "explanation": "The forking piece attacks the king and another big piece."
+        },
+        {
+          "id": "tactic-backrank-1",
+          "kind": "tactic",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+          "solutions": [
+            "e1e8"
+          ],
+          "instruction": "White to move. Find the back-rank mate!",
+          "hint": "The back rank is open!",
+          "difficulty": 3,
+          "explanation": "The rook or queen traps the king on the back rank. Checkmate!"
+        },
+        {
+          "id": "tactic-backrank-2",
+          "kind": "tactic",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+          "solutions": [
+            "d1d8"
+          ],
+          "instruction": "White to move. Find the back-rank mate!",
+          "hint": "Send the queen to the back rank.",
+          "difficulty": 3,
+          "explanation": "The rook or queen traps the king on the back rank. Checkmate!"
+        },
+        {
+          "id": "tactic-backrank-3",
+          "kind": "tactic",
+          "fen": "7k/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+          "solutions": [
+            "e1e8"
+          ],
+          "instruction": "White to move. Find the back-rank mate!",
+          "hint": "Trap the king on the edge.",
+          "difficulty": 3,
+          "explanation": "The rook or queen traps the king on the back rank. Checkmate!"
+        },
+        {
+          "id": "tactic-backrank-4",
+          "kind": "tactic",
+          "fen": "2k5/1ppp4/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+          "solutions": [
+            "e1e8"
+          ],
+          "instruction": "White to move. Find the back-rank mate!",
+          "hint": "The rook loves the eighth rank.",
+          "difficulty": 3,
+          "explanation": "The rook or queen traps the king on the back rank. Checkmate!"
+        },
+        {
+          "id": "tactic-backrank-5",
+          "kind": "tactic",
+          "fen": "7k/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+          "solutions": [
+            "d1d8"
+          ],
+          "instruction": "White to move. Find the back-rank mate!",
+          "hint": "One move, no escape.",
+          "difficulty": 3,
+          "explanation": "The rook or queen traps the king on the back rank. Checkmate!"
+        },
+        {
+          "id": "tactic-backrank-6",
+          "kind": "tactic",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "solutions": [
+            "d1d8"
+          ],
+          "instruction": "White to move. Find the back-rank mate!",
+          "hint": "Finish on the back rank.",
+          "difficulty": 3,
+          "explanation": "The rook or queen traps the king on the back rank. Checkmate!"
+        },
+        {
+          "id": "tactic-backrank-7",
+          "kind": "tactic",
+          "fen": "7k/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+          "solutions": [
+            "d1d8"
+          ],
+          "instruction": "White to move. Find the back-rank mate!",
+          "hint": "Queen to the corner.",
+          "difficulty": 3,
+          "explanation": "The rook or queen traps the king on the back rank. Checkmate!"
+        },
+        {
+          "id": "tactic-backrank-8",
+          "kind": "tactic",
+          "fen": "1k6/ppp2ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+          "solutions": [
+            "e1e8"
+          ],
+          "instruction": "White to move. Find the back-rank mate!",
+          "hint": "The last rank is empty.",
+          "difficulty": 3,
+          "explanation": "The rook or queen traps the king on the back rank. Checkmate!"
+        }
+      ]
     }
   ]
 }

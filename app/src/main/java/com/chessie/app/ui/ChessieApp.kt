@@ -141,7 +141,7 @@ fun ChessieApp() {
     }
 
     fun worldPacks(): List<PuzzlePack> = listOfNotNull(
-        "pawns", "knights", "bishops", "rooks", "queens", "kings", "check", "mate1",
+        "pawns", "knights", "bishops", "rooks", "queens", "kings", "check", "mate1", "tactics",
     ).mapNotNull { displayPack(it) }
 
     fun startNextPuzzle() {
@@ -294,7 +294,7 @@ fun ChessieApp() {
                                 puzzle.id,
                                 stars,
                                 puzzle.kind,
-                                if (puzzle.kind == PuzzleKind.MATE1) puzzle.explanation else null,
+                                if (puzzle.kind == PuzzleKind.MATE1 || puzzle.kind == PuzzleKind.TACTIC) puzzle.explanation else null,
                                 current.isDaily,
                             )
                         },
@@ -330,6 +330,7 @@ fun ChessieApp() {
             val title = when (state.kind) {
                 PuzzleKind.MATE1 -> "Checkmate!"
                 PuzzleKind.CHECK -> "Safe king!"
+                PuzzleKind.TACTIC -> "Tricky trick!"
                 else -> "You did it!"
             }
             CelebrationOverlay(

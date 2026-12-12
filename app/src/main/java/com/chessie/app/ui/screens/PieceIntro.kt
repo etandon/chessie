@@ -116,6 +116,12 @@ fun lessonFor(packId: String): PieceLesson? = when (packId) {
         "Checkmate! The king is in check and has no escape. You win!",
         straightRays() + diagonalRays(),
     )
+    "tactics" -> PieceLesson(
+        "tactics", PieceType.KNIGHT, "Tricky tricks!",
+        "Free piece, fork, or back-rank mate?",
+        "Look for a free piece, a fork, or a back-rank mate!",
+        listOf(sq("c5"), sq("g5"), sq("d6"), sq("f6"), sq("d2"), sq("f2"), sq("c3"), sq("g3")),
+    )
     else -> null
 }
 

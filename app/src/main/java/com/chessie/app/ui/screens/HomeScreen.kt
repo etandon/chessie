@@ -449,5 +449,6 @@ private fun accentFor(packId: String): Color = when (packId) {
     "queens" -> Color(0xFFF7A8C4)
     "kings" -> Color(0xFFF2B880)
     "check" -> Color(0xFF9FD3E8)
+    "tactics" -> Color(0xFFA5D6A7)
     else -> Color(0xFFF7C59F)
 }

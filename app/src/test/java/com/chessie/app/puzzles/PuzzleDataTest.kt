@@ -32,7 +32,7 @@ class PuzzleDataTest {
     @Test
     fun assetLoads() {
         assertEquals(1, repository.version)
-        assertEquals(8, repository.packs.size)
+        assertEquals(9, repository.packs.size)
         assertTrue(repository.loadError == null)
         for (pack in repository.packs) {
             assertTrue(pack.id.isNotBlank())
@@ -45,7 +45,7 @@ class PuzzleDataTest {
 
     @Test
     fun countsMatchQaPlan() {
-        assertEquals(137, repository.allPuzzles.size)
+        assertEquals(157, repository.allPuzzles.size)
         for (packId in listOf("pawns", "knights", "bishops", "rooks", "queens", "kings")) {
             val pack = repository.get(packId)!!
             assertEquals("$packId size", 12, pack.puzzles.size)
@@ -54,6 +54,7 @@ class PuzzleDataTest {
         }
         assertEquals(15, repository.get("check")!!.puzzles.size)
         assertEquals(50, repository.get("mate1")!!.puzzles.size)
+        assertEquals(20, repository.get("tactics")!!.puzzles.size)
         assertNull(repository.get("does-not-exist"))
         assertNull(repository.getPuzzle("does-not-exist"))
     }
@@ -67,6 +68,7 @@ class PuzzleDataTest {
             PuzzleKind.CAPTURE to "capture-",
             PuzzleKind.CHECK to "check-",
             PuzzleKind.MATE1 to "mate-",
+            PuzzleKind.TACTIC to "tactic-",
         )
         for (puzzle in repository.allPuzzles) {
             assertTrue(
@@ -190,6 +192,37 @@ class PuzzleDataTest {
                 .map { it.toUci() }
                 .toSet()
             assertEquals("${puzzle.id} mating move set", allMates, puzzle.solutions.toSet())
+        }
+    }
+
+    @Test
+    fun tacticSolutionsAreLegalAndWinMaterialOrMate() {
+        val tactics = repository.allPuzzles.filter { it.kind == PuzzleKind.TACTIC }
+        assertEquals(20, tactics.size)
+        for (puzzle in tactics) {
+            val position = puzzle.position!!
+            assertFalse("${puzzle.id} starts in check", position.isInCheck(Color.WHITE))
+            assertTrue("${puzzle.id} has no solution", puzzle.solutions.isNotEmpty())
+            for (solution in puzzle.solutions) {
+                val move = position.legalMoves().firstOrNull { it.toUci() == solution }
+                assertNotNull("${puzzle.id}: illegal tactic $solution", move)
+                val beforeTarget = position.pieceAt(move!!.to)
+                val after = position.applyUnchecked(move)
+                when {
+                    puzzle.id.startsWith("tactic-backrank") ->
+                        assertTrue("${puzzle.id}: not mate", after.isCheckmate())
+                    puzzle.id.startsWith("tactic-fork") ->
+                        assertTrue("${puzzle.id}: fork does not check", after.isInCheck(Color.BLACK) || after.isCheckmate())
+                    else -> {
+                        assertNotNull("${puzzle.id}: nothing captured", beforeTarget)
+                        assertEquals(
+                            "${puzzle.id}: target was not replaced by a white piece",
+                            Color.WHITE,
+                            after.pieceAt(move.to)?.color,
+                        )
+                    }
+                }
+            }
         }
     }
 

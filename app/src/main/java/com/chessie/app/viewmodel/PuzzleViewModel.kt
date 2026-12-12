@@ -145,6 +145,7 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
             PuzzleKind.MAZE -> tapMaze(square)
             PuzzleKind.CHECK -> tapChecking(square)
             PuzzleKind.MATE1 -> tapMate(square)
+            PuzzleKind.TACTIC -> tapTactic(square)
         }
     }
 
@@ -184,6 +185,45 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
     private fun tapChecking(square: Square): TapOutcome = tapOneMove(square, requireMate = false)
 
     private fun tapMate(square: Square): TapOutcome = tapOneMove(square, requireMate = true)
+
+    private fun tapTactic(square: Square): TapOutcome {
+        if (selected == square) {
+            selected = null
+            return TapOutcome.DESELECTED
+        }
+        if (selected == null) {
+            if (position.pieceAt(square)?.color == Color.WHITE) {
+                selected = square
+                return TapOutcome.SELECTED
+            }
+            registerMiss()
+            return TapOutcome.MISSED
+        }
+        val from = selected ?: return TapOutcome.IGNORED
+        val move = position.legalMovesFrom(from).firstOrNull { it.to == square }
+        if (move == null) {
+            if (position.pieceAt(square)?.color == Color.WHITE) {
+                selected = square
+                return TapOutcome.SELECTED
+            }
+            registerMiss()
+            return TapOutcome.MISSED
+        }
+        val next = position.applyUnchecked(move)
+        if (move.toUci() !in puzzle.solutions && !next.isCheckmate()) {
+            almostId++
+            if (almostId % 2 == 0) showHint()
+            return TapOutcome.ALMOST
+        }
+        position = next
+        lastMove = from to square
+        selected = null
+        hintSource = null
+        hintDestination = null
+        movesPlayed++
+        solve()
+        return TapOutcome.MOVED
+    }
 
     private fun tapOneMove(square: Square, requireMate: Boolean): TapOutcome {
         if (selected == square) {
@@ -309,6 +349,14 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
         } else if (puzzle.kind == PuzzleKind.CHECK) {
             source = checkKing ?: selected ?: return
             destination = position.legalMovesFrom(source).firstOrNull()?.to ?: return
+            selected = source
+        } else if (puzzle.kind == PuzzleKind.TACTIC) {
+            val solution = puzzle.solutions.firstOrNull()
+            val move = position.legalMoves().firstOrNull { it.toUci() == solution }
+                ?: position.legalMoves().firstOrNull()
+                ?: return
+            source = move.from
+            destination = move.to
             selected = source
         } else {
             source = selected ?: pieceSquare ?: return

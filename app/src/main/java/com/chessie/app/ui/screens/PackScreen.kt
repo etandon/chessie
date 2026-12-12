@@ -111,6 +111,7 @@ fun PackScreen(
             val captures = pack.puzzles.filter { it.kind == PuzzleKind.CAPTURE }
             val checks = pack.puzzles.filter { it.kind == PuzzleKind.CHECK }
             val mates = pack.puzzles.filter { it.kind == PuzzleKind.MATE1 }
+            val tactics = pack.puzzles.filter { it.kind == PuzzleKind.TACTIC }
             if (mazes.isNotEmpty()) add(PackSection("⭐ MAZES", Sky, mazes))
             if (captures.isNotEmpty()) add(PackSection("🎯 CAPTURES", Berry, captures))
             if (checks.isNotEmpty()) add(PackSection("🛡️ SAFE KING", Sky, checks))
@@ -119,6 +120,7 @@ fun PackScreen(
                 val last = first + group.size - 1
                 add(PackSection("🎉 MATES $first–$last", Berry, group))
             }
+            if (tactics.isNotEmpty()) add(PackSection("🧩 TRICKS", Berry, tactics))
         }
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),

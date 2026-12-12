@@ -7,7 +7,8 @@ enum class PuzzleKind(val wireName: String) {
     MAZE("maze"),
     CAPTURE("capture"),
     CHECK("check"),
-    MATE1("mate1");
+    MATE1("mate1"),
+    TACTIC("tactic");
 
     companion object {
         fun fromWire(value: String): PuzzleKind? =
