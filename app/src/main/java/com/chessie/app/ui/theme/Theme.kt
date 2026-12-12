@@ -12,6 +12,11 @@ val Sky = Color(0xFF7BC8F6)
 val Berry = Color(0xFFEF6F6C)
 val Cocoa = Color(0xFF5B3A29)
 
+val Warm = Color(0xFFFFE8B8)
+val BoardLight = Color(0xFFF6E7C8)
+val BoardDark = Color(0xFF8FBF7F)
+val WhitePiece = Color(0xFFFFF9EC)
+
 private val ChessieColors = lightColorScheme(
     primary = Grass,
     onPrimary = Color.White,

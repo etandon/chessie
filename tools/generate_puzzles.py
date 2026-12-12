@@ -9,6 +9,7 @@ Run:
   .context/tmp/venv/bin/python chessie/tools/generate_puzzles.py
 """
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -16,7 +17,10 @@ from pathlib import Path
 import chess
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "app" / "src" / "main" / "assets" / "puzzles" / "puzzles.json"
+OUT = Path(os.environ.get(
+    "CHESSIE_PUZZLE_OUT",
+    ROOT / "app" / "src" / "main" / "assets" / "puzzles" / "puzzles.json",
+))
 random.seed(20261212)
 
 PIECE_NAMES = {
@@ -143,9 +147,9 @@ MAZE_HINTS = {
 MAZE_STARTS = {
     chess.PAWN: ["e2", "a2", "c2", "f2", "b2", "d2", "g2", "h2"],
     chess.KNIGHT: ["b1", "g1", "d4", "e5", "c3", "f3"],
-    chess.BISHOP: ["c1", "f1", "d4", "e3", "c5", "f4"],
-    chess.ROOK: ["a1", "h1", "d4", "b5", "e2", "c6"],
-    chess.QUEEN: ["d1", "d3", "e4", "c4", "b2", "f5"],
+    chess.BISHOP: ["c1", "f1", "d4", "e3", "c5", "f4", "a2"],
+    chess.ROOK: ["a1", "h1", "d4", "b5", "e2", "c6", "c1", "a2"],
+    chess.QUEEN: ["d1", "d3", "e4", "c4", "b2", "f5", "b1"],
     chess.KING: ["e1", "d4", "c3", "f4", "b2", "e5"],
 }
 
