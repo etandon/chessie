@@ -1,0 +1,1829 @@
+{
+  "version": 1,
+  "generatedBy": "python-chess 1.11.2",
+  "packs": [
+    {
+      "id": "pawns",
+      "title": "Pawn Party",
+      "emoji": "\ud83d\udc23",
+      "color": "#FFD166",
+      "description": "Little pawns take their first steps.",
+      "puzzles": [
+        {
+          "id": "maze-pawn-e2-e5",
+          "kind": "maze",
+          "piece": "pawn",
+          "fen": "7k/8/8/8/8/8/4P3/K7 w - - 0 1",
+          "start": "e2",
+          "target": "e5",
+          "maxMoves": 2,
+          "instruction": "Walk the pawn to the star!",
+          "hint": "Pawns walk straight ahead one square. On their first step they can hop two!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-pawn-a2-a5",
+          "kind": "maze",
+          "piece": "pawn",
+          "fen": "7k/8/8/8/8/8/P7/K7 w - - 0 1",
+          "start": "a2",
+          "target": "a5",
+          "maxMoves": 2,
+          "instruction": "Walk the pawn to the star!",
+          "hint": "Pawns walk straight ahead one square. On their first step they can hop two!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-pawn-c2-c5",
+          "kind": "maze",
+          "piece": "pawn",
+          "fen": "7k/8/8/8/8/8/2P5/K7 w - - 0 1",
+          "start": "c2",
+          "target": "c5",
+          "maxMoves": 2,
+          "instruction": "Walk the pawn to the star!",
+          "hint": "Pawns walk straight ahead one square. On their first step they can hop two!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-pawn-f2-f5",
+          "kind": "maze",
+          "piece": "pawn",
+          "fen": "7k/8/8/8/8/8/5P2/K7 w - - 0 1",
+          "start": "f2",
+          "target": "f5",
+          "maxMoves": 2,
+          "instruction": "Walk the pawn to the star!",
+          "hint": "Pawns walk straight ahead one square. On their first step they can hop two!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-pawn-b2-b5",
+          "kind": "maze",
+          "piece": "pawn",
+          "fen": "7k/8/8/8/8/8/1P6/K7 w - - 0 1",
+          "start": "b2",
+          "target": "b5",
+          "maxMoves": 2,
+          "instruction": "Walk the pawn to the star!",
+          "hint": "Pawns walk straight ahead one square. On their first step they can hop two!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-pawn-d2-d5",
+          "kind": "maze",
+          "piece": "pawn",
+          "fen": "7k/8/8/8/8/8/3P4/K7 w - - 0 1",
+          "start": "d2",
+          "target": "d5",
+          "maxMoves": 2,
+          "instruction": "Walk the pawn to the star!",
+          "hint": "Pawns walk straight ahead one square. On their first step they can hop two!",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-pawn-1",
+          "kind": "capture",
+          "piece": "pawn",
+          "fen": "7k/8/2p5/3r1r2/4P3/8/3p4/K7 w - - 0 1",
+          "start": "e4",
+          "targets": [
+            "d5",
+            "f5"
+          ],
+          "instruction": "Tap every piece the pawn can take!",
+          "hint": "Tap the pawn, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-pawn-2",
+          "kind": "capture",
+          "piece": "pawn",
+          "fen": "7k/8/8/3p1p2/4P1p1/8/5p2/K7 w - - 0 1",
+          "start": "e4",
+          "targets": [
+            "d5",
+            "f5"
+          ],
+          "instruction": "Tap every piece the pawn can take!",
+          "hint": "Tap the pawn, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-pawn-3",
+          "kind": "capture",
+          "piece": "pawn",
+          "fen": "7k/2p5/1p6/2r1r3/3P4/8/8/K7 w - - 0 1",
+          "start": "d4",
+          "targets": [
+            "c5",
+            "e5"
+          ],
+          "instruction": "Tap every piece the pawn can take!",
+          "hint": "Tap the pawn, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-pawn-4",
+          "kind": "capture",
+          "piece": "pawn",
+          "fen": "7k/3p4/8/3r1r2/4P3/8/6p1/K7 w - - 0 1",
+          "start": "e4",
+          "targets": [
+            "d5",
+            "f5"
+          ],
+          "instruction": "Tap every piece the pawn can take!",
+          "hint": "Tap the pawn, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-pawn-5",
+          "kind": "capture",
+          "piece": "pawn",
+          "fen": "7k/8/8/4n1np/5Pp1/8/8/K7 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "e5",
+            "g5"
+          ],
+          "instruction": "Tap every piece the pawn can take!",
+          "hint": "Tap the pawn, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-pawn-6",
+          "kind": "capture",
+          "piece": "pawn",
+          "fen": "7k/8/8/1r1r4/2P5/8/p5p1/K7 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "b5",
+            "d5"
+          ],
+          "instruction": "Tap every piece the pawn can take!",
+          "hint": "Tap the pawn, then look at the dots.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "knights",
+      "title": "Jumping Knights",
+      "emoji": "\ud83d\udc34",
+      "color": "#7BC8F6",
+      "description": "Horses love to hop in an L!",
+      "puzzles": [
+        {
+          "id": "maze-knight-b1-d1",
+          "kind": "maze",
+          "piece": "knight",
+          "fen": "7k/8/8/8/8/8/8/KN6 w - - 0 1",
+          "start": "b1",
+          "target": "d1",
+          "maxMoves": 2,
+          "instruction": "Walk the knight to the star!",
+          "hint": "Knights jump in an L: two squares one way, then one square sideways.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-knight-g1-c1",
+          "kind": "maze",
+          "piece": "knight",
+          "fen": "7k/8/8/8/8/8/8/K5N1 w - - 0 1",
+          "start": "g1",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the knight to the star!",
+          "hint": "Knights jump in an L: two squares one way, then one square sideways.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-knight-d4-c1",
+          "kind": "maze",
+          "piece": "knight",
+          "fen": "7k/8/8/8/3N4/8/8/K7 w - - 0 1",
+          "start": "d4",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the knight to the star!",
+          "hint": "Knights jump in an L: two squares one way, then one square sideways.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-knight-e5-c1",
+          "kind": "maze",
+          "piece": "knight",
+          "fen": "7k/8/8/4N3/8/8/8/K7 w - - 0 1",
+          "start": "e5",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the knight to the star!",
+          "hint": "Knights jump in an L: two squares one way, then one square sideways.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-knight-c3-c1",
+          "kind": "maze",
+          "piece": "knight",
+          "fen": "7k/8/8/8/8/2N5/8/K7 w - - 0 1",
+          "start": "c3",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the knight to the star!",
+          "hint": "Knights jump in an L: two squares one way, then one square sideways.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-knight-f3-b1",
+          "kind": "maze",
+          "piece": "knight",
+          "fen": "7k/8/8/8/8/5N2/8/K7 w - - 0 1",
+          "start": "f3",
+          "target": "b1",
+          "maxMoves": 2,
+          "instruction": "Walk the knight to the star!",
+          "hint": "Knights jump in an L: two squares one way, then one square sideways.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-knight-1",
+          "kind": "capture",
+          "piece": "knight",
+          "fen": "7k/8/6p1/8/4pN2/3p3p/3p4/K7 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "d3",
+            "g6",
+            "h3"
+          ],
+          "instruction": "Tap every piece the knight can take!",
+          "hint": "Tap the knight, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-knight-2",
+          "kind": "capture",
+          "piece": "knight",
+          "fen": "7k/8/1n6/4np2/2N5/7p/3n4/K7 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "b6",
+            "d2",
+            "e5"
+          ],
+          "instruction": "Tap every piece the knight can take!",
+          "hint": "Tap the knight, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-knight-3",
+          "kind": "capture",
+          "piece": "knight",
+          "fen": "7k/6p1/3n4/8/2N5/4n3/3n2p1/K7 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "d2",
+            "d6",
+            "e3"
+          ],
+          "instruction": "Tap every piece the knight can take!",
+          "hint": "Tap the knight, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-knight-4",
+          "kind": "capture",
+          "piece": "knight",
+          "fen": "7k/8/p1b1b3/4p3/3N4/8/2b5/K7 w - - 0 1",
+          "start": "d4",
+          "targets": [
+            "c2",
+            "c6",
+            "e6"
+          ],
+          "instruction": "Tap every piece the knight can take!",
+          "hint": "Tap the knight, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-knight-5",
+          "kind": "capture",
+          "piece": "knight",
+          "fen": "7k/8/1r6/8/2N2p2/r7/pr6/K7 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "a3",
+            "b2",
+            "b6"
+          ],
+          "instruction": "Tap every piece the knight can take!",
+          "hint": "Tap the knight, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-knight-6",
+          "kind": "capture",
+          "piece": "knight",
+          "fen": "7k/8/2p1b3/7b/p4N2/7b/8/K7 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "e6",
+            "h3",
+            "h5"
+          ],
+          "instruction": "Tap every piece the knight can take!",
+          "hint": "Tap the knight, then look at the dots.",
+          "difficulty": 2
+        }
+      ]
+    },
+    {
+      "id": "bishops",
+      "title": "Magic Bishops",
+      "emoji": "\ud83c\udfa9",
+      "color": "#B39DDB",
+      "description": "Bishops zoom along the diagonals.",
+      "puzzles": [
+        {
+          "id": "maze-bishop-c1-e1",
+          "kind": "maze",
+          "piece": "bishop",
+          "fen": "7k/8/8/8/8/8/8/K1B5 w - - 0 1",
+          "start": "c1",
+          "target": "e1",
+          "maxMoves": 2,
+          "instruction": "Walk the bishop to the star!",
+          "hint": "Bishops slide diagonally, as far as the path is clear.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-bishop-f1-b1",
+          "kind": "maze",
+          "piece": "bishop",
+          "fen": "7k/8/8/8/8/8/8/K4B2 w - - 0 1",
+          "start": "f1",
+          "target": "b1",
+          "maxMoves": 2,
+          "instruction": "Walk the bishop to the star!",
+          "hint": "Bishops slide diagonally, as far as the path is clear.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-bishop-e3-e1",
+          "kind": "maze",
+          "piece": "bishop",
+          "fen": "7k/8/8/8/8/4B3/8/K7 w - - 0 1",
+          "start": "e3",
+          "target": "e1",
+          "maxMoves": 2,
+          "instruction": "Walk the bishop to the star!",
+          "hint": "Bishops slide diagonally, as far as the path is clear.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-bishop-c5-c1",
+          "kind": "maze",
+          "piece": "bishop",
+          "fen": "7k/8/8/2B5/8/8/8/K7 w - - 0 1",
+          "start": "c5",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the bishop to the star!",
+          "hint": "Bishops slide diagonally, as far as the path is clear.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-bishop-f4-e1",
+          "kind": "maze",
+          "piece": "bishop",
+          "fen": "7k/8/8/8/5B2/8/8/K7 w - - 0 1",
+          "start": "f4",
+          "target": "e1",
+          "maxMoves": 2,
+          "instruction": "Walk the bishop to the star!",
+          "hint": "Bishops slide diagonally, as far as the path is clear.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-bishop-1",
+          "kind": "capture",
+          "piece": "bishop",
+          "fen": "7k/2r5/3rp3/5p2/5B2/8/3r4/K7 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "d2",
+            "d6"
+          ],
+          "instruction": "Tap every piece the bishop can take!",
+          "hint": "Tap the bishop, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-bishop-2",
+          "kind": "capture",
+          "piece": "bishop",
+          "fen": "1r5k/8/8/4r3/1p3B2/1p6/7r/K7 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "e5",
+            "h2"
+          ],
+          "instruction": "Tap every piece the bishop can take!",
+          "hint": "Tap the bishop, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-bishop-3",
+          "kind": "capture",
+          "piece": "bishop",
+          "fen": "r6k/8/2r5/p7/4B3/8/2r1p3/K7 w - - 0 1",
+          "start": "e4",
+          "targets": [
+            "c2",
+            "c6"
+          ],
+          "instruction": "Tap every piece the bishop can take!",
+          "hint": "Tap the bishop, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-bishop-4",
+          "kind": "capture",
+          "piece": "bishop",
+          "fen": "7k/8/1p5p/1r6/2B5/1r6/4r3/K7 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "b3",
+            "b5",
+            "e2"
+          ],
+          "instruction": "Tap every piece the bishop can take!",
+          "hint": "Tap the bishop, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-bishop-5",
+          "kind": "capture",
+          "piece": "bishop",
+          "fen": "r6k/3p4/8/p2r4/4B3/5r2/8/K7 w - - 0 1",
+          "start": "e4",
+          "targets": [
+            "d5",
+            "f3"
+          ],
+          "instruction": "Tap every piece the bishop can take!",
+          "hint": "Tap the bishop, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-bishop-6",
+          "kind": "capture",
+          "piece": "bishop",
+          "fen": "7k/8/6pp/p5p1/5B2/6p1/8/K7 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "g3",
+            "g5"
+          ],
+          "instruction": "Tap every piece the bishop can take!",
+          "hint": "Tap the bishop, then look at the dots.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "rooks",
+      "title": "Castle Rooks",
+      "emoji": "\ud83c\udff0",
+      "color": "#90C7A0",
+      "description": "Rooks roll in straight lines.",
+      "puzzles": [
+        {
+          "id": "maze-rook-d4-b1",
+          "kind": "maze",
+          "piece": "rook",
+          "fen": "7k/8/8/8/3R4/8/8/K7 w - - 0 1",
+          "start": "d4",
+          "target": "b1",
+          "maxMoves": 2,
+          "instruction": "Walk the rook to the star!",
+          "hint": "Rooks slide in straight lines: across or up and down.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-rook-b5-c1",
+          "kind": "maze",
+          "piece": "rook",
+          "fen": "7k/8/8/1R6/8/8/8/K7 w - - 0 1",
+          "start": "b5",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the rook to the star!",
+          "hint": "Rooks slide in straight lines: across or up and down.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-rook-e2-b1",
+          "kind": "maze",
+          "piece": "rook",
+          "fen": "7k/8/8/8/8/8/4R3/K7 w - - 0 1",
+          "start": "e2",
+          "target": "b1",
+          "maxMoves": 2,
+          "instruction": "Walk the rook to the star!",
+          "hint": "Rooks slide in straight lines: across or up and down.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-rook-c6-b1",
+          "kind": "maze",
+          "piece": "rook",
+          "fen": "7k/8/2R5/8/8/8/8/K7 w - - 0 1",
+          "start": "c6",
+          "target": "b1",
+          "maxMoves": 2,
+          "instruction": "Walk the rook to the star!",
+          "hint": "Rooks slide in straight lines: across or up and down.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-rook-1",
+          "kind": "capture",
+          "piece": "rook",
+          "fen": "7k/8/3p4/3pp3/p2R4/8/2p5/K7 w - - 0 1",
+          "start": "d4",
+          "targets": [
+            "a4",
+            "d5"
+          ],
+          "instruction": "Tap every piece the rook can take!",
+          "hint": "Tap the rook, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-rook-2",
+          "kind": "capture",
+          "piece": "rook",
+          "fen": "7k/p7/8/3p2p1/p1pR4/8/8/K7 w - - 0 1",
+          "start": "d4",
+          "targets": [
+            "c4",
+            "d5"
+          ],
+          "instruction": "Tap every piece the rook can take!",
+          "hint": "Tap the rook, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-rook-3",
+          "kind": "capture",
+          "piece": "rook",
+          "fen": "7k/7p/8/3r2p1/3Rr2r/8/8/K7 w - - 0 1",
+          "start": "d4",
+          "targets": [
+            "d5",
+            "e4"
+          ],
+          "instruction": "Tap every piece the rook can take!",
+          "hint": "Tap the rook, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-rook-4",
+          "kind": "capture",
+          "piece": "rook",
+          "fen": "2n4k/2n5/p7/p7/2R3n1/8/8/K7 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "c7",
+            "g4"
+          ],
+          "instruction": "Tap every piece the rook can take!",
+          "hint": "Tap the rook, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-rook-5",
+          "kind": "capture",
+          "piece": "rook",
+          "fen": "4n2k/8/8/8/n3Rn2/2p5/3p4/K7 w - - 0 1",
+          "start": "e4",
+          "targets": [
+            "a4",
+            "e8",
+            "f4"
+          ],
+          "instruction": "Tap every piece the rook can take!",
+          "hint": "Tap the rook, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-rook-6",
+          "kind": "capture",
+          "piece": "rook",
+          "fen": "4n2k/2p5/8/8/1n2Rn2/8/6p1/K7 w - - 0 1",
+          "start": "e4",
+          "targets": [
+            "b4",
+            "e8",
+            "f4"
+          ],
+          "instruction": "Tap every piece the rook can take!",
+          "hint": "Tap the rook, then look at the dots.",
+          "difficulty": 2
+        }
+      ]
+    },
+    {
+      "id": "queens",
+      "title": "Queen's Castle",
+      "emoji": "\ud83d\udc51",
+      "color": "#F7A8C4",
+      "description": "The queen can go almost anywhere!",
+      "puzzles": [
+        {
+          "id": "maze-queen-d1-a2",
+          "kind": "maze",
+          "piece": "queen",
+          "fen": "7k/8/8/8/8/8/8/K2Q4 w - - 0 1",
+          "start": "d1",
+          "target": "a2",
+          "maxMoves": 2,
+          "instruction": "Walk the queen to the star!",
+          "hint": "The queen slides straight or diagonally. She is super fast!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-queen-d3-c1",
+          "kind": "maze",
+          "piece": "queen",
+          "fen": "7k/8/8/8/8/3Q4/8/K7 w - - 0 1",
+          "start": "d3",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the queen to the star!",
+          "hint": "The queen slides straight or diagonally. She is super fast!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-queen-e4-c1",
+          "kind": "maze",
+          "piece": "queen",
+          "fen": "7k/8/8/8/4Q3/8/8/K7 w - - 0 1",
+          "start": "e4",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the queen to the star!",
+          "hint": "The queen slides straight or diagonally. She is super fast!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-queen-c4-b1",
+          "kind": "maze",
+          "piece": "queen",
+          "fen": "7k/8/8/8/2Q5/8/8/K7 w - - 0 1",
+          "start": "c4",
+          "target": "b1",
+          "maxMoves": 2,
+          "instruction": "Walk the queen to the star!",
+          "hint": "The queen slides straight or diagonally. She is super fast!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-queen-f5-c1",
+          "kind": "maze",
+          "piece": "queen",
+          "fen": "7k/8/8/5Q2/8/8/8/K7 w - - 0 1",
+          "start": "f5",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the queen to the star!",
+          "hint": "The queen slides straight or diagonally. She is super fast!",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-queen-1",
+          "kind": "capture",
+          "piece": "queen",
+          "fen": "1n5k/p7/7n/8/4nQ2/p7/8/K7 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "b8",
+            "e4",
+            "h6"
+          ],
+          "instruction": "Tap every piece the queen can take!",
+          "hint": "Tap the queen, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-queen-2",
+          "kind": "capture",
+          "piece": "queen",
+          "fen": "7k/8/6p1/p1b5/2Q5/8/b7/K1b5 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "a2",
+            "c1",
+            "c5"
+          ],
+          "instruction": "Tap every piece the queen can take!",
+          "hint": "Tap the queen, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-queen-3",
+          "kind": "capture",
+          "piece": "queen",
+          "fen": "6bk/8/6p1/8/1bQ5/p7/8/K4b2 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "b4",
+            "f1",
+            "g8"
+          ],
+          "instruction": "Tap every piece the queen can take!",
+          "hint": "Tap the queen, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-queen-4",
+          "kind": "capture",
+          "piece": "queen",
+          "fen": "7k/4p3/8/2b5/1bQ5/p7/2b5/K7 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "b4",
+            "c2",
+            "c5"
+          ],
+          "instruction": "Tap every piece the queen can take!",
+          "hint": "Tap the queen, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-queen-5",
+          "kind": "capture",
+          "piece": "queen",
+          "fen": "7k/8/8/5b1p/4bQ2/2p5/8/K4b2 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "e4",
+            "f1",
+            "f5"
+          ],
+          "instruction": "Tap every piece the queen can take!",
+          "hint": "Tap the queen, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-queen-6",
+          "kind": "capture",
+          "piece": "queen",
+          "fen": "7k/8/8/1b6/2Q5/3bp3/3pb3/K7 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "b5",
+            "d3"
+          ],
+          "instruction": "Tap every piece the queen can take!",
+          "hint": "Tap the queen, then look at the dots.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "kings",
+      "title": "Brave Kings",
+      "emoji": "\ud83e\udd34",
+      "color": "#F2B880",
+      "description": "Kings take one careful step.",
+      "puzzles": [
+        {
+          "id": "maze-king-e1-c1",
+          "kind": "maze",
+          "piece": "king",
+          "fen": "7k/8/8/8/8/8/8/4K3 w - - 0 1",
+          "start": "e1",
+          "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the king to the star!",
+          "hint": "The king takes one small step in any direction.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-king-d4-b2",
+          "kind": "maze",
+          "piece": "king",
+          "fen": "7k/8/8/8/3K4/8/8/8 w - - 0 1",
+          "start": "d4",
+          "target": "b2",
+          "maxMoves": 2,
+          "instruction": "Walk the king to the star!",
+          "hint": "The king takes one small step in any direction.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-king-c3-b1",
+          "kind": "maze",
+          "piece": "king",
+          "fen": "7k/8/8/8/8/2K5/8/8 w - - 0 1",
+          "start": "c3",
+          "target": "b1",
+          "maxMoves": 2,
+          "instruction": "Walk the king to the star!",
+          "hint": "The king takes one small step in any direction.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-king-f4-d2",
+          "kind": "maze",
+          "piece": "king",
+          "fen": "7k/8/8/8/5K2/8/8/8 w - - 0 1",
+          "start": "f4",
+          "target": "d2",
+          "maxMoves": 2,
+          "instruction": "Walk the king to the star!",
+          "hint": "The king takes one small step in any direction.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-king-b2-d1",
+          "kind": "maze",
+          "piece": "king",
+          "fen": "7k/8/8/8/8/8/1K6/8 w - - 0 1",
+          "start": "b2",
+          "target": "d1",
+          "maxMoves": 2,
+          "instruction": "Walk the king to the star!",
+          "hint": "The king takes one small step in any direction.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-king-e5-c3",
+          "kind": "maze",
+          "piece": "king",
+          "fen": "7k/8/8/4K3/8/8/8/8 w - - 0 1",
+          "start": "e5",
+          "target": "c3",
+          "maxMoves": 2,
+          "instruction": "Walk the king to the star!",
+          "hint": "The king takes one small step in any direction.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-king-1",
+          "kind": "capture",
+          "piece": "king",
+          "fen": "7k/8/6p1/4n3/p4K2/4n1n1/8/8 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "e3",
+            "e5",
+            "g3"
+          ],
+          "instruction": "Tap every piece the king can take!",
+          "hint": "Tap the king, then look at the dots.",
+          "difficulty": 2
+        },
+        {
+          "id": "capture-king-2",
+          "kind": "capture",
+          "piece": "king",
+          "fen": "7k/8/2pp4/8/3pK3/4pp2/8/8 w - - 0 1",
+          "start": "e4",
+          "targets": [
+            "d4",
+            "f3"
+          ],
+          "instruction": "Tap every piece the king can take!",
+          "hint": "Tap the king, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-king-3",
+          "kind": "capture",
+          "piece": "king",
+          "fen": "7k/8/8/1p3p2/4pK2/6p1/p7/8 w - - 0 1",
+          "start": "f4",
+          "targets": [
+            "f5",
+            "g3"
+          ],
+          "instruction": "Tap every piece the king can take!",
+          "hint": "Tap the king, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-king-4",
+          "kind": "capture",
+          "piece": "king",
+          "fen": "7k/8/8/p6p/1pKp4/1p6/8/8 w - - 0 1",
+          "start": "c4",
+          "targets": [
+            "b3",
+            "d4"
+          ],
+          "instruction": "Tap every piece the king can take!",
+          "hint": "Tap the king, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-king-5",
+          "kind": "capture",
+          "piece": "king",
+          "fen": "7k/8/8/3p2p1/3K2p1/2p5/8/8 w - - 0 1",
+          "start": "d4",
+          "targets": [
+            "c3",
+            "d5"
+          ],
+          "instruction": "Tap every piece the king can take!",
+          "hint": "Tap the king, then look at the dots.",
+          "difficulty": 1
+        },
+        {
+          "id": "capture-king-6",
+          "kind": "capture",
+          "piece": "king",
+          "fen": "7k/8/1p6/8/2pK4/p1pp4/8/8 w - - 0 1",
+          "start": "d4",
+          "targets": [
+            "c3",
+            "c4"
+          ],
+          "instruction": "Tap every piece the king can take!",
+          "hint": "Tap the king, then look at the dots.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "King in Check",
+      "emoji": "\ud83d\udee1\ufe0f",
+      "color": "#EF9A9A",
+      "description": "Help the king find a safe spot!",
+      "puzzles": [
+        {
+          "id": "check-1",
+          "kind": "check",
+          "fen": "7k/8/8/8/8/8/1K5r/8 w - - 0 1",
+          "solutions": [
+            "b2c3",
+            "b2b3",
+            "b2a3",
+            "b2c1",
+            "b2b1",
+            "b2a1"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-2",
+          "kind": "check",
+          "fen": "7k/8/8/8/8/2K2q2/8/8 w - - 0 1",
+          "solutions": [
+            "c3d4",
+            "c3c4",
+            "c3b4",
+            "c3d2",
+            "c3c2",
+            "c3b2"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-3",
+          "kind": "check",
+          "fen": "7k/8/8/8/8/8/4r3/4K3 w - - 0 1",
+          "solutions": [
+            "e1e2",
+            "e1f1",
+            "e1d1"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-4",
+          "kind": "check",
+          "fen": "7k/8/8/8/8/8/8/2r1K3 w - - 0 1",
+          "solutions": [
+            "e1f2",
+            "e1e2",
+            "e1d2"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-5",
+          "kind": "check",
+          "fen": "7k/8/8/4r3/4K3/8/8/8 w - - 0 1",
+          "solutions": [
+            "e4e5",
+            "e4f4",
+            "e4d4",
+            "e4f3",
+            "e4d3"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-6",
+          "kind": "check",
+          "fen": "7k/8/8/1r6/8/8/1K6/8 w - - 0 1",
+          "solutions": [
+            "b2c3",
+            "b2a3",
+            "b2c2",
+            "b2a2",
+            "b2c1",
+            "b2a1"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-7",
+          "kind": "check",
+          "fen": "7k/8/8/8/8/5K2/8/5r2 w - - 0 1",
+          "solutions": [
+            "f3g4",
+            "f3e4",
+            "f3g3",
+            "f3e3",
+            "f3g2",
+            "f3e2"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-8",
+          "kind": "check",
+          "fen": "q6k/8/8/8/8/8/6K1/8 w - - 0 1",
+          "solutions": [
+            "g2h3",
+            "g2g3",
+            "g2h2",
+            "g2f2",
+            "g2g1",
+            "g2f1"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-9",
+          "kind": "check",
+          "fen": "7k/8/8/8/4Kq2/8/8/8 w - - 0 1",
+          "solutions": [
+            "e4d5",
+            "e4f4",
+            "e4d3"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-10",
+          "kind": "check",
+          "fen": "7k/8/8/8/3K4/8/8/3r4 w - - 0 1",
+          "solutions": [
+            "d4e5",
+            "d4c5",
+            "d4e4",
+            "d4c4",
+            "d4e3",
+            "d4c3"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-11",
+          "kind": "check",
+          "fen": "7k/8/8/8/1r2K3/8/8/8 w - - 0 1",
+          "solutions": [
+            "e4f5",
+            "e4e5",
+            "e4d5",
+            "e4f3",
+            "e4e3",
+            "e4d3"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-12",
+          "kind": "check",
+          "fen": "7k/8/8/8/4K3/3q4/8/8 w - - 0 1",
+          "solutions": [
+            "e4e5",
+            "e4f4",
+            "e4d3"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-13",
+          "kind": "check",
+          "fen": "7k/8/8/8/8/5K2/8/3b4 w - - 0 1",
+          "solutions": [
+            "f3f4",
+            "f3e4",
+            "f3g3",
+            "f3e3",
+            "f3g2",
+            "f3f2"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-14",
+          "kind": "check",
+          "fen": "7k/3r4/8/8/3K4/8/8/8 w - - 0 1",
+          "solutions": [
+            "d4e5",
+            "d4c5",
+            "d4e4",
+            "d4c4",
+            "d4e3",
+            "d4c3"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        },
+        {
+          "id": "check-15",
+          "kind": "check",
+          "fen": "7k/4r3/8/8/8/8/8/4K3 w - - 0 1",
+          "solutions": [
+            "e1f2",
+            "e1d2",
+            "e1f1",
+            "e1d1"
+          ],
+          "instruction": "Your king is in check! Find a safe move.",
+          "hint": "Move the king away, block the checker, or take it!",
+          "difficulty": 2
+        }
+      ]
+    },
+    {
+      "id": "mate1",
+      "title": "Checkmate!",
+      "emoji": "\ud83c\udf89",
+      "color": "#FFCE6B",
+      "description": "Win the game with one clever move.",
+      "puzzles": [
+        {
+          "id": "mate-queen-1",
+          "kind": "mate1",
+          "fen": "3k4/8/2K5/8/8/5Q2/8/8 w - - 0 1",
+          "solutions": [
+            "f3f8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-2",
+          "kind": "mate1",
+          "fen": "k7/8/1K6/8/1Q6/8/8/8 w - - 0 1",
+          "solutions": [
+            "b4f8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-3",
+          "kind": "mate1",
+          "fen": "7k/8/4Q2K/8/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "e6e8",
+            "e6c8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-4",
+          "kind": "mate1",
+          "fen": "3k4/8/3K4/8/4Q3/8/8/8 w - - 0 1",
+          "solutions": [
+            "e4a8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-5",
+          "kind": "mate1",
+          "fen": "3k4/8/3K4/8/3Q4/8/8/8 w - - 0 1",
+          "solutions": [
+            "d4h8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-6",
+          "kind": "mate1",
+          "fen": "5K1k/8/8/8/8/6Q1/8/8 w - - 0 1",
+          "solutions": [
+            "g3g8",
+            "g3g7",
+            "g3h4",
+            "g3h3",
+            "g3h2"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-7",
+          "kind": "mate1",
+          "fen": "k7/6Q1/K7/8/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "g7h8",
+            "g7g8",
+            "g7f8",
+            "g7b7",
+            "g7a7"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-8",
+          "kind": "mate1",
+          "fen": "1k6/8/K7/8/4Q3/8/8/8 w - - 0 1",
+          "solutions": [
+            "e4b7"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-9",
+          "kind": "mate1",
+          "fen": "2k5/8/2K5/8/8/8/4Q3/8 w - - 0 1",
+          "solutions": [
+            "e2e8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-10",
+          "kind": "mate1",
+          "fen": "2k5/5Q2/1K6/8/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "f7e8",
+            "f7c7"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-11",
+          "kind": "mate1",
+          "fen": "k7/2K5/8/8/8/6Q1/8/8 w - - 0 1",
+          "solutions": [
+            "g3a3"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-12",
+          "kind": "mate1",
+          "fen": "5k2/8/4K3/8/8/8/7Q/8 w - - 0 1",
+          "solutions": [
+            "h2h8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-13",
+          "kind": "mate1",
+          "fen": "8/k7/2K5/8/8/8/1Q6/8 w - - 0 1",
+          "solutions": [
+            "b2b7"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-14",
+          "kind": "mate1",
+          "fen": "k1K5/8/5Q2/8/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "f6a6",
+            "f6a1"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-15",
+          "kind": "mate1",
+          "fen": "5K1k/8/8/8/8/8/8/2Q5 w - - 0 1",
+          "solutions": [
+            "c1h6",
+            "c1h1"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-16",
+          "kind": "mate1",
+          "fen": "4k3/8/4K2Q/8/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "h6h8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-17",
+          "kind": "mate1",
+          "fen": "k7/8/K7/8/Q7/8/8/8 w - - 0 1",
+          "solutions": [
+            "a4e8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-18",
+          "kind": "mate1",
+          "fen": "7k/3Q4/6K1/8/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "d7e8",
+            "d7d8",
+            "d7c8",
+            "d7h7",
+            "d7g7"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 1,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-1",
+          "kind": "mate1",
+          "fen": "5k2/8/5K2/8/2R5/8/8/8 w - - 0 1",
+          "solutions": [
+            "c4c8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-2",
+          "kind": "mate1",
+          "fen": "3k4/6R1/3K4/8/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "g7g8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-3",
+          "kind": "mate1",
+          "fen": "7k/8/6K1/8/8/3R4/8/8 w - - 0 1",
+          "solutions": [
+            "d3d8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-4",
+          "kind": "mate1",
+          "fen": "1k6/8/1K6/8/8/7R/8/8 w - - 0 1",
+          "solutions": [
+            "h3h8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-5",
+          "kind": "mate1",
+          "fen": "5K1k/8/8/8/8/R7/8/8 w - - 0 1",
+          "solutions": [
+            "a3h3"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-6",
+          "kind": "mate1",
+          "fen": "8/k1K5/8/8/8/8/8/5R2 w - - 0 1",
+          "solutions": [
+            "f1a1"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-7",
+          "kind": "mate1",
+          "fen": "6k1/8/6K1/8/1R6/8/8/8 w - - 0 1",
+          "solutions": [
+            "b4b8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-8",
+          "kind": "mate1",
+          "fen": "5K1k/8/8/8/8/2R5/8/8 w - - 0 1",
+          "solutions": [
+            "c3h3"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-9",
+          "kind": "mate1",
+          "fen": "7k/8/7K/R7/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "a5a8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-10",
+          "kind": "mate1",
+          "fen": "5K1k/8/8/8/2R5/8/8/8 w - - 0 1",
+          "solutions": [
+            "c4h4"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-11",
+          "kind": "mate1",
+          "fen": "5k2/8/5K2/8/7R/8/8/8 w - - 0 1",
+          "solutions": [
+            "h4h8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-12",
+          "kind": "mate1",
+          "fen": "7k/8/7K/8/8/8/3R4/8 w - - 0 1",
+          "solutions": [
+            "d2d8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-1",
+          "kind": "mate1",
+          "fen": "3k4/8/3K4/1p6/p1Q5/8/8/8 w - - 0 1",
+          "solutions": [
+            "c4g8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-2",
+          "kind": "mate1",
+          "fen": "5K1k/8/2Q5/5p2/p7/8/8/8 w - - 0 1",
+          "solutions": [
+            "c6h6",
+            "c6h1"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-3",
+          "kind": "mate1",
+          "fen": "5k2/3Q4/4K3/2p5/4p3/8/8/8 w - - 0 1",
+          "solutions": [
+            "d7f7"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-4",
+          "kind": "mate1",
+          "fen": "1k6/8/K7/8/8/8/1p3p2/3Q4 w - - 0 1",
+          "solutions": [
+            "d1d8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-5",
+          "kind": "mate1",
+          "fen": "7k/1p6/6K1/8/2Q5/1p6/8/8 w - - 0 1",
+          "solutions": [
+            "c4c8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-6",
+          "kind": "mate1",
+          "fen": "1k6/8/1K6/8/2Q5/3p4/p7/8 w - - 0 1",
+          "solutions": [
+            "c4g8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-7",
+          "kind": "mate1",
+          "fen": "k7/p1K5/8/1Q6/8/8/6p1/8 w - - 0 1",
+          "solutions": [
+            "b5e8",
+            "b5b8",
+            "b5b7",
+            "b5c6",
+            "b5d5"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-8",
+          "kind": "mate1",
+          "fen": "8/5K1k/8/5p2/3p4/8/8/Q7 w - - 0 1",
+          "solutions": [
+            "a1h1"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-9",
+          "kind": "mate1",
+          "fen": "k1K5/2Q5/8/8/1p4p1/8/8/8 w - - 0 1",
+          "solutions": [
+            "c7b8",
+            "c7b7",
+            "c7a5"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-queen-pawns-10",
+          "kind": "mate1",
+          "fen": "k7/8/K7/1p6/4p3/8/1Q6/8 w - - 0 1",
+          "solutions": [
+            "b2h8"
+          ],
+          "instruction": "White to move. Find Queen checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 2,
+          "explanation": "The queen traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-1",
+          "kind": "mate1",
+          "fen": "7k/4p3/6K1/8/8/8/4p3/5R2 w - - 0 1",
+          "solutions": [
+            "f1f8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-2",
+          "kind": "mate1",
+          "fen": "k7/2K5/8/1R6/2p1p3/8/8/8 w - - 0 1",
+          "solutions": [
+            "b5a5"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-3",
+          "kind": "mate1",
+          "fen": "k7/8/1K6/8/p3p3/8/2R5/8 w - - 0 1",
+          "solutions": [
+            "c2c8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-4",
+          "kind": "mate1",
+          "fen": "k7/2K5/8/1R2p3/8/7p/8/8 w - - 0 1",
+          "solutions": [
+            "b5a5"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-5",
+          "kind": "mate1",
+          "fen": "7k/5K1p/4p1R1/8/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "g6g8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-6",
+          "kind": "mate1",
+          "fen": "6k1/8/6K1/1pR5/8/8/p7/8 w - - 0 1",
+          "solutions": [
+            "c5c8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-7",
+          "kind": "mate1",
+          "fen": "7k/5K2/8/8/3p4/4R2p/8/8 w - - 0 1",
+          "solutions": [
+            "e3h3"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-8",
+          "kind": "mate1",
+          "fen": "2k5/8/2K1R3/8/5p2/8/2p5/8 w - - 0 1",
+          "solutions": [
+            "e6e8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-9",
+          "kind": "mate1",
+          "fen": "7k/R7/6K1/8/8/1p6/p7/8 w - - 0 1",
+          "solutions": [
+            "a7a8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        },
+        {
+          "id": "mate-rook-pawns-10",
+          "kind": "mate1",
+          "fen": "k7/6p1/1KR5/8/7p/8/8/8 w - - 0 1",
+          "solutions": [
+            "c6c8"
+          ],
+          "instruction": "White to move. Find Rook checkmate!",
+          "hint": "Look for a move that gives check and leaves the black king no escape.",
+          "difficulty": 3,
+          "explanation": "The rook traps the king. Checkmate!"
+        }
+      ]
+    }
+  ]
+}
