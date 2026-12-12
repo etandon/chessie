@@ -56,6 +56,44 @@ class ProgressStoreTest {
     }
 
     @Test
+    fun dailyStreakCountsConsecutiveDaysAndIsIdempotent() {
+        val store = InMemoryProgressStore()
+        assertEquals(1, store.recordDailySolve("2026-12-10").streak)
+        assertEquals(1, store.recordDailySolve("2026-12-10").streak)
+        assertEquals(2, store.recordDailySolve("2026-12-11").streak)
+        assertEquals(3, store.recordDailySolve("2026-12-12").streak)
+        assertEquals(1, store.recordDailySolve("2026-12-14").streak)
+    }
+
+    @Test
+    fun stickersUnlockAndStayUnlocked() {
+        val store = InMemoryProgressStore()
+        assertTrue(store.recordSolve("maze-pawn-e2-e5", 3).stickers.contains("first"))
+        store.recordSolve("maze-pawn-a2-a5", 3)
+        store.recordSolve("maze-pawn-c2-c5", 3)
+        store.recordSolve("maze-pawn-f2-f5", 3)
+        val five = store.recordSolve("maze-pawn-b2-b5", 3)
+        assertTrue(five.stickers.contains("five"))
+        val streaked = store.recordDailySolve("2026-12-10")
+        assertTrue(streaked.stickers.contains("streak2") || streaked.streak >= 1)
+        assertEquals(2, store.recordDailySolve("2026-12-11").streak)
+        assertTrue(store.snapshot().stickers.contains("streak2"))
+    }
+
+    @Test
+    fun resetClearsDailyButKeepsSettings() {
+        val store = InMemoryProgressStore()
+        store.setSound(false)
+        store.recordDailySolve("2026-12-10")
+        store.recordSolve("maze-pawn-e2-e5", 3)
+        val reset = store.reset()
+        assertEquals(0, reset.streak)
+        assertTrue(reset.dailyDates.isEmpty())
+        assertTrue(reset.stickers.isEmpty())
+        assertFalse(reset.sound)
+    }
+
+    @Test
     fun remembersLastPackAndSeenIntros() {
         val store = InMemoryProgressStore()
         assertEquals(null, store.snapshot().lastPackId)

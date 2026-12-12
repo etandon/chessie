@@ -55,6 +55,7 @@ fun CelebrationOverlay(
     praiseText: String,
     spokenPraise: String,
     hasNext: Boolean,
+    doneLabel: String = "Pawn Party ▶",
     audio: ChessieAudio,
     onNext: () -> Unit,
 ) {
@@ -136,7 +137,7 @@ fun CelebrationOverlay(
             }
             Spacer(Modifier.height(18.dp))
             BigButton(
-                text = if (hasNext) "Next ▶" else "Pawn Party ▶",
+                text = if (hasNext) "Next ▶" else doneLabel,
                 onClick = onNext,
                 modifier = Modifier
                     .fillMaxWidth()

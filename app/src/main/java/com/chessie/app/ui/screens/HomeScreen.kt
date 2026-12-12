@@ -64,6 +64,8 @@ fun HomeScreen(
     onLockedWorld: (String) -> Unit,
     onSettings: () -> Unit,
     onReset: () -> Unit,
+    onDaily: () -> Unit,
+    onStickers: () -> Unit,
 ) {
     var showReset by remember { mutableStateOf(false) }
     val checkSolved = packs.firstOrNull { it.id == "check" }
@@ -124,6 +126,55 @@ fun HomeScreen(
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
             )
+        }
+
+        Spacer(Modifier.height(6.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val dailyInteraction = remember { MutableInteractionSource() }
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(44.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Warm)
+                    .clickable(interactionSource = dailyInteraction, indication = null, onClick = onDaily)
+                    .testTag("daily-button")
+                    .semantics { contentDescription = "Daily puzzle" },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                Text("☀️", fontSize = 17.sp)
+                Spacer(Modifier.width(5.dp))
+                Text("Daily Puzzle", color = Cocoa, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            }
+            Row(
+                modifier = Modifier
+                    .height(44.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Sunny.copy(alpha = 0.3f))
+                    .padding(horizontal = 10.dp)
+                    .testTag("streak-count")
+                    .semantics { contentDescription = "${progress.streak} day streak" },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("🔥", fontSize = 15.sp)
+                Text("${progress.streak}", color = Cocoa, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            }
+            val stickerInteraction = remember { MutableInteractionSource() }
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(Sunny.copy(alpha = 0.3f))
+                    .clickable(interactionSource = stickerInteraction, indication = null, onClick = onStickers)
+                    .testTag("sticker-button")
+                    .semantics { contentDescription = "Sticker book" },
+                contentAlignment = Alignment.Center,
+            ) { Text("📖", fontSize = 19.sp) }
         }
 
         Box(

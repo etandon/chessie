@@ -30,24 +30,30 @@ import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.data.SharedPrefsProgressStore
+import com.chessie.app.puzzles.DailyPuzzle
 import com.chessie.app.puzzles.PuzzleKind
 import com.chessie.app.puzzles.PuzzlePack
 import com.chessie.app.puzzles.PuzzleRepository
 import com.chessie.app.ui.screens.CelebrationOverlay
+import com.chessie.app.ui.screens.DailyScreen
 import com.chessie.app.ui.screens.HomeScreen
 import com.chessie.app.ui.screens.PackScreen
 import com.chessie.app.ui.screens.PieceIntroOverlay
 import com.chessie.app.ui.screens.PuzzleScreen
 import com.chessie.app.ui.screens.SettingsScreen
+import com.chessie.app.ui.screens.StickerBookScreen
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
 import com.chessie.app.ui.theme.LocalReducedMotion
+import java.time.LocalDate
 
 private sealed interface Screen {
     data object Home : Screen
     data class Pack(val packId: String) : Screen
-    data class Puzzle(val packId: String, val puzzleId: String) : Screen
+    data class Puzzle(val packId: String, val puzzleId: String, val isDaily: Boolean = false) : Screen
     data object Settings : Screen
+    data object Daily : Screen
+    data object Stickers : Screen
 }
 
 private data class CelebrationState(
@@ -56,6 +62,7 @@ private data class CelebrationState(
     val stars: Int,
     val kind: PuzzleKind,
     val detail: String?,
+    val isDaily: Boolean = false,
 )
 
 private data class Praise(val text: String, val spoken: String)
@@ -88,6 +95,8 @@ fun ChessieApp() {
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
     var celebration by remember { mutableStateOf<CelebrationState?>(null) }
     var introPackId by remember { mutableStateOf<String?>(null) }
+    val today = remember { LocalDate.now() }
+    val dailyRef = remember(repository) { DailyPuzzle.pick(today, repository.packs) }
 
     DisposableEffect(Unit) {
         onDispose { audio.shutdown() }
@@ -122,9 +131,9 @@ fun ChessieApp() {
         }
     }
 
-    fun openPuzzle(packId: String, puzzleId: String) {
+    fun openPuzzle(packId: String, puzzleId: String, isDaily: Boolean = false) {
         progress = progressStore.setLastPack(packId)
-        screen = Screen.Puzzle(packId, puzzleId)
+        screen = Screen.Puzzle(packId, puzzleId, isDaily)
     }
 
     fun nextUnfinished(packId: String) = displayPack(packId)?.let { pack ->
@@ -160,7 +169,7 @@ fun ChessieApp() {
             when (val current = screen) {
                 is Screen.Puzzle -> screen = Screen.Pack(current.packId)
                 is Screen.Pack -> screen = Screen.Home
-                Screen.Settings -> screen = Screen.Home
+                Screen.Settings, Screen.Daily, Screen.Stickers -> screen = Screen.Home
                 Screen.Home -> Unit
             }
         }
@@ -203,6 +212,8 @@ fun ChessieApp() {
                         audio.speak(message, flush = true)
                     },
                     onSettings = { screen = Screen.Settings },
+                    onDaily = { screen = Screen.Daily },
+                    onStickers = { screen = Screen.Stickers },
                     onReset = {
                         progress = progressStore.reset()
                         screen = Screen.Home
@@ -226,6 +237,25 @@ fun ChessieApp() {
                         onPuzzle = { puzzle -> openPuzzle(pack.id, puzzle.id) },
                     )
                 }
+            }
+            Screen.Daily -> {
+                val daily = dailyRef
+                val pack = daily?.let { displayPack(it.packId) }
+                val puzzle = daily?.let { repository.getPuzzle(it.puzzleId) }
+                DailyScreen(
+                    progress = progress,
+                    today = today,
+                    pack = pack,
+                    puzzle = puzzle,
+                    onPlay = {
+                        if (daily != null) openPuzzle(daily.packId, daily.puzzleId, isDaily = true)
+                    },
+                    onStickers = { screen = Screen.Stickers },
+                    onBack = { screen = Screen.Home },
+                )
+            }
+            Screen.Stickers -> {
+                StickerBookScreen(progress = progress, onBack = { screen = Screen.Home })
             }
             Screen.Settings -> {
                 SettingsScreen(
@@ -256,12 +286,16 @@ fun ChessieApp() {
                         onBack = { screen = Screen.Pack(pack.id) },
                         onSolved = { stars ->
                             progress = progressStore.recordSolve(puzzle.id, stars)
+                            if (current.isDaily) {
+                                progress = progressStore.recordDailySolve(today.toString())
+                            }
                             celebration = CelebrationState(
                                 pack.id,
                                 puzzle.id,
                                 stars,
                                 puzzle.kind,
                                 if (puzzle.kind == PuzzleKind.MATE1) puzzle.explanation else null,
+                                current.isDaily,
                             )
                         },
                     )
@@ -304,11 +338,14 @@ fun ChessieApp() {
                 detail = state.detail,
                 praiseText = praise.text,
                 spokenPraise = praise.spoken,
-                hasNext = next != null,
+                hasNext = next != null && !state.isDaily,
+                doneLabel = if (state.isDaily) "Home ▶" else "Pawn Party ▶",
                 audio = audio,
                 onNext = {
                     celebration = null
-                    if (pack != null && next != null) {
+                    if (state.isDaily) {
+                        screen = Screen.Home
+                    } else if (pack != null && next != null) {
                         openPuzzle(pack.id, next.id)
                     } else if (pack != null) {
                         screen = Screen.Pack(pack.id)

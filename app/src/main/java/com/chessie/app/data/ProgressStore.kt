@@ -8,6 +8,10 @@ data class ProgressSnapshot(
     val reducedMotion: Boolean = false,
     val lastPackId: String? = null,
     val introSeen: Set<String> = emptySet(),
+    val streak: Int = 0,
+    val lastDaily: String? = null,
+    val dailyDates: Set<String> = emptySet(),
+    val stickers: Set<String> = emptySet(),
 )
 
 interface ProgressStore {
@@ -21,6 +25,8 @@ interface ProgressStore {
     fun setVoice(enabled: Boolean): ProgressSnapshot
 
     fun setReducedMotion(enabled: Boolean): ProgressSnapshot
+
+    fun recordDailySolve(date: String): ProgressSnapshot
 
     fun setLastPack(packId: String): ProgressSnapshot
 
@@ -39,6 +45,7 @@ class InMemoryProgressStore(initial: ProgressSnapshot = ProgressSnapshot()) : Pr
         val best = maxOf(existing, stars.coerceIn(1, 3))
         val completed = state.completed + (puzzleId to best)
         state = state.copy(completed = completed, stars = completed.values.sum())
+        state = state.copy(stickers = state.stickers + Stickers.unlockedFor(state.completed, state.streak))
         return state
     }
 
@@ -54,6 +61,19 @@ class InMemoryProgressStore(initial: ProgressSnapshot = ProgressSnapshot()) : Pr
 
     override fun setReducedMotion(enabled: Boolean): ProgressSnapshot {
         state = state.copy(reducedMotion = enabled)
+        return state
+    }
+
+    override fun recordDailySolve(date: String): ProgressSnapshot {
+        if (state.lastDaily == date) return state
+        val yesterday = runCatching { java.time.LocalDate.parse(date).minusDays(1).toString() }.getOrNull()
+        val streak = if (state.lastDaily != null && state.lastDaily == yesterday) state.streak + 1 else 1
+        state = state.copy(
+            streak = streak,
+            lastDaily = date,
+            dailyDates = (state.dailyDates + date).toList().sorted().takeLast(30).toSet(),
+        )
+        state = state.copy(stickers = state.stickers + Stickers.unlockedFor(state.completed, state.streak))
         return state
     }
 
@@ -91,7 +111,8 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         val existing = current.completed[puzzleId] ?: 0
         val best = maxOf(existing, stars.coerceIn(1, 3))
         val completed = current.completed + (puzzleId to best)
-        val next = current.copy(completed = completed, stars = completed.values.sum())
+        var next = current.copy(completed = completed, stars = completed.values.sum())
+        next = next.copy(stickers = next.stickers + Stickers.unlockedFor(next.completed, next.streak))
         save(next)
         return next
     }
@@ -110,6 +131,21 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
 
     override fun setReducedMotion(enabled: Boolean): ProgressSnapshot {
         val next = snapshot().copy(reducedMotion = enabled)
+        save(next)
+        return next
+    }
+
+    override fun recordDailySolve(date: String): ProgressSnapshot {
+        val current = snapshot()
+        if (current.lastDaily == date) return current
+        val yesterday = runCatching { java.time.LocalDate.parse(date).minusDays(1).toString() }.getOrNull()
+        val streak = if (current.lastDaily != null && current.lastDaily == yesterday) current.streak + 1 else 1
+        var next = current.copy(
+            streak = streak,
+            lastDaily = date,
+            dailyDates = (current.dailyDates + date).toList().sorted().takeLast(30).toSet(),
+        )
+        next = next.copy(stickers = next.stickers + Stickers.unlockedFor(next.completed, next.streak))
         save(next)
         return next
     }
@@ -155,6 +191,10 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             .put("lastPack", snapshot.lastPackId ?: "")
             .put("reducedMotion", snapshot.reducedMotion)
             .put("introSeen", org.json.JSONArray(snapshot.introSeen.toList()))
+            .put("streak", snapshot.streak)
+            .put("lastDaily", snapshot.lastDaily ?: "")
+            .put("dailyDates", org.json.JSONArray(snapshot.dailyDates.toList()))
+            .put("stickers", org.json.JSONArray(snapshot.stickers.toList()))
             .toString()
     }
 
@@ -173,6 +213,16 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         val sound = settings?.optBoolean("sound", true) ?: true
         val voice = settings?.optBoolean("voice", true) ?: true
         val reducedMotion = root.optBoolean("reducedMotion", false)
+        val streak = root.optInt("streak", 0)
+        val lastDaily = root.optString("lastDaily").takeIf { it.isNotBlank() }
+        val dailyDates = LinkedHashSet<String>()
+        root.optJSONArray("dailyDates")?.let { array ->
+            for (i in 0 until array.length()) array.optString(i).takeIf { it.isNotBlank() }?.let { dailyDates.add(it) }
+        }
+        val stickers = LinkedHashSet<String>()
+        root.optJSONArray("stickers")?.let { array ->
+            for (i in 0 until array.length()) array.optString(i).takeIf { it.isNotBlank() }?.let { stickers.add(it) }
+        }
         val lastPack = root.optString("lastPack").takeIf { it.isNotBlank() }
         val introSeen = LinkedHashSet<String>()
         root.optJSONArray("introSeen")?.let { array ->
@@ -188,6 +238,10 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             reducedMotion = reducedMotion,
             lastPackId = lastPack,
             introSeen = introSeen,
+            streak = streak,
+            lastDaily = lastDaily,
+            dailyDates = dailyDates,
+            stickers = stickers,
         )
     }.getOrDefault(ProgressSnapshot())
 
