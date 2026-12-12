@@ -127,11 +127,18 @@ fun ChessieApp() {
         pack.puzzles.firstOrNull { (progress.completed[it.id] ?: 0) == 0 } ?: pack.puzzles.lastOrNull()
     }
 
+    fun worldPacks(): List<PuzzlePack> = listOfNotNull(
+        "pawns", "knights", "bishops", "rooks", "queens", "kings", "check", "mate1",
+    ).mapNotNull { displayPack(it) }
+
     fun startNextPuzzle() {
-        val packId = progress.lastPackId
-            ?.takeIf { displayPack(it) != null }
-            ?: repository.get("pawns")?.id
-            ?: return
+        val checkDone = displayPack("check")?.puzzles
+            ?.count { (progress.completed[it.id] ?: 0) > 0 } ?: 0
+        val candidate = worldPacks().firstOrNull { pack ->
+            (pack.id != "mate1" || checkDone >= 5) &&
+                pack.puzzles.any { (progress.completed[it.id] ?: 0) == 0 }
+        } ?: worldPacks().lastOrNull()
+        val packId = candidate?.id ?: return
         val puzzle = nextUnfinished(packId) ?: return
         openPuzzle(packId, puzzle.id)
     }
@@ -165,9 +172,7 @@ fun ChessieApp() {
             PuzzleDataError(repository.loadError ?: "No puzzle packs found")
             return@Box
         }
-        val homePacks = listOfNotNull(
-            "pawns", "knights", "bishops", "rooks", "queens", "kings", "check", "mate1",
-        ).mapNotNull { displayPack(it) }
+        val homePacks = worldPacks()
         val nextPackId = homePacks.firstOrNull { pack ->
             pack.puzzles.any { (progress.completed[it.id] ?: 0) == 0 }
         }?.id
@@ -190,6 +195,13 @@ fun ChessieApp() {
                     onLockedWorld = { message ->
                         audio.gentleRetry()
                         audio.speak(message, flush = true)
+                    },
+                    onReset = {
+                        progress = progressStore.reset()
+                        screen = Screen.Home
+                        celebration = null
+                        introPackId = null
+                        audio.speak("A new adventure!", flush = true)
                     },
                 )
             }

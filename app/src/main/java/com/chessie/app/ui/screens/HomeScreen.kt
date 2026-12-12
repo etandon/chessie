@@ -1,5 +1,6 @@
 package com.chessie.app.ui.screens
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,18 +13,28 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -35,9 +46,10 @@ import com.chessie.app.audio.ChessieAudio
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.puzzles.PuzzlePack
 import com.chessie.app.ui.components.BigButton
-import com.chessie.app.ui.components.Mascot
+import com.chessie.app.ui.components.StarIcon
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
+import com.chessie.app.ui.theme.Grass
 import com.chessie.app.ui.theme.Sunny
 import com.chessie.app.ui.theme.Warm
 
@@ -50,101 +62,298 @@ fun HomeScreen(
     onPlay: () -> Unit,
     onWorld: (String) -> Unit,
     onLockedWorld: (String) -> Unit,
+    onReset: () -> Unit,
 ) {
+    var showReset by remember { mutableStateOf(false) }
+    val checkSolved = packs.firstOrNull { it.id == "check" }
+        ?.puzzles?.count { (progress.completed[it.id] ?: 0) > 0 } ?: 0
+    val mateLocked = checkSolved < 5
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Cream)
-            .padding(horizontal = 18.dp)
-            .padding(top = 16.dp, bottom = 14.dp),
+            .padding(horizontal = 14.dp)
+            .padding(top = 8.dp, bottom = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val adultInteraction = remember { MutableInteractionSource() }
+            Text(
+                text = "For grown-ups",
+                color = Cocoa.copy(alpha = 0.55f),
+                fontSize = 9.sp,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(
+                        interactionSource = adultInteraction,
+                        indication = null,
+                    ) { showReset = true }
+                    .padding(8.dp)
+                    .testTag("parent-link"),
+            )
+            Spacer(Modifier.weight(1f))
             StarPill(stars = progress.stars, onClick = {
                 audio.speak("You have ${progress.stars} stars!")
             })
         }
 
-        Spacer(Modifier.height(10.dp))
-        Mascot(dimension = 104.dp)
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = "Chessie",
-            color = Cocoa,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Spacer(Modifier.height(10.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("🦊", fontSize = 26.sp)
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = "Chessie's Adventure",
+                color = Cocoa,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+        ) {
+            MapPath(
+                islandCount = packs.size,
+                modifier = Modifier.fillMaxSize(),
+            )
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                for (row in 0 until (packs.size + 1) / 2) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        for (col in 0 until 2) {
+                            val index = row * 2 + col
+                            val pack = packs.getOrNull(index)
+                            if (pack != null) {
+                                val solved = pack.puzzles.count { (progress.completed[it.id] ?: 0) > 0 }
+                                val locked = pack.id == "mate1" && mateLocked
+                                IslandNode(
+                                    pack = pack,
+                                    number = index + 1,
+                                    solved = solved,
+                                    total = pack.puzzles.size,
+                                    isNext = pack.id == nextPackId && !locked,
+                                    isNew = pack.id == "mate1" && !locked && solved == 0,
+                                    locked = locked,
+                                    gateDone = checkSolved,
+                                    modifier = Modifier.weight(1f),
+                                    onClick = {
+                                        if (locked) {
+                                            onLockedWorld("Escape $checkSolved of 5 safe kings first!")
+                                        } else {
+                                            onWorld(pack.id)
+                                        }
+                                    },
+                                )
+                            } else {
+                                Spacer(Modifier.weight(1f))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
         BigButton(
-            text = "PLAY ▶",
+            text = if (nextPackId == null) "PLAY AGAIN ▶" else "PLAY ▶",
             onClick = onPlay,
             modifier = Modifier
                 .width(232.dp)
                 .height(84.dp)
                 .testTag("play-button"),
-            fontSize = 30,
+            fontSize = if (nextPackId == null) 22 else 30,
+            containerColor = Grass,
+            contentColor = Cocoa,
         )
-        Spacer(Modifier.height(14.dp))
+    }
 
-        val checkSolved = packs.firstOrNull { it.id == "check" }
-            ?.puzzles?.count { (progress.completed[it.id] ?: 0) > 0 } ?: 0
-        val mateLocked = checkSolved < 5
-        val rows = packs.chunked(3)
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            for ((rowIndex, row) in rows.withIndex()) {
-                if (rowIndex == 2) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = "THE KING'S STORY",
-                            color = Cocoa.copy(alpha = 0.72f),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Box(
-                            Modifier
-                                .weight(1f)
-                                .height(1.dp)
-                                .background(Cocoa.copy(alpha = 0.12f)),
-                        )
-                    }
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+    if (showReset) {
+        AlertDialog(
+            onDismissRequest = { showReset = false },
+            containerColor = Cream,
+            title = {
+                Text("Start over?", color = Cocoa, fontWeight = FontWeight.Bold)
+            },
+            text = {
+                Text(
+                    "This clears every star and starts the adventure again.",
+                    color = Cocoa.copy(alpha = 0.8f),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showReset = false
+                        onReset()
+                    },
+                    modifier = Modifier.testTag("reset-confirm"),
                 ) {
-                    for (pack in row) {
-                        val completed = pack.puzzles.count { (progress.completed[it.id] ?: 0) > 0 }
-                        WorldCard(
-                            pack = pack,
-                            completed = completed,
-                            total = pack.puzzles.size,
-                            isNext = pack.id == nextPackId && !(pack.id == "mate1" && mateLocked),
-                            isNew = pack.id == "mate1" && completed == 0 && !mateLocked,
-                            locked = pack.id == "mate1" && mateLocked,
-                            lockProgress = if (pack.id == "mate1") "$checkSolved of 5 escapes" else "",
-                            modifier = Modifier.weight(1f),
-                            onClick = {
-                                if (pack.id == "mate1" && mateLocked) {
-                                    onLockedWorld("Escape $checkSolved of 5 checks first!")
-                                } else {
-                                    onWorld(pack.id)
-                                }
-                            },
-                        )
-                    }
+                    Text("Start over", color = Cocoa)
                 }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showReset = false },
+                    modifier = Modifier.testTag("reset-cancel"),
+                ) {
+                    Text("Keep my stars", color = Cocoa)
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun MapPath(islandCount: Int, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val rows = (islandCount + 1) / 2
+        if (rows == 0) return@Canvas
+        val points = (0 until islandCount).map { i ->
+            val col = i % 2
+            val row = i / 2
+            Offset(
+                x = if (col == 0) size.width * 0.25f else size.width * 0.75f,
+                y = size.height * (row + 0.5f) / rows,
+            )
+        }
+        val path = Path().apply {
+            moveTo(points[0].x, points[0].y)
+            for (i in 1 until points.size) {
+                val from = points[i - 1]
+                val to = points[i]
+                val midY = (from.y + to.y) / 2f
+                cubicTo(from.x, midY, to.x, midY, to.x, to.y)
             }
         }
-        Spacer(Modifier.weight(1f))
+        drawPath(
+            path = path,
+            color = Cocoa.copy(alpha = 0.22f),
+            style = Stroke(
+                width = 4.dp.toPx(),
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 12f)),
+            ),
+        )
+        for (point in points) {
+            drawCircle(color = Sunny, radius = 4.5.dp.toPx(), center = point)
+            drawCircle(
+                color = Cocoa.copy(alpha = 0.35f),
+                radius = 4.5.dp.toPx(),
+                center = point,
+                style = Stroke(width = 1.5.dp.toPx()),
+            )
+        }
+    }
+}
+
+@Composable
+private fun IslandNode(
+    pack: PuzzlePack,
+    number: Int,
+    solved: Int,
+    total: Int,
+    isNext: Boolean,
+    isNew: Boolean,
+    locked: Boolean,
+    gateDone: Int,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val fontScale = LocalDensity.current.fontScale
+    val pips = when {
+        total == 0 || solved == 0 -> 0
+        solved >= total -> 3
+        solved * 2 >= total -> 2
+        else -> 1
+    }
+    val accent = accentFor(pack.id)
+    val interaction = remember { MutableInteractionSource() }
+    val description = buildString {
+        append("Island $number, ${pack.title}. $solved of $total puzzles.")
+        if (isNext) append(" Next island.")
+        if (isNew) append(" New island.")
+        if (locked) append(" Locked, $gateDone of 5 safe kings.")
+    }
+    Box(
+        modifier = modifier
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(if (locked) Color.White.copy(alpha = 0.45f) else accent.copy(alpha = 0.55f))
+            .border(
+                width = if (isNext) 3.dp else 2.dp,
+                color = when {
+                    isNext -> Sunny
+                    locked -> Cocoa.copy(alpha = 0.18f)
+                    else -> Cocoa.copy(alpha = 0.45f)
+                },
+                shape = RoundedCornerShape(24.dp),
+            )
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .testTag("world-${pack.id}")
+            .semantics { contentDescription = description }
+            .padding(horizontal = 8.dp, vertical = 8.dp)
+            .height(102.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .size(28.dp)
+                .clip(CircleShape)
+                .background(if (locked) Cocoa.copy(alpha = 0.3f) else Sunny),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("$number", color = Cocoa, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        }
+        if (isNext) {
+            Text("🦊", fontSize = 20.sp, modifier = Modifier.align(Alignment.TopEnd))
+        } else if (locked) {
+            Text("🔒", fontSize = 17.sp, modifier = Modifier.align(Alignment.TopEnd))
+        } else if (isNew) {
+            Text("NEW", fontSize = 8.sp, color = Cocoa, fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .background(Sunny, RoundedCornerShape(6.dp))
+                    .padding(horizontal = 3.dp, vertical = 1.dp))
+        } else if (solved >= total && total > 0) {
+            Text("🚩", fontSize = 16.sp, modifier = Modifier.align(Alignment.TopEnd))
+        }
+
+        Column(
+            modifier = Modifier.align(Alignment.Center),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(pack.emoji, fontSize = 26.sp)
+            if (fontScale < 1.5f) {
+                Text(
+                    text = pack.title,
+                    color = Cocoa,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                for (i in 0 until 3) {
+                    StarIcon(filled = i < pips, dimension = 12.dp)
+                }
+            }
+            Text(
+                text = if (locked) "$gateDone of 5" else "$solved/$total",
+                color = Cocoa.copy(alpha = 0.75f),
+                fontSize = 9.sp,
+            )
+        }
     }
 }
 
@@ -157,114 +366,13 @@ private fun StarPill(stars: Int, onClick: () -> Unit) {
             .clip(RoundedCornerShape(22.dp))
             .background(Sunny)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp)
             .semantics { contentDescription = "You have $stars stars" },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("⭐", fontSize = 17.sp)
+        Text("⭐", fontSize = 16.sp)
         Spacer(Modifier.width(5.dp))
-        Text(
-            text = "$stars",
-            color = Cocoa,
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-        )
-    }
-}
-
-@Composable
-private fun WorldCard(
-    pack: PuzzlePack,
-    completed: Int,
-    total: Int,
-    isNext: Boolean,
-    isNew: Boolean = false,
-    locked: Boolean = false,
-    lockProgress: String = "",
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    val interaction = remember { MutableInteractionSource() }
-    val accent = accentFor(pack.id)
-    val description = buildString {
-        append(pack.title)
-        append(", $completed of $total puzzles")
-        if (isNext) append(", next")
-        if (isNew) append(", new")
-        if (locked) append(", locked, $lockProgress")
-    }
-    Column(
-        modifier = modifier
-            .heightIn(min = 108.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(if (isNext) Warm else Color.White.copy(alpha = 0.72f))
-            .border(
-                width = if (isNext) 3.dp else 1.5.dp,
-                color = if (isNext) Sunny else Cocoa.copy(alpha = 0.16f),
-                shape = RoundedCornerShape(20.dp),
-            )
-            .testTag("world-${pack.id}")
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .semantics { contentDescription = description }
-            .padding(horizontal = 6.dp, vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            Text(pack.emoji, fontSize = 28.sp)
-            if (locked || isNext || isNew) {
-                Spacer(Modifier.width(4.dp))
-                Box(
-                    modifier = Modifier
-                        .background(
-                            if (locked) Cocoa.copy(alpha = 0.75f) else Sunny,
-                            RoundedCornerShape(8.dp),
-                        )
-                        .padding(horizontal = 4.dp, vertical = 1.dp),
-                ) {
-                    Text(
-                        text = when {
-                            locked -> "🔒"
-                            isNext -> "▶"
-                            else -> "NEW"
-                        },
-                        fontSize = if (isNew) 7.sp else 9.sp,
-                        color = if (locked) Sunny else Cocoa,
-                    )
-                }
-            }
-        }
-        Spacer(Modifier.height(3.dp))
-        Text(
-            text = pack.title,
-            color = Cocoa,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            lineHeight = 13.sp,
-        )
-        Spacer(Modifier.height(5.dp))
-        if (locked) {
-            Text(lockProgress, fontSize = 9.sp, color = Cocoa.copy(alpha = 0.8f), textAlign = TextAlign.Center)
-        } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                for (index in 0 until total.coerceAtMost(12)) {
-                    Box(
-                        modifier = Modifier
-                            .size(5.dp)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(if (index < completed) accent else Cocoa.copy(alpha = 0.14f)),
-                    )
-                }
-            }
-            if (total > 12) {
-                Text("$completed/$total", fontSize = 9.sp, color = Cocoa.copy(alpha = 0.7f))
-            }
-        }
+        Text("$stars", color = Cocoa, fontSize = 19.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -274,5 +382,7 @@ private fun accentFor(packId: String): Color = when (packId) {
     "bishops" -> Color(0xFFB39DDB)
     "rooks" -> Color(0xFF90C7A0)
     "queens" -> Color(0xFFF7A8C4)
-    else -> Color(0xFFF2B880)
+    "kings" -> Color(0xFFF2B880)
+    "check" -> Color(0xFF9FD3E8)
+    else -> Color(0xFFF7C59F)
 }
