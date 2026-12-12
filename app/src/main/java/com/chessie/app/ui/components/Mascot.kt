@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.shape.CircleShape
 import com.chessie.app.ui.theme.Cocoa
+import com.chessie.app.ui.theme.LocalReducedMotion
 import com.chessie.app.ui.theme.Warm
 
 @Composable
@@ -30,6 +31,7 @@ fun Mascot(
     modifier: Modifier = Modifier,
     animate: Boolean = true,
 ) {
+    val reduced = LocalReducedMotion.current
     val transition = rememberInfiniteTransition(label = "mascot")
     val bob by transition.animateFloat(
         initialValue = 0f,
@@ -41,7 +43,7 @@ fun Mascot(
         label = "bob",
     )
     val density = LocalDensity.current
-    val amplitude = if (animate) with(density) { dimension.toPx() * 0.03f } else 0f
+    val amplitude = if (animate && !reduced) with(density) { dimension.toPx() * 0.03f } else 0f
     Box(
         modifier = modifier
             .size(dimension)

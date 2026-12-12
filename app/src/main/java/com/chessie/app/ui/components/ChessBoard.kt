@@ -43,6 +43,7 @@ import com.chessie.app.ui.theme.Berry
 import com.chessie.app.ui.theme.BoardDark
 import com.chessie.app.ui.theme.BoardLight
 import com.chessie.app.ui.theme.Cocoa
+import com.chessie.app.ui.theme.LocalReducedMotion
 import com.chessie.app.ui.theme.Sky
 import com.chessie.app.ui.theme.Sunny
 import com.chessie.app.ui.theme.WhitePiece
@@ -65,9 +66,10 @@ fun ChessBoard(
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
+    val reduced = LocalReducedMotion.current
     val shake = remember { Animatable(0f) }
     LaunchedEffect(wobbleId) {
-        if (wobbleId > 0) {
+        if (wobbleId > 0 && !reduced) {
             shake.snapTo(0f)
             shake.animateTo(
                 targetValue = 0f,
@@ -85,7 +87,7 @@ fun ChessBoard(
     }
 
     val pulseTransition = rememberInfiniteTransition(label = "board-pulse")
-    val pulse by pulseTransition.animateFloat(
+    val pulseRaw by pulseTransition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -95,6 +97,7 @@ fun ChessBoard(
         label = "pulse",
     )
 
+    val pulse = if (reduced) 0.45f else pulseRaw
     val destinationSquares = destinations.map { it.to }.toSet()
 
     Box(

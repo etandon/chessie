@@ -53,6 +53,7 @@ import com.chessie.app.ui.theme.BoardLight
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
 import com.chessie.app.ui.theme.Grass
+import com.chessie.app.ui.theme.LocalReducedMotion
 import com.chessie.app.ui.theme.Sky
 import com.chessie.app.ui.theme.Sunny
 import com.chessie.app.ui.theme.WhitePiece
@@ -243,8 +244,9 @@ fun PieceIntroOverlay(
 
 @Composable
 private fun PieceDemo(lesson: PieceLesson, modifier: Modifier = Modifier) {
+    val reduced = LocalReducedMotion.current
     val transition = rememberInfiniteTransition(label = "piece-demo")
-    val pulse by transition.animateFloat(
+    val pulseRaw by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -253,6 +255,7 @@ private fun PieceDemo(lesson: PieceLesson, modifier: Modifier = Modifier) {
         ),
         label = "demo-pulse",
     )
+    val pulse = if (reduced) 0.45f else pulseRaw
     Box(modifier) {
         Canvas(Modifier.fillMaxSize()) {
             val side = size.minDimension

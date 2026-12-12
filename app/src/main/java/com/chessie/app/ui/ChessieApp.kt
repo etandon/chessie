@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -37,13 +38,16 @@ import com.chessie.app.ui.screens.HomeScreen
 import com.chessie.app.ui.screens.PackScreen
 import com.chessie.app.ui.screens.PieceIntroOverlay
 import com.chessie.app.ui.screens.PuzzleScreen
+import com.chessie.app.ui.screens.SettingsScreen
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
+import com.chessie.app.ui.theme.LocalReducedMotion
 
 private sealed interface Screen {
     data object Home : Screen
     data class Pack(val packId: String) : Screen
     data class Puzzle(val packId: String, val puzzleId: String) : Screen
+    data object Settings : Screen
 }
 
 private data class CelebrationState(
@@ -156,11 +160,13 @@ fun ChessieApp() {
             when (val current = screen) {
                 is Screen.Puzzle -> screen = Screen.Pack(current.packId)
                 is Screen.Pack -> screen = Screen.Home
+                Screen.Settings -> screen = Screen.Home
                 Screen.Home -> Unit
             }
         }
     }
 
+    CompositionLocalProvider(LocalReducedMotion provides progress.reducedMotion) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -196,6 +202,7 @@ fun ChessieApp() {
                         audio.gentleRetry()
                         audio.speak(message, flush = true)
                     },
+                    onSettings = { screen = Screen.Settings },
                     onReset = {
                         progress = progressStore.reset()
                         screen = Screen.Home
@@ -219,6 +226,22 @@ fun ChessieApp() {
                         onPuzzle = { puzzle -> openPuzzle(pack.id, puzzle.id) },
                     )
                 }
+            }
+            Screen.Settings -> {
+                SettingsScreen(
+                    progress = progress,
+                    audio = audio,
+                    onSound = { progress = progressStore.setSound(it) },
+                    onVoice = { progress = progressStore.setVoice(it) },
+                    onMotion = { progress = progressStore.setReducedMotion(it) },
+                    onReset = {
+                        progress = progressStore.reset()
+                        screen = Screen.Home
+                        celebration = null
+                        introPackId = null
+                    },
+                    onBack = { screen = Screen.Home },
+                )
             }
             is Screen.Puzzle -> {
                 val pack = displayPack(current.packId)
@@ -295,6 +318,7 @@ fun ChessieApp() {
                 },
             )
         }
+    }
     }
 }
 

@@ -45,6 +45,7 @@ import com.chessie.app.ui.components.StarRow
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
 import com.chessie.app.ui.theme.Grass
+import com.chessie.app.ui.theme.LocalReducedMotion
 
 @Composable
 fun CelebrationOverlay(
@@ -57,10 +58,11 @@ fun CelebrationOverlay(
     audio: ChessieAudio,
     onNext: () -> Unit,
 ) {
+    val reduced = LocalReducedMotion.current
     val confetti = remember { Animatable(0f) }
     var nextReady by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        confetti.animateTo(1f, animationSpec = tween(1200, easing = LinearEasing))
+        if (!reduced) confetti.animateTo(1f, animationSpec = tween(1200, easing = LinearEasing))
         kotlinx.coroutines.delay(600)
         nextReady = true
     }

@@ -31,7 +31,11 @@ class ChessieAudio(context: Context) {
                 if (closed) return@TextToSpeech
                 if (status == TextToSpeech.SUCCESS) {
                     ttsReady = true
-                    runCatching { tts?.language = Locale.US }
+                    runCatching {
+                        tts?.language = Locale.US
+                        tts?.setSpeechRate(0.94f)
+                        tts?.setPitch(1.05f)
+                    }
                     pendingSpeech?.let {
                         pendingSpeech = null
                         speak(it, flush = true)

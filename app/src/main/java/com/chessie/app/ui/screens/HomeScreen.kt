@@ -62,6 +62,7 @@ fun HomeScreen(
     onPlay: () -> Unit,
     onWorld: (String) -> Unit,
     onLockedWorld: (String) -> Unit,
+    onSettings: () -> Unit,
     onReset: () -> Unit,
 ) {
     var showReset by remember { mutableStateOf(false) }
@@ -95,6 +96,19 @@ fun HomeScreen(
                     .padding(8.dp)
                     .testTag("parent-link"),
             )
+            Spacer(Modifier.width(4.dp))
+            val settingsInteraction = remember { MutableInteractionSource() }
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .clickable(interactionSource = settingsInteraction, indication = null, onClick = onSettings)
+                    .testTag("settings-button")
+                    .semantics { contentDescription = "Settings for grown-ups" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("⚙️", fontSize = 18.sp)
+            }
             Spacer(Modifier.weight(1f))
             StarPill(stars = progress.stars, onClick = {
                 audio.speak("You have ${progress.stars} stars!")

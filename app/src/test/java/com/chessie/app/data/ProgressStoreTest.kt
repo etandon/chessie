@@ -43,8 +43,8 @@ class ProgressStoreTest {
         val reset = store.reset()
         assertEquals(0, reset.stars)
         assertTrue(reset.completed.isEmpty())
-        assertTrue(reset.sound)
-        assertTrue(reset.voice)
+        assertFalse(reset.sound)
+        assertFalse(reset.voice)
     }
 
     @Test
@@ -65,9 +65,13 @@ class ProgressStoreTest {
         assertTrue(store.markIntroSeen("knights").introSeen.contains("knights"))
         assertTrue(store.snapshot().introSeen.contains("knights"))
         assertEquals("knights", store.snapshot().lastPackId)
+        assertFalse(store.snapshot().reducedMotion)
+        assertTrue(store.setReducedMotion(true).reducedMotion)
+        assertTrue(store.snapshot().reducedMotion)
 
         val reset = store.reset()
         assertEquals(null, reset.lastPackId)
         assertTrue(reset.introSeen.isEmpty())
+        assertTrue(reset.reducedMotion)
     }
 }
