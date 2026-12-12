@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
@@ -51,6 +52,9 @@ fun ChessBoard(
     pieceAt: (Square) -> Piece?,
     selected: Square?,
     destinations: List<Move>,
+    ghostSquares: Set<Square> = emptySet(),
+    checkSquare: Square? = null,
+    attackFrom: Square? = null,
     lastMove: Pair<Square, Square>?,
     target: Square?,
     hintSource: Square?,
@@ -127,7 +131,17 @@ fun ChessBoard(
             }
 
             selected?.let { square ->
-                val inset = squareSize * 0.04f
+                val outerInset = squareSize * 0.015f
+                drawRect(
+                    color = Cocoa,
+                    topLeft = Offset(
+                        square.file * squareSize + outerInset,
+                        (7 - square.rank) * squareSize + outerInset,
+                    ),
+                    size = Size(squareSize - outerInset * 2, squareSize - outerInset * 2),
+                    style = Stroke(width = squareSize * 0.075f),
+                )
+                val inset = squareSize * 0.045f
                 drawRect(
                     color = Sunny,
                     topLeft = Offset(
@@ -135,7 +149,7 @@ fun ChessBoard(
                         (7 - square.rank) * squareSize + inset,
                     ),
                     size = Size(squareSize - inset * 2, squareSize - inset * 2),
-                    style = Stroke(width = squareSize * 0.065f),
+                    style = Stroke(width = squareSize * 0.045f),
                 )
             }
 
@@ -143,31 +157,60 @@ fun ChessBoard(
                 val centerPoint = center(move.to)
                 if (pieceAt(move.to) != null) {
                     drawCircle(
-                        color = Berry.copy(alpha = 0.72f),
-                        radius = squareSize * 0.36f,
+                        color = Cocoa,
+                        radius = squareSize * 0.39f,
                         center = centerPoint,
-                        style = Stroke(width = squareSize * 0.055f),
+                        style = Stroke(width = squareSize * 0.085f),
                     )
-                    val diagonal = squareSize * 0.30f
-                    for (corner in listOf(
-                        Offset(-diagonal, -diagonal),
-                        Offset(diagonal, -diagonal),
-                        Offset(-diagonal, diagonal),
-                        Offset(diagonal, diagonal),
-                    )) {
-                        drawCircle(
-                            color = Sunny,
-                            radius = squareSize * 0.035f,
-                            center = centerPoint + corner,
-                        )
-                    }
+                    drawCircle(
+                        color = Berry,
+                        radius = squareSize * 0.34f,
+                        center = centerPoint,
+                        style = Stroke(width = squareSize * 0.05f),
+                    )
                 } else {
                     drawCircle(
-                        color = Cocoa.copy(alpha = 0.55f),
-                        radius = squareSize * 0.15f,
+                        color = Cocoa.copy(alpha = 0.92f),
+                        radius = squareSize * 0.16f,
                         center = centerPoint,
                     )
                 }
+            }
+
+            if (attackFrom != null && checkSquare != null) {
+                drawLine(
+                    color = Cocoa.copy(alpha = 0.60f),
+                    start = center(attackFrom),
+                    end = center(checkSquare),
+                    strokeWidth = squareSize * 0.045f,
+                    pathEffect = PathEffect.dashPathEffect(
+                        floatArrayOf(squareSize * 0.12f, squareSize * 0.08f),
+                    ),
+                )
+            }
+
+            checkSquare?.let { kingSquare ->
+                val centerPoint = center(kingSquare)
+                drawRect(
+                    color = Sunny.copy(alpha = 0.22f),
+                    topLeft = Offset(kingSquare.file * squareSize, (7 - kingSquare.rank) * squareSize),
+                    size = Size(squareSize, squareSize),
+                )
+                drawCircle(
+                    color = Sky.copy(alpha = 0.70f),
+                    radius = squareSize * (0.42f + 0.03f * pulse),
+                    center = centerPoint,
+                    style = Stroke(width = squareSize * 0.05f),
+                )
+                drawRect(
+                    color = Cocoa.copy(alpha = 0.55f),
+                    topLeft = Offset(
+                        kingSquare.file * squareSize + squareSize * 0.05f,
+                        (7 - kingSquare.rank) * squareSize + squareSize * 0.05f,
+                    ),
+                    size = Size(squareSize * 0.90f, squareSize * 0.90f),
+                    style = Stroke(width = squareSize * 0.035f),
+                )
             }
 
             target?.let { targetSquare ->
@@ -178,10 +221,16 @@ fun ChessBoard(
                     size = Size(squareSize, squareSize),
                 )
                 drawCircle(
-                    color = Sky.copy(alpha = 0.35f + 0.35f * pulse),
+                    color = Cocoa.copy(alpha = 0.55f),
+                    radius = squareSize * (0.43f + 0.04f * pulse),
+                    center = centerPoint,
+                    style = Stroke(width = squareSize * 0.07f),
+                )
+                drawCircle(
+                    color = Sky.copy(alpha = 0.65f + 0.25f * pulse),
                     radius = squareSize * (0.40f + 0.04f * pulse),
                     center = centerPoint,
-                    style = Stroke(width = squareSize * 0.045f),
+                    style = Stroke(width = squareSize * 0.04f),
                 )
                 val star = starPath(
                     cx = centerPoint.x,
@@ -204,10 +253,12 @@ fun ChessBoard(
                     val piece = pieceAt(square) ?: continue
                     val centerPoint = center(square)
                     val glyph = glyphFor(piece.type)
+                    val isGhost = square in ghostSquares
                     val fill = if (piece.color == PieceColor.WHITE) WhitePiece else Cocoa
                     val outline = if (piece.color == PieceColor.WHITE) Cocoa else WhitePiece
                     val metrics = paint.fontMetrics
                     val baseline = centerPoint.y - (metrics.ascent + metrics.descent) / 2f
+                    paint.alpha = if (isGhost) 90 else 255
                     paint.style = Paint.Style.STROKE
                     paint.strokeWidth = squareSize * 0.038f
                     paint.color = outline.toArgb()
@@ -215,6 +266,15 @@ fun ChessBoard(
                     paint.style = Paint.Style.FILL
                     paint.color = fill.toArgb()
                     native.drawText(glyph, centerPoint.x, baseline, paint)
+                    paint.alpha = 255
+                    if (isGhost) {
+                        drawCircle(
+                            color = Sunny.copy(alpha = 0.9f),
+                            radius = squareSize * 0.38f,
+                            center = centerPoint,
+                            style = Stroke(width = squareSize * 0.06f),
+                        )
+                    }
                 }
             }
 
@@ -262,8 +322,10 @@ fun ChessBoard(
                                 append(piece.type.name.lowercase())
                             }
                             if (square == selected) append(", selected")
+                            if (square in ghostSquares) append(", already captured")
                             if (square in destinationSquares) append(", can move here")
                             if (square == target) append(", star target")
+                            if (square == checkSquare) append(", in check")
                         }
                         Box(
                             modifier = Modifier

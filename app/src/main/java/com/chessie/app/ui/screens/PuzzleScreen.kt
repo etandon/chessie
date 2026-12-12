@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
 import com.chessie.app.puzzles.Puzzle
+import com.chessie.app.puzzles.PuzzleKind
 import com.chessie.app.puzzles.PuzzlePack
 import com.chessie.app.ui.components.ChessBoard
 import com.chessie.app.ui.components.Mascot
@@ -57,12 +58,20 @@ fun PuzzleScreen(
 ) {
     val viewModel = remember(puzzle.id) { PuzzleViewModel(puzzle) }
     var hintPhase by remember { mutableIntStateOf(0) }
+    val instruction = when (puzzle.kind) {
+        PuzzleKind.MATE1 -> "Trap the black king in one move!"
+        PuzzleKind.CHECK -> "Your king is in check! Find a safe move."
+        else -> puzzle.instruction
+    }
 
     LaunchedEffect(puzzle.id) {
-        audio.speak(puzzle.instruction, flush = true)
+        audio.speak(instruction, flush = true)
     }
     LaunchedEffect(viewModel.wobbleId) {
         if (viewModel.wobbleId > 0) audio.gentleRetry()
+    }
+    LaunchedEffect(viewModel.almostId) {
+        if (viewModel.almostId > 0) audio.speak("Almost! The king got away. Look for a check.", flush = false)
     }
     LaunchedEffect(viewModel.hintRequest) {
         if (viewModel.hintRequest == 0) return@LaunchedEffect
@@ -117,10 +126,10 @@ fun PuzzleScreen(
         }
 
         InstructionCard(
-            puzzle = puzzle,
+            instruction = instruction,
             foundTargets = viewModel.foundTargets.size,
             totalTargets = if (viewModel.isCapture) puzzle.targets.size else 0,
-            onSpeak = { audio.speak(puzzle.instruction, flush = true) },
+            onSpeak = { audio.speak(instruction, flush = true) },
             modifier = Modifier.padding(horizontal = 14.dp),
         )
 
@@ -136,6 +145,17 @@ fun PuzzleScreen(
                 pieceAt = viewModel::pieceAt,
                 selected = viewModel.selected,
                 destinations = viewModel.destinations,
+                ghostSquares = if (viewModel.isCapture) viewModel.foundTargets else emptySet(),
+                checkSquare = if (puzzle.kind == PuzzleKind.CHECK && !viewModel.solved) {
+                    viewModel.position.kingSquare(com.chessie.app.engine.Color.WHITE)
+                } else {
+                    null
+                },
+                attackFrom = if (puzzle.kind == PuzzleKind.CHECK && !viewModel.solved) {
+                    viewModel.checkerSquare()
+                } else {
+                    null
+                },
                 lastMove = viewModel.lastMove,
                 target = puzzle.target,
                 hintSource = viewModel.hintSource,
@@ -184,7 +204,7 @@ fun PuzzleScreen(
 
 @Composable
 private fun InstructionCard(
-    puzzle: Puzzle,
+    instruction: String,
     foundTargets: Int,
     totalTargets: Int,
     onSpeak: () -> Unit,
@@ -201,12 +221,12 @@ private fun InstructionCard(
             Mascot(dimension = 40.dp)
             Spacer(Modifier.width(10.dp))
             Text(
-                text = puzzle.instruction,
+                text = instruction,
                 color = Cocoa,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
-                maxLines = 2,
+                maxLines = 4,
                 lineHeight = 22.sp,
             )
             Spacer(Modifier.width(8.dp))

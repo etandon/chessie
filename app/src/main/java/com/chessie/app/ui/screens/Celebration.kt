@@ -22,7 +22,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +49,8 @@ import com.chessie.app.ui.theme.Grass
 @Composable
 fun CelebrationOverlay(
     stars: Int,
+    title: String = "You did it!",
+    detail: String? = null,
     praiseText: String,
     spokenPraise: String,
     hasNext: Boolean,
@@ -53,8 +58,11 @@ fun CelebrationOverlay(
     onNext: () -> Unit,
 ) {
     val confetti = remember { Animatable(0f) }
+    var nextReady by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         confetti.animateTo(1f, animationSpec = tween(1200, easing = LinearEasing))
+        kotlinx.coroutines.delay(600)
+        nextReady = true
     }
     LaunchedEffect(Unit) {
         val starWord = if (stars == 1) "star" else "stars"
@@ -84,7 +92,7 @@ fun CelebrationOverlay(
             Mascot(dimension = 112.dp)
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "You did it!",
+                text = title,
                 color = Cocoa,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
@@ -114,6 +122,16 @@ fun CelebrationOverlay(
                     audio.speak(spokenPraise, flush = true)
                 })
             }
+            if (!detail.isNullOrBlank()) {
+                Text(
+                    text = detail,
+                    color = Cocoa.copy(alpha = 0.76f),
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center,
+                    lineHeight = 17.sp,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                )
+            }
             Spacer(Modifier.height(18.dp))
             BigButton(
                 text = if (hasNext) "Next ▶" else "Pawn Party ▶",
@@ -125,6 +143,7 @@ fun CelebrationOverlay(
                 containerColor = Grass,
                 contentColor = Cocoa,
                 fontSize = 24,
+                enabled = nextReady,
             )
         }
     }

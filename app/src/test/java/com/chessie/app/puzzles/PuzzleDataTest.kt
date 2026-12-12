@@ -45,15 +45,13 @@ class PuzzleDataTest {
 
     @Test
     fun countsMatchQaPlan() {
-        assertEquals(133, repository.allPuzzles.size)
-        assertEquals(12, repository.get("pawns")!!.puzzles.size)
-        assertEquals(6, repository.get("pawns")!!.puzzles.count { it.kind == PuzzleKind.MAZE })
-        assertEquals(6, repository.get("pawns")!!.puzzles.count { it.kind == PuzzleKind.CAPTURE })
-        assertEquals(12, repository.get("knights")!!.puzzles.size)
-        assertEquals(11, repository.get("bishops")!!.puzzles.size)
-        assertEquals(10, repository.get("rooks")!!.puzzles.size)
-        assertEquals(11, repository.get("queens")!!.puzzles.size)
-        assertEquals(12, repository.get("kings")!!.puzzles.size)
+        assertEquals(137, repository.allPuzzles.size)
+        for (packId in listOf("pawns", "knights", "bishops", "rooks", "queens", "kings")) {
+            val pack = repository.get(packId)!!
+            assertEquals("$packId size", 12, pack.puzzles.size)
+            assertEquals("$packId mazes", 6, pack.puzzles.count { it.kind == PuzzleKind.MAZE })
+            assertEquals("$packId captures", 6, pack.puzzles.count { it.kind == PuzzleKind.CAPTURE })
+        }
         assertEquals(15, repository.get("check")!!.puzzles.size)
         assertEquals(50, repository.get("mate1")!!.puzzles.size)
         assertNull(repository.get("does-not-exist"))

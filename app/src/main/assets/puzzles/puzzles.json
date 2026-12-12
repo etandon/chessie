@@ -406,6 +406,18 @@
           "difficulty": 2
         },
         {
+          "id": "maze-bishop-a2-d1",
+          "kind": "maze",
+          "piece": "bishop",
+          "fen": "7k/8/8/8/8/8/B7/K7 w - - 0 1",
+          "start": "a2",
+          "target": "d1",
+          "maxMoves": 2,
+          "instruction": "Walk the bishop to the star!",
+          "hint": "Bishops slide diagonally, as far as the path is clear.",
+          "difficulty": 2
+        },
+        {
           "id": "capture-bishop-1",
           "kind": "capture",
           "piece": "bishop",
@@ -541,6 +553,30 @@
           "piece": "rook",
           "fen": "7k/8/2R5/8/8/8/8/K7 w - - 0 1",
           "start": "c6",
+          "target": "b1",
+          "maxMoves": 2,
+          "instruction": "Walk the rook to the star!",
+          "hint": "Rooks slide in straight lines: across or up and down.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-rook-c1-a2",
+          "kind": "maze",
+          "piece": "rook",
+          "fen": "7k/8/8/8/8/8/8/K1R5 w - - 0 1",
+          "start": "c1",
+          "target": "a2",
+          "maxMoves": 2,
+          "instruction": "Walk the rook to the star!",
+          "hint": "Rooks slide in straight lines: across or up and down.",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-rook-a2-b1",
+          "kind": "maze",
+          "piece": "rook",
+          "fen": "7k/8/8/8/8/8/R7/K7 w - - 0 1",
+          "start": "a2",
           "target": "b1",
           "maxMoves": 2,
           "instruction": "Walk the rook to the star!",
@@ -697,6 +733,18 @@
           "fen": "7k/8/8/5Q2/8/8/8/K7 w - - 0 1",
           "start": "f5",
           "target": "c1",
+          "maxMoves": 2,
+          "instruction": "Walk the queen to the star!",
+          "hint": "The queen slides straight or diagonally. She is super fast!",
+          "difficulty": 2
+        },
+        {
+          "id": "maze-queen-b1-d2",
+          "kind": "maze",
+          "piece": "queen",
+          "fen": "7k/8/8/8/8/8/8/KQ6 w - - 0 1",
+          "start": "b1",
+          "target": "d2",
           "maxMoves": 2,
           "instruction": "Walk the queen to the star!",
           "hint": "The queen slides straight or diagonally. She is super fast!",

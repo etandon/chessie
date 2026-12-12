@@ -19,6 +19,7 @@ enum class TapOutcome {
     MOVED,
     CAPTURED,
     MISSED,
+    ALMOST,
 }
 
 /**
@@ -29,13 +30,19 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
 
     private val initialPosition: Position = puzzle.position ?: Position.start()
     private val captureTargets: Set<Square> = puzzle.targets.toSet()
+    private val checkKing: Square? =
+        if (puzzle.kind == PuzzleKind.CHECK) initialPosition.kingSquare(Color.WHITE) else null
 
     var position by mutableStateOf(initialPosition)
         private set
-    var pieceSquare by mutableStateOf(puzzle.start ?: initialPosition.kingSquare(Color.WHITE))
+    var pieceSquare by mutableStateOf(puzzle.start ?: checkKing ?: initialPosition.kingSquare(Color.WHITE))
         private set
     var selected by mutableStateOf(
-        if (puzzle.kind == PuzzleKind.CAPTURE) puzzle.start else null
+        when (puzzle.kind) {
+            PuzzleKind.CAPTURE -> puzzle.start
+            PuzzleKind.CHECK -> checkKing
+            else -> null
+        }
     )
         private set
     var lastMove by mutableStateOf<Pair<Square, Square>?>(null)
@@ -51,6 +58,10 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
     var wobbleId by mutableStateOf(0)
         private set
     var hintRequest by mutableStateOf(0)
+        private set
+    var hintStage by mutableStateOf(0)
+        private set
+    var almostId by mutableStateOf(0)
         private set
     var hintSource by mutableStateOf<Square?>(null)
         private set
@@ -80,9 +91,51 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
             }
         }
 
-    fun pieceAt(square: Square): Piece? {
-        if (puzzle.kind == PuzzleKind.CAPTURE && square in foundTargets) return null
-        return position.pieceAt(square)
+    fun pieceAt(square: Square): Piece? = position.pieceAt(square)
+
+    /** The black piece currently giving check, for the attack ray. */
+    fun checkerSquare(): Square? {
+        val king = position.kingSquare(Color.WHITE) ?: return null
+        for (rank in 0..7) {
+            for (file in 0..7) {
+                val from = Square(file, rank)
+                val piece = position.pieceAt(from) ?: continue
+                if (piece.color != Color.BLACK) continue
+                if (attacks(piece, from, king)) return from
+            }
+        }
+        return null
+    }
+
+    private fun attacks(piece: Piece, from: Square, to: Square): Boolean {
+        val df = to.file - from.file
+        val dr = to.rank - from.rank
+        val adf = kotlin.math.abs(df)
+        val adr = kotlin.math.abs(dr)
+        return when (piece.type) {
+            com.chessie.app.engine.PieceType.PAWN -> dr == -1 && adf == 1
+            com.chessie.app.engine.PieceType.KNIGHT -> (adf == 1 && adr == 2) || (adf == 2 && adr == 1)
+            com.chessie.app.engine.PieceType.KING -> adf <= 1 && adr <= 1 && (adf + adr > 0)
+            com.chessie.app.engine.PieceType.ROOK ->
+                (df == 0 || dr == 0) && pathClear(from, to)
+            com.chessie.app.engine.PieceType.BISHOP ->
+                adf == adr && pathClear(from, to)
+            com.chessie.app.engine.PieceType.QUEEN ->
+                (df == 0 || dr == 0 || adf == adr) && pathClear(from, to)
+        }
+    }
+
+    private fun pathClear(from: Square, to: Square): Boolean {
+        val df = Integer.signum(to.file - from.file)
+        val dr = Integer.signum(to.rank - from.rank)
+        var f = from.file + df
+        var r = from.rank + dr
+        while (f != to.file || r != to.rank) {
+            if (position.pieceAt(Square(f, r)) != null) return false
+            f += df
+            r += dr
+        }
+        return true
     }
 
     fun tapSquare(square: Square): TapOutcome {
@@ -90,7 +143,8 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
         return when (puzzle.kind) {
             PuzzleKind.CAPTURE -> tapCapture(square)
             PuzzleKind.MAZE -> tapMaze(square)
-            else -> TapOutcome.IGNORED
+            PuzzleKind.CHECK -> tapChecking(square)
+            PuzzleKind.MATE1 -> tapMate(square)
         }
     }
 
@@ -117,11 +171,57 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
         pieceSquare = square
         lastMove = from to square
         selected = null
+        hintSource = null
+        hintDestination = null
         movesPlayed++
         if (square == puzzle.target) {
             solve()
             return TapOutcome.MOVED
         }
+        return TapOutcome.MOVED
+    }
+
+    private fun tapChecking(square: Square): TapOutcome = tapOneMove(square, requireMate = false)
+
+    private fun tapMate(square: Square): TapOutcome = tapOneMove(square, requireMate = true)
+
+    private fun tapOneMove(square: Square, requireMate: Boolean): TapOutcome {
+        if (selected == square) {
+            selected = null
+            return TapOutcome.DESELECTED
+        }
+        if (selected == null) {
+            if (position.pieceAt(square)?.color == Color.WHITE) {
+                selected = square
+                return TapOutcome.SELECTED
+            }
+            registerMiss()
+            return TapOutcome.MISSED
+        }
+        val from = selected ?: return TapOutcome.IGNORED
+        val move = position.legalMovesFrom(from).firstOrNull { it.to == square }
+        if (move == null) {
+            if (position.pieceAt(square)?.color == Color.WHITE) {
+                selected = square
+                return TapOutcome.SELECTED
+            }
+            registerMiss()
+            return TapOutcome.MISSED
+        }
+        val next = position.applyUnchecked(move)
+        if (requireMate && !next.isCheckmate()) {
+            almostId++
+            if (almostId % 2 == 0) showHint()
+            return TapOutcome.ALMOST
+        }
+        position = next
+        lastMove = from to square
+        selected = null
+        hintSource = null
+        hintDestination = null
+        hintStage = 0
+        movesPlayed++
+        solve()
         return TapOutcome.MOVED
     }
 
@@ -149,6 +249,8 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
             return TapOutcome.MISSED
         }
         foundTargets = foundTargets + square
+        hintSource = null
+        hintDestination = null
         movesPlayed++
         if (foundTargets.containsAll(captureTargets)) {
             solve()
@@ -167,7 +269,32 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
     fun requestHint() {
         if (solved) return
         hintsUsed++
-        showHint()
+        if (puzzle.kind == PuzzleKind.MATE1) {
+            hintStage = (hintStage % 3) + 1
+            showMateHint(hintStage)
+        } else {
+            showHint()
+        }
+    }
+
+    private fun showMateHint(stage: Int) {
+        if (stage <= 1) {
+            val checking = position.legalMoves().firstOrNull { move ->
+                position.applyUnchecked(move).isInCheck(Color.BLACK)
+            } ?: return
+            hintSource = checking.from
+            hintDestination = null
+            selected = checking.from
+            hintRequest++
+            return
+        }
+        val mating = position.legalMoves().firstOrNull { move ->
+            position.applyUnchecked(move).isCheckmate()
+        } ?: return
+        hintSource = mating.from
+        hintDestination = if (stage >= 3) mating.to else null
+        selected = mating.from
+        hintRequest++
     }
 
     private fun showHint() {
@@ -176,6 +303,13 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
         if (puzzle.kind == PuzzleKind.CAPTURE) {
             source = puzzle.start ?: return
             destination = puzzle.targets.firstOrNull { it !in foundTargets } ?: return
+        } else if (puzzle.kind == PuzzleKind.MATE1) {
+            showMateHint(maxOf(2, hintStage))
+            return
+        } else if (puzzle.kind == PuzzleKind.CHECK) {
+            source = checkKing ?: selected ?: return
+            destination = position.legalMovesFrom(source).firstOrNull()?.to ?: return
+            selected = source
         } else {
             source = selected ?: pieceSquare ?: return
             val target = puzzle.target ?: return

@@ -5,6 +5,8 @@ data class ProgressSnapshot(
     val stars: Int = 0,
     val sound: Boolean = true,
     val voice: Boolean = true,
+    val lastPackId: String? = null,
+    val introSeen: Set<String> = emptySet(),
 )
 
 interface ProgressStore {
@@ -16,6 +18,10 @@ interface ProgressStore {
     fun setSound(enabled: Boolean): ProgressSnapshot
 
     fun setVoice(enabled: Boolean): ProgressSnapshot
+
+    fun setLastPack(packId: String): ProgressSnapshot
+
+    fun markIntroSeen(packId: String): ProgressSnapshot
 
     fun reset(): ProgressSnapshot
 }
@@ -40,6 +46,16 @@ class InMemoryProgressStore(initial: ProgressSnapshot = ProgressSnapshot()) : Pr
 
     override fun setVoice(enabled: Boolean): ProgressSnapshot {
         state = state.copy(voice = enabled)
+        return state
+    }
+
+    override fun setLastPack(packId: String): ProgressSnapshot {
+        state = state.copy(lastPackId = packId)
+        return state
+    }
+
+    override fun markIntroSeen(packId: String): ProgressSnapshot {
+        state = state.copy(introSeen = state.introSeen + packId)
         return state
     }
 
@@ -80,6 +96,19 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         return next
     }
 
+    override fun setLastPack(packId: String): ProgressSnapshot {
+        val next = snapshot().copy(lastPackId = packId)
+        save(next)
+        return next
+    }
+
+    override fun markIntroSeen(packId: String): ProgressSnapshot {
+        val current = snapshot()
+        val next = current.copy(introSeen = current.introSeen + packId)
+        save(next)
+        return next
+    }
+
     override fun reset(): ProgressSnapshot {
         val next = ProgressSnapshot()
         save(next)
@@ -100,6 +129,8 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             .put("lastDaily", org.json.JSONObject.NULL)
             .put("stickers", org.json.JSONArray())
             .put("settings", org.json.JSONObject().put("sound", snapshot.sound).put("voice", snapshot.voice))
+            .put("lastPack", snapshot.lastPackId ?: "")
+            .put("introSeen", org.json.JSONArray(snapshot.introSeen.toList()))
             .toString()
     }
 
@@ -117,11 +148,20 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         val settings = root.optJSONObject("settings")
         val sound = settings?.optBoolean("sound", true) ?: true
         val voice = settings?.optBoolean("voice", true) ?: true
+        val lastPack = root.optString("lastPack").takeIf { it.isNotBlank() }
+        val introSeen = LinkedHashSet<String>()
+        root.optJSONArray("introSeen")?.let { array ->
+            for (i in 0 until array.length()) {
+                array.optString(i).takeIf { it.isNotBlank() }?.let { introSeen.add(it) }
+            }
+        }
         ProgressSnapshot(
             completed = completed,
             stars = completed.values.sum(),
             sound = sound,
             voice = voice,
+            lastPackId = lastPack,
+            introSeen = introSeen,
         )
     }.getOrDefault(ProgressSnapshot())
 

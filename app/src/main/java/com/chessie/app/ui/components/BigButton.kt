@@ -30,6 +30,7 @@ fun BigButton(
     containerColor: Color = Sunny,
     contentColor: Color = Cocoa,
     fontSize: Int = 32,
+    enabled: Boolean = true,
 ) {
     val interaction = remember { MutableInteractionSource() }
     Box(
@@ -38,6 +39,7 @@ fun BigButton(
             .clickable(
                 interactionSource = interaction,
                 indication = null,
+                enabled = enabled,
                 role = Role.Button,
                 onClick = onClick,
             )

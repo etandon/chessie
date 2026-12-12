@@ -69,7 +69,9 @@ class PuzzleViewModelTest {
 
         assertEquals(TapOutcome.CAPTURED, model.tapSquare(sq("d5")))
         assertEquals(setOf("f5"), model.destinations.map { it.to.algebraic }.toSet())
-        assertNull(model.pieceAt(sq("d5")))
+        // Captured targets stay on the board as ghosts so sliding lines visibly stop.
+        assertNotNull(model.pieceAt(sq("d5")))
+        assertTrue(sq("d5") in model.foundTargets)
         assertNull(model.solveStars)
 
         assertEquals(TapOutcome.CAPTURED, model.tapSquare(sq("f5")))
@@ -118,6 +120,70 @@ class PuzzleViewModelTest {
         model.tapSquare(sq("e5"))
         assertEquals(3, model.movesPlayed)
         assertEquals(2, model.solveStars)
+    }
+
+    @Test
+    fun checkPuzzleStartsWithKingSelectedAndAnySafeMoveWins() {
+        val model = PuzzleViewModel(puzzle("check-1"))
+        assertEquals(sq("b2"), model.selected)
+        assertTrue(model.position.isInCheck())
+        assertEquals(sq("h2"), model.checkerSquare())
+        assertEquals(TapOutcome.MOVED, model.tapSquare(sq("c3")))
+        assertEquals(3, model.solveStars)
+        assertTrue(model.solved)
+    }
+
+    @Test
+    fun checkPuzzleRejectsAnUnsafeSquare() {
+        val model = PuzzleViewModel(puzzle("check-1"))
+        val before = model.position.toFen()
+        assertEquals(TapOutcome.MISSED, model.tapSquare(sq("a2")))
+        assertEquals(1, model.misses)
+        assertNull(model.solveStars)
+        assertEquals(before, model.position.toFen())
+        assertEquals(sq("b2"), model.selected)
+    }
+
+    @Test
+    fun mateInOneAcceptsARealMate() {
+        val model = PuzzleViewModel(puzzle("mate-queen-3"))
+        assertNull(model.selected)
+        assertEquals(TapOutcome.SELECTED, model.tapSquare(sq("e6")))
+        assertEquals(TapOutcome.MOVED, model.tapSquare(sq("e8")))
+        assertEquals(3, model.solveStars)
+        assertTrue(model.position.isCheckmate())
+    }
+
+    @Test
+    fun mateInOneAcceptsAnAlternativeMatingMove() {
+        val model = PuzzleViewModel(puzzle("mate-queen-3"))
+        model.tapSquare(sq("e6"))
+        assertEquals(TapOutcome.MOVED, model.tapSquare(sq("c8")))
+        assertTrue(model.position.isCheckmate())
+        assertEquals(3, model.solveStars)
+    }
+
+    @Test
+    fun mateInOneRejectsALegalNonMate() {
+        val model = PuzzleViewModel(puzzle("mate-queen-3"))
+        val before = model.position.toFen()
+        model.tapSquare(sq("e6"))
+        assertEquals(TapOutcome.ALMOST, model.tapSquare(sq("f7")))
+        assertEquals(0, model.misses)
+        assertEquals(1, model.almostId)
+        assertNull(model.solveStars)
+        assertEquals(before, model.position.toFen())
+        assertEquals(sq("e6"), model.selected)
+    }
+
+    @Test
+    fun legalNonMateIsAlmostNotAWobble() {
+        val model = PuzzleViewModel(puzzle("mate-queen-3"))
+        model.tapSquare(sq("e6"))
+        assertEquals(TapOutcome.ALMOST, model.tapSquare(sq("f7")))
+        assertEquals(0, model.misses)
+        assertEquals(1, model.almostId)
+        assertNull(model.solveStars)
     }
 
     @Test

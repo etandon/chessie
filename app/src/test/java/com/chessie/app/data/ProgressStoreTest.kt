@@ -54,4 +54,20 @@ class ProgressStoreTest {
         assertEquals(3, store.recordSolve("huge", 99).completed["huge"])
         assertEquals(4, store.snapshot().stars)
     }
+
+    @Test
+    fun remembersLastPackAndSeenIntros() {
+        val store = InMemoryProgressStore()
+        assertEquals(null, store.snapshot().lastPackId)
+        assertTrue(store.snapshot().introSeen.isEmpty())
+
+        assertEquals("knights", store.setLastPack("knights").lastPackId)
+        assertTrue(store.markIntroSeen("knights").introSeen.contains("knights"))
+        assertTrue(store.snapshot().introSeen.contains("knights"))
+        assertEquals("knights", store.snapshot().lastPackId)
+
+        val reset = store.reset()
+        assertEquals(null, reset.lastPackId)
+        assertTrue(reset.introSeen.isEmpty())
+    }
 }

@@ -13,10 +13,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
@@ -38,11 +40,13 @@ import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.puzzles.Puzzle
+import com.chessie.app.puzzles.PuzzleKind
 import com.chessie.app.puzzles.PuzzlePack
-import com.chessie.app.ui.components.Mascot
 import com.chessie.app.ui.components.StarRow
+import com.chessie.app.ui.theme.Berry
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
+import com.chessie.app.ui.theme.Sky
 import com.chessie.app.ui.theme.Sunny
 import com.chessie.app.ui.theme.Warm
 
@@ -52,6 +56,7 @@ fun PackScreen(
     progress: ProgressSnapshot,
     audio: ChessieAudio,
     onBack: () -> Unit,
+    onIntro: () -> Unit,
     onPuzzle: (Puzzle) -> Unit,
 ) {
     Column(Modifier.fillMaxSize().background(Cream)) {
@@ -59,7 +64,7 @@ fun PackScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(72.dp)
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val backInteraction = remember { MutableInteractionSource() }
@@ -78,52 +83,115 @@ fun PackScreen(
             ) {
                 Text("◀", fontSize = 24.sp, color = Cocoa)
             }
-            Mascot(dimension = 36.dp, animate = false)
-            Spacer(Modifier.width(10.dp))
             Text(
                 text = "${pack.emoji} ${pack.title}",
                 color = Cocoa,
-                fontSize = 26.sp,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
+                modifier = Modifier.weight(1f),
             )
+            val infoInteraction = remember { MutableInteractionSource() }
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .clip(CircleShape)
+                    .background(Sunny.copy(alpha = 0.35f))
+                    .clickable(interactionSource = infoInteraction, indication = null, onClick = onIntro)
+                    .testTag("pack-info")
+                    .semantics { contentDescription = "How does this piece move?" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("ⓘ", fontSize = 26.sp, color = Cocoa, fontWeight = FontWeight.Bold)
+            }
         }
 
+        val sections = buildList {
+            val mazes = pack.puzzles.filter { it.kind == PuzzleKind.MAZE }
+            val captures = pack.puzzles.filter { it.kind == PuzzleKind.CAPTURE }
+            val checks = pack.puzzles.filter { it.kind == PuzzleKind.CHECK }
+            val mates = pack.puzzles.filter { it.kind == PuzzleKind.MATE1 }
+            if (mazes.isNotEmpty()) add(PackSection("⭐ MAZES", Sky, mazes))
+            if (captures.isNotEmpty()) add(PackSection("🎯 CAPTURES", Berry, captures))
+            if (checks.isNotEmpty()) add(PackSection("🛡️ SAFE KING", Sky, checks))
+            mates.chunked(10).forEachIndexed { index, group ->
+                val first = index * 10 + 1
+                val last = first + group.size - 1
+                add(PackSection("🎉 MATES $first–$last", Berry, group))
+            }
+        }
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 0.dp, bottom = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            itemsIndexed(pack.puzzles) { index, puzzle ->
-                val stars = progress.completed[puzzle.id] ?: 0
-                val unlocked = index == 0 ||
-                    (progress.completed[pack.puzzles[index - 1].id] ?: 0) >= 1
-                PuzzleTile(
-                    index = index,
-                    puzzle = puzzle,
-                    stars = stars,
-                    unlocked = unlocked,
-                    onClick = {
-                        if (unlocked) {
-                            audio.speak("Puzzle ${index + 1}!", flush = true)
-                            onPuzzle(puzzle)
-                        } else {
-                            audio.gentleRetry()
-                            audio.speak("Finish the one before!", flush = false)
-                        }
-                    },
-                )
+            var baseIndex = 0
+            for (section in sections) {
+                val sectionStart = baseIndex
+                item(span = { GridItemSpan(3) }) {
+                    SectionBand(section.label, section.accent)
+                }
+                itemsIndexed(section.puzzles) { index, puzzle ->
+                    val globalIndex = sectionStart + index
+                    StableTile(
+                        index = globalIndex,
+                        puzzle = puzzle,
+                        stars = progress.completed[puzzle.id] ?: 0,
+                        unlocked = isUnlocked(globalIndex, pack, progress),
+                        onClick = {
+                            if (isUnlocked(globalIndex, pack, progress)) {
+                                audio.speak("Puzzle ${globalIndex + 1}!", flush = true)
+                                onPuzzle(puzzle)
+                            } else {
+                                audio.gentleRetry()
+                                audio.speak("Finish the one before!", flush = false)
+                            }
+                        },
+                    )
+                }
+                baseIndex += section.puzzles.size
             }
         }
     }
 }
 
+private data class PackSection(
+    val label: String,
+    val accent: androidx.compose.ui.graphics.Color,
+    val puzzles: List<Puzzle>,
+)
+
+
+private fun isUnlocked(index: Int, pack: PuzzlePack, progress: ProgressSnapshot): Boolean =
+    index == 0 || (index in pack.puzzles.indices &&
+        (progress.completed[pack.puzzles[index - 1].id] ?: 0) >= 1)
+
 @Composable
-private fun PuzzleTile(
+private fun SectionBand(label: String, accent: androidx.compose.ui.graphics.Color) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(accent.copy(alpha = 0.18f))
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            color = Cocoa,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+        )
+    }
+}
+
+@Composable
+private fun StableTile(
     index: Int,
     puzzle: Puzzle,
     stars: Int,
@@ -131,7 +199,7 @@ private fun PuzzleTile(
     onClick: () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(18.dp)
     val completed = stars > 0
     val borderColor = when {
         completed -> Sunny
@@ -145,11 +213,11 @@ private fun PuzzleTile(
     }
     Column(
         modifier = Modifier
-            .height(116.dp)
+            .heightIn(min = 104.dp)
             .alpha(if (unlocked) 1f else 0.40f)
             .clip(shape)
             .background(if (completed) Warm else Cream)
-            .border(if (completed) 4.dp else 2.dp, borderColor, shape)
+            .border(if (completed) 3.dp else 1.5.dp, borderColor, shape)
             .testTag("puzzle-card-${puzzle.id}")
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .semantics { contentDescription = description }
@@ -161,19 +229,20 @@ private fun PuzzleTile(
             Text(
                 text = "${index + 1}",
                 color = Cocoa,
-                fontSize = 36.sp,
+                fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
+                maxLines = 1,
             )
-            Spacer(Modifier.height(6.dp))
-            StarRow(stars = stars, dimension = 15.dp, gap = 2.dp)
+            Spacer(Modifier.height(4.dp))
+            StarRow(stars = stars, dimension = 14.dp, gap = 2.dp)
         } else {
-            Text("🔒", fontSize = 30.sp)
-            Spacer(Modifier.height(6.dp))
+            Text("🔒", fontSize = 26.sp)
+            Spacer(Modifier.height(4.dp))
             Text(
                 text = "${index + 1}",
                 color = Cocoa.copy(alpha = 0.65f),
-                fontSize = 16.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
             )
         }
