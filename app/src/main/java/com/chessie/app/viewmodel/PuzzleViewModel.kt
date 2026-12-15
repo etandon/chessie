@@ -57,6 +57,8 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
         private set
     var wobbleId by mutableStateOf(0)
         private set
+    var missSquare by mutableStateOf<Square?>(null)
+        private set
     var hintRequest by mutableStateOf(0)
         private set
     var hintStage by mutableStateOf(0)
@@ -165,7 +167,7 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
             if (position.pieceAt(square)?.color == Color.WHITE) {
                 return TapOutcome.IGNORED
             }
-            registerMiss()
+            registerMiss(square)
             return TapOutcome.MISSED
         }
         position = position.applyUnchecked(move).withSideToMove(Color.WHITE)
@@ -196,7 +198,7 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
                 selected = square
                 return TapOutcome.SELECTED
             }
-            registerMiss()
+            registerMiss(square)
             return TapOutcome.MISSED
         }
         val from = selected ?: return TapOutcome.IGNORED
@@ -206,7 +208,7 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
                 selected = square
                 return TapOutcome.SELECTED
             }
-            registerMiss()
+            registerMiss(square)
             return TapOutcome.MISSED
         }
         val next = position.applyUnchecked(move)
@@ -235,7 +237,7 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
                 selected = square
                 return TapOutcome.SELECTED
             }
-            registerMiss()
+            registerMiss(square)
             return TapOutcome.MISSED
         }
         val from = selected ?: return TapOutcome.IGNORED
@@ -245,7 +247,7 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
                 selected = square
                 return TapOutcome.SELECTED
             }
-            registerMiss()
+            registerMiss(square)
             return TapOutcome.MISSED
         }
         val next = position.applyUnchecked(move)
@@ -276,7 +278,7 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
         }
         if (selected == null) {
             selected = pawnSquare
-            registerMiss()
+            registerMiss(square)
             return TapOutcome.MISSED
         }
         val move = position.legalMovesFrom(pawnSquare)
@@ -285,7 +287,7 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
             if (position.pieceAt(square)?.color == Color.WHITE) {
                 return TapOutcome.IGNORED
             }
-            registerMiss()
+            registerMiss(square)
             return TapOutcome.MISSED
         }
         foundTargets = foundTargets + square
@@ -298,8 +300,9 @@ class PuzzleViewModel(private val puzzle: Puzzle) {
         return TapOutcome.CAPTURED
     }
 
-    private fun registerMiss() {
+    private fun registerMiss(square: Square? = null) {
         misses++
+        missSquare = square
         wobbleId++
         if (misses % 2 == 0) {
             showHint()

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -21,22 +22,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
+import com.chessie.app.engine.Square
 import com.chessie.app.puzzles.Puzzle
 import com.chessie.app.puzzles.PuzzleKind
 import com.chessie.app.puzzles.PuzzlePack
+import com.chessie.app.puzzles.SolvedSnapshot
 import com.chessie.app.ui.components.ChessBoard
 import com.chessie.app.ui.components.Mascot
 import com.chessie.app.ui.components.StarIcon
@@ -54,10 +60,19 @@ fun PuzzleScreen(
     puzzle: Puzzle,
     audio: ChessieAudio,
     onBack: () -> Unit,
-    onSolved: (stars: Int) -> Unit,
+    onSolved: (SolvedSnapshot) -> Unit,
+    reviewMode: Boolean = false,
+    reviewNextLabel: String = "NEXT ▶",
+    reviewNextDescription: String = "Next",
+    reviewNextOnClickLabel: String = "Go to next puzzle",
+    onReviewBack: () -> Unit = {},
+    onReviewNext: () -> Unit = {},
 ) {
     val viewModel = remember(puzzle.id) { PuzzleViewModel(puzzle) }
-    var hintPhase by remember { mutableIntStateOf(0) }
+    val fontScale = LocalDensity.current.fontScale
+    var almostMessage by remember { mutableStateOf<String?>(null) }
+    var hintVisible by remember { mutableStateOf(false) }
+    var missMark by remember { mutableStateOf<Square?>(null) }
     val instruction = when (puzzle.kind) {
         PuzzleKind.MATE1 -> "Trap the black king in one move!"
         PuzzleKind.CHECK -> "Your king is in check! Find a safe move."
@@ -68,24 +83,68 @@ fun PuzzleScreen(
         audio.speak(instruction, flush = true)
     }
     LaunchedEffect(viewModel.wobbleId) {
-        if (viewModel.wobbleId > 0) audio.gentleRetry()
+        if (viewModel.wobbleId > 0) {
+            audio.gentleRetry()
+            missMark = viewModel.missSquare
+            if (viewModel.misses % 2 == 1) {
+                audio.speak("Hmm. Try another square.", flush = true)
+            }
+            delay(500)
+            missMark = null
+        }
     }
     LaunchedEffect(viewModel.almostId) {
-        if (viewModel.almostId > 0) audio.speak("Almost! The king got away. Look for a check.", flush = false)
+        if (viewModel.almostId > 0) {
+            val line = when (puzzle.kind) {
+                PuzzleKind.TACTIC -> "Almost! Look for a trick."
+                else -> "Almost! The king got away. Look for a check."
+            }
+            audio.speak(line, flush = true)
+            almostMessage = "Almost! Try another move."
+            delay(2000)
+            almostMessage = null
+        }
+    }
+    LaunchedEffect(viewModel.movesPlayed) {
+        if (viewModel.movesPlayed > 0) almostMessage = null
     }
     LaunchedEffect(viewModel.hintRequest) {
         if (viewModel.hintRequest == 0) return@LaunchedEffect
-        audio.speak(puzzle.hint, flush = false)
-        hintPhase = 1
-        delay(650)
-        hintPhase = 2
-        delay(1500)
-        hintPhase = 0
+        hintVisible = true
+        audio.speak(puzzle.hint, flush = true)
     }
     LaunchedEffect(viewModel.solveStars) {
         val stars = viewModel.solveStars ?: return@LaunchedEffect
+        hintVisible = false
+        almostMessage = null
+        missMark = null
         audio.star()
-        onSolved(stars)
+        onSolved(
+            SolvedSnapshot(
+                stars = stars,
+                lastMove = viewModel.lastMove,
+                position = viewModel.position,
+                foundTargets = viewModel.foundTargets,
+            )
+        )
+    }
+
+    if (reviewMode) {
+        ReviewScreen(
+            pack = pack,
+            puzzle = puzzle,
+            audio = audio,
+            position = viewModel.position,
+            lastMove = viewModel.lastMove,
+            foundTargets = viewModel.foundTargets,
+            stars = viewModel.solveStars ?: 0,
+            reviewNextLabel = reviewNextLabel,
+            reviewNextDescription = reviewNextDescription,
+            reviewNextOnClickLabel = reviewNextOnClickLabel,
+            onBack = onReviewBack,
+            onNext = onReviewNext,
+        )
+        return
     }
 
     Column(
@@ -96,7 +155,7 @@ fun PuzzleScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(64.dp)
+                .heightIn(min = 64.dp)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -108,10 +167,15 @@ fun PuzzleScreen(
                     .clickable(
                         interactionSource = backInteraction,
                         indication = null,
+                        role = Role.Button,
+                        onClickLabel = "Back to puzzles",
                         onClick = onBack,
                     )
                     .testTag("puzzle-back")
-                    .semantics { contentDescription = "Back to puzzles" },
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = "Back to puzzles"
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Text("◀", fontSize = 24.sp, color = Cocoa)
@@ -119,7 +183,7 @@ fun PuzzleScreen(
             Text(
                 text = "${pack.emoji} ${pack.title}",
                 color = Cocoa,
-                fontSize = 20.sp,
+                fontSize = if (fontScale >= 1.5f) 14.sp else 20.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
@@ -129,6 +193,8 @@ fun PuzzleScreen(
             instruction = instruction,
             foundTargets = viewModel.foundTargets.size,
             totalTargets = if (viewModel.isCapture) puzzle.targets.size else 0,
+            almostMessage = almostMessage,
+            hintCaption = if (hintVisible) puzzle.hint else null,
             onSpeak = { audio.speak(instruction, flush = true) },
             modifier = Modifier.padding(horizontal = 14.dp),
         )
@@ -158,11 +224,14 @@ fun PuzzleScreen(
                 },
                 lastMove = viewModel.lastMove,
                 target = puzzle.target,
-                hintSource = viewModel.hintSource,
-                hintDestination = viewModel.hintDestination,
-                hintPhase = hintPhase,
+                hintSource = if (hintVisible) viewModel.hintSource else null,
+                hintDestination = if (hintVisible) viewModel.hintDestination else null,
+                hintPhase = if (hintVisible) 2 else 0,
                 wobbleId = viewModel.wobbleId,
+                missSquare = missMark,
                 onSquareTap = { square ->
+                    hintVisible = false
+                    almostMessage = null
                     when (viewModel.tapSquare(square)) {
                         TapOutcome.MOVED -> audio.move()
                         TapOutcome.CAPTURED -> audio.capture()
@@ -176,7 +245,7 @@ fun PuzzleScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(76.dp)
+                .heightIn(min = 76.dp)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.End,
@@ -190,10 +259,15 @@ fun PuzzleScreen(
                     .clickable(
                         interactionSource = hintInteraction,
                         indication = null,
+                        role = Role.Button,
+                        onClickLabel = "Show a hint",
                         onClick = { viewModel.requestHint() },
                     )
                     .testTag("hint-button")
-                    .semantics { contentDescription = "Hint" },
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = "Hint"
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Text("💡", fontSize = 30.sp)
@@ -207,6 +281,8 @@ private fun InstructionCard(
     instruction: String,
     foundTargets: Int,
     totalTargets: Int,
+    almostMessage: String?,
+    hintCaption: String?,
     onSpeak: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -226,11 +302,33 @@ private fun InstructionCard(
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
-                maxLines = 4,
+                maxLines = 6,
                 lineHeight = 22.sp,
             )
             Spacer(Modifier.width(8.dp))
             SpeakerButton(onClick = onSpeak)
+        }
+        almostMessage?.let { message ->
+            Text(
+                text = message,
+                color = Cocoa,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .padding(top = 6.dp)
+                    .testTag("almost-caption"),
+            )
+        }
+        hintCaption?.let { caption ->
+            Text(
+                text = caption,
+                color = Cocoa.copy(alpha = 0.82f),
+                fontSize = 15.sp,
+                lineHeight = 19.sp,
+                modifier = Modifier
+                    .padding(top = 6.dp)
+                    .testTag("hint-caption"),
+            )
         }
         if (totalTargets > 0) {
             Spacer(Modifier.height(8.dp))
@@ -258,16 +356,29 @@ private fun InstructionCard(
 }
 
 @Composable
-private fun SpeakerButton(onClick: () -> Unit) {
+private fun SpeakerButton(
+    onClick: () -> Unit,
+    tag: String = "speaker-button",
+    description: String = "Hear the instruction",
+) {
     val interaction = remember { MutableInteractionSource() }
     Box(
         modifier = Modifier
             .size(52.dp)
             .clip(CircleShape)
             .background(Cream)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .testTag("speaker-button")
-            .semantics { contentDescription = "Hear the instruction" },
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                role = Role.Button,
+                onClickLabel = description,
+                onClick = onClick,
+            )
+            .testTag(tag)
+            .semantics {
+                role = Role.Button
+                contentDescription = description
+            },
         contentAlignment = Alignment.Center,
     ) {
         Text("🔊", fontSize = 24.sp)

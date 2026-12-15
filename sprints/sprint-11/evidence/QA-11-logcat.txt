@@ -1,0 +1,386 @@
+--------- beginning of main
+12-14 22:04:09.091 D/EGL_emulation( 3673): app_time_stats: avg=15.75ms min=2.81ms max=42.17ms count=34
+12-14 22:04:09.892 D/audioserver(  412): logFgsApiBegin: FGS Logger Transaction failed, -129
+12-14 22:04:09.896 W/AS.PlaybackActivityMon(  565): No piid assigned for invalid/internal port id 18
+12-14 22:04:09.897 D/AudioTrack( 3673): stop(18): called with 2880 frames delivered
+12-14 22:04:09.925 W/AS.PlaybackActivityMon(  565): No piid assigned for invalid/internal port id 18
+12-14 22:04:09.951 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(14)
+12-14 22:04:09.990 I/GoogleTTSServiceImpl( 2230): Synthesis request for locale eng-USA and name en-US-language
+12-14 22:04:09.991 I/GoogleTTSServiceImpl( 2230): TTS dispatch: en-us-x-iog-lstm-embedded
+12-14 22:04:09.991 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(17)
+12-14 22:04:10.002 D/AudioTrack( 3673): stop(18): called with 8640 frames delivered
+12-14 22:04:10.089 D/AudioFlinger(  412): Client defaulted notificationFrames to 2048 for frameCount 4096
+12-14 22:04:10.100 D/EGL_emulation( 3673): app_time_stats: avg=19.12ms min=3.58ms max=76.44ms count=30
+12-14 22:04:10.100 D/audioserver(  412): logFgsApiBegin: FGS Logger Transaction failed, -129
+12-14 22:04:10.221 D/audioserver(  412): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-14 22:04:10.229 D/AF::Track(  412): interceptBuffer: took 1238us to intercept 0 tracks
+12-14 22:04:10.335 D/TrafficStats(  893): tagSocket(84) with statsTag=0xffffff81, statsUid=-1
+12-14 22:04:10.336 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffff81, statsUid=-1
+12-14 22:04:10.343 D/TrafficStats(  893): tagSocket(84) with statsTag=0xffffff81, statsUid=-1
+12-14 22:04:10.344 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffff81, statsUid=-1
+12-14 22:04:10.348 I/resolv  (  364): ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-14 22:04:10.348 I/resolv  (  364): ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-14 22:04:10.351 I/resolv  (  364): ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-14 22:04:10.351 I/resolv  (  364): resolv_cache_lookup: FOUND IN CACHE entry=0xb400007a8f194130
+12-14 22:04:10.351 I/resolv  (  364): ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-14 22:04:10.351 I/resolv  (  364): resolv_cache_lookup: FOUND IN CACHE entry=0xb40000792f1926d0
+12-14 22:04:10.355 I/resolv  (  364): res_nsend: used send_dg 32 terrno: 0
+12-14 22:04:10.356 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffffff, statsUid=-1
+12-14 22:04:10.356 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffffff, statsUid=-1
+12-14 22:04:10.356 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffffff, statsUid=-1
+12-14 22:04:10.357 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffffff, statsUid=-1
+12-14 22:04:10.357 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffffff, statsUid=-1
+12-14 22:04:10.357 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffffff, statsUid=-1
+12-14 22:04:10.358 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffffff, statsUid=-1
+12-14 22:04:10.358 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffffff, statsUid=-1
+12-14 22:04:10.358 D/NetworkMonitor/100(  893): PROBE_DNS www.google.com 23ms OK 142.251.151.119,142.251.150.119,142.251.155.119,142.251.152.119,142.251.154.119,142.251.157.119,142.251.153.119,142.251.156.119
+12-14 22:04:10.358 I/resolv  (  364): res_nsend: used send_dg 47 terrno: 0
+12-14 22:04:10.359 D/TrafficStats(  893): tagSocket(84) with statsTag=0xffffffff, statsUid=-1
+12-14 22:04:10.364 I/resolv  (  364): GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-14 22:04:10.365 D/NetworkMonitor/100(  893): PROBE_DNS connectivitycheck.gstatic.com 29ms OK 142.251.150.120
+12-14 22:04:10.367 I/resolv  (  364): res_nmkquery: (QUERY, IN, A)
+12-14 22:04:10.367 I/resolv  (  364): resolv_cache_lookup: FOUND IN CACHE entry=0xb40000792f1926d0
+12-14 22:04:10.367 I/resolv  (  364): doQuery: rcode=0, ancount=8, return value=272
+12-14 22:04:10.367 I/resolv  (  364): res_nmkquery: (QUERY, IN, AAAA)
+12-14 22:04:10.371 I/resolv  (  364): GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-14 22:04:10.372 I/resolv  (  364): res_nmkquery: (QUERY, IN, AAAA)
+12-14 22:04:10.372 I/resolv  (  364): res_nmkquery: (QUERY, IN, A)
+12-14 22:04:10.372 I/resolv  (  364): resolv_cache_lookup: FOUND IN CACHE entry=0xb400007a8f194130
+12-14 22:04:10.372 I/resolv  (  364): doQuery: rcode=0, ancount=1, return value=92
+12-14 22:04:10.382 I/resolv  (  364): res_nsend: used send_dg 32 terrno: 0
+12-14 22:04:10.382 I/resolv  (  364): doQuery: rcode=0, ancount=0, return value=32
+12-14 22:04:10.382 I/resolv  (  364): res_nsend: used send_dg 47 terrno: 0
+12-14 22:04:10.383 I/resolv  (  364): doQuery: rcode=0, ancount=0, return value=47
+12-14 22:04:10.383 D/TrafficStats(  893): tagSocket(84) with statsTag=0xffffff81, statsUid=-1
+12-14 22:04:10.383 D/TrafficStats(  893): tagSocket(119) with statsTag=0xffffff81, statsUid=-1
+12-14 22:04:11.196 D/EGL_emulation( 3673): app_time_stats: avg=15.48ms min=1.61ms max=42.88ms count=22
+12-14 22:04:11.217 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(55)
+12-14 22:04:11.273 W/BpBinder( 3825): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-14 22:04:11.274 W/ProcessState( 3825): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 22:04:11.796 W/AudioFlinger(  412): write blocked for 485 msecs, 1 delayed writes, thread 13
+12-14 22:04:12.003 I/hwservicemanager(  164): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-14 22:04:12.004 I/Gralloc4( 3825): mapper 4.x is not supported
+--------- beginning of kernel
+12-14 22:04:12.007 I/servicemanager(  163): Caller(pid=3825,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-14 22:04:12.247 D/EGL_emulation( 3673): app_time_stats: avg=497.29ms min=244.55ms max=750.02ms count=2
+12-14 22:04:12.252 I/Choreographer( 3673): Skipped 58 frames!  The application may be doing too much work on its main thread.
+12-14 22:04:12.303 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(3)
+12-14 22:04:12.769 I/Choreographer( 3673): Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-14 22:04:12.937 I/HWUI    ( 3673): Davey! duration=1372ms; Flags=0, FrameTimelineVsyncId=17758, IntendedVsync=159398909869, Vsync=159748909855, InputEventId=0, HandleInputStart=159754406909, AnimationStart=159754409451, PerformTraversalsStart=159774800784, DrawStart=159774889617, FrameDeadline=159898909849, FrameInterval=159753957492, FrameStartTime=16666666, SyncQueued=159777871242, SyncStart=159829274284, IssueDrawCommandsStart=159829432576, SwapBuffers=159873124034, FrameCompleted=160822448534, DequeueBufferDuration=846500, QueueBufferDuration=253875, GpuCompleted=160822448534, SwapBuffersCompleted=160580092201, DisplayPresentTime=0, CommandSubmissionCompleted=159873124034, 
+--------- beginning of system
+12-14 22:04:13.136 W/Looper  (  806): Slow delivery took 359ms wmshell.main h=android.os.Handler c=com.android.wm.shell.onehanded.OneHandedTimeoutHandler$$ExternalSyntheticLambda0@f3bcf4 m=0
+12-14 22:04:13.217 I/HWUI    ( 3673): Davey! duration=829ms; Flags=0, FrameTimelineVsyncId=17775, IntendedVsync=159765576521, Vsync=159815576519, InputEventId=0, HandleInputStart=159830625284, AnimationStart=159830626367, PerformTraversalsStart=159835312034, DrawStart=159835353784, FrameDeadline=160848909811, FrameInterval=159830615826, FrameStartTime=16666666, SyncQueued=159836316159, SyncStart=160580496118, IssueDrawCommandsStart=160580567326, SwapBuffers=160823894743, FrameCompleted=161339104868, DequeueBufferDuration=514496209, QueueBufferDuration=133250, GpuCompleted=161331445160, SwapBuffersCompleted=161339104868, DisplayPresentTime=0, CommandSubmissionCompleted=160823894743, 
+12-14 22:04:13.228 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(4)
+12-14 22:04:13.430 I/HWUI    ( 3673): Davey! duration=1599ms; Flags=0, FrameTimelineVsyncId=17786, IntendedVsync=159848909851, Vsync=160815576479, InputEventId=0, HandleInputStart=160830111284, AnimationStart=160830113909, PerformTraversalsStart=160837135784, DrawStart=160837193743, FrameDeadline=161348909791, FrameInterval=160829348534, FrameStartTime=16666666, SyncQueued=160839122243, SyncStart=161339582826, IssueDrawCommandsStart=161339803743, SwapBuffers=161553592076, FrameCompleted=161948893077, DequeueBufferDuration=624916, QueueBufferDuration=241500, GpuCompleted=161948893077, SwapBuffersCompleted=161556748368, DisplayPresentTime=0, CommandSubmissionCompleted=161553592076, 
+12-14 22:04:13.431 D/EGL_emulation( 3673): app_time_stats: avg=334.69ms min=217.04ms max=452.35ms count=2
+12-14 22:04:13.440 I/resolv  (  364): GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-14 22:04:13.446 I/resolv  (  364): res_nmkquery: (QUERY, IN, A)
+12-14 22:04:13.466 I/resolv  (  364): res_nmkquery: (QUERY, IN, AAAA)
+12-14 22:04:13.475 I/resolv  (  364): resolv_cache_lookup: FOUND IN CACHE entry=0xb4000079df197e80
+12-14 22:04:13.478 I/resolv  (  364): doQuery: rcode=0, ancount=8, return value=317
+12-14 22:04:13.523 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(37)
+12-14 22:04:13.562 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(2)
+12-14 22:04:13.575 I/resolv  (  364): res_nsend: used send_dg 37 terrno: 0
+12-14 22:04:13.580 I/resolv  (  364): doQuery: rcode=0, ancount=0, return value=37
+12-14 22:04:13.586 D/TrafficStats(  893): tagSocket(120) with statsTag=0xffffff81, statsUid=-1
+12-14 22:04:13.604 I/HWUI    ( 3673): Davey! duration=1323ms; Flags=0, FrameTimelineVsyncId=17803, IntendedVsync=160832243145, Vsync=161332243125, InputEventId=0, HandleInputStart=161356910368, AnimationStart=161356912368, PerformTraversalsStart=161363500701, DrawStart=161363590785, FrameDeadline=161965576433, FrameInterval=161346832660, FrameStartTime=16666666, SyncQueued=161554480410, SyncStart=161556825660, IssueDrawCommandsStart=161556909368, SwapBuffers=161950008743, FrameCompleted=162157748577, DequeueBufferDuration=4917, QueueBufferDuration=715792, GpuCompleted=162157748577, SwapBuffersCompleted=162009647243, DisplayPresentTime=0, CommandSubmissionCompleted=161950008743, 
+12-14 22:04:13.708 D/NetworkMonitor/100(  893): PROBE_FALLBACK http://play.googleapis.com/generate_204 time=307ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Tue, 15 Dec 2026 03:04:13 GMT], X-Android-Received-Millis=[1797303853705], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797303853654]}
+12-14 22:04:13.767 I/com.chessie.app( 3673): Background concurrent mark compact GC freed 5620KB AllocSpace bytes, 2(104KB) LOS objects, 49% free, 5407KB/10MB, paused 3.116ms,23.724ms total 764.468ms
+12-14 22:04:13.840 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(60)
+12-14 22:04:13.844 D/OomAdjuster(  565): Not killing cached processes
+12-14 22:04:14.011 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(48)
+12-14 22:04:14.061 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(2)
+12-14 22:04:14.088 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(1)
+12-14 22:04:14.229 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(14)
+12-14 22:04:14.332 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(7)
+12-14 22:04:14.453 D/EGL_emulation( 3673): app_time_stats: avg=66.94ms min=2.10ms max=252.94ms count=11
+12-14 22:04:14.554 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(27)
+12-14 22:04:14.670 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(40)
+12-14 22:04:14.762 D/AF::Track(  412): interceptBuffer: took 577us to intercept 0 tracks
+12-14 22:04:14.827 D/AndroidRuntime( 3831): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 22:04:14.828 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:14.828 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:14.837 I/AndroidRuntime( 3831): Using default boot image
+12-14 22:04:14.837 I/AndroidRuntime( 3831): Leaving lock profiling enabled
+12-14 22:04:14.847 I/app_process( 3831): Core platform API reporting enabled, enforcing=false
+12-14 22:04:14.850 I/app_process( 3831): Using CollectorTypeCMC GC.
+12-14 22:04:14.875 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(10)
+12-14 22:04:14.935 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:14.935 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:15.038 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:15.038 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:15.071 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(5)
+12-14 22:04:15.142 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:15.143 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:15.194 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(5)
+12-14 22:04:15.309 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:15.310 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:15.384 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(6)
+12-14 22:04:15.412 D/nativeloader( 3831): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-14 22:04:15.413 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:15.413 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:15.427 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(3)
+12-14 22:04:15.485 D/nativeloader( 3831): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-14 22:04:15.485 D/app_process( 3831): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-14 22:04:15.485 D/app_process( 3831): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-14 22:04:15.542 D/nativeloader( 3831): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-14 22:04:15.557 D/nativeloader( 3831): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-14 22:04:15.594 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:15.594 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:15.613 W/app_process( 3831): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-14 22:04:15.617 W/app_process( 3831): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-14 22:04:15.618 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(1)
+12-14 22:04:15.695 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:15.695 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:15.812 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:15.812 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:15.827 D/EGL_emulation( 3673): app_time_stats: avg=98.10ms min=17.78ms max=226.87ms count=7
+12-14 22:04:15.844 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(21)
+12-14 22:04:15.980 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:15.981 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:16.034 D/nativeloader( 3831): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-14 22:04:16.039 D/AndroidRuntime( 3831): Calling main entry com.android.commands.uiautomator.Launcher
+12-14 22:04:16.055 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(4)
+12-14 22:04:16.079 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(8)
+12-14 22:04:16.084 D/UiAutomationConnection( 3831): Created on user UserHandle{0}
+12-14 22:04:16.084 I/UiAutomation( 3831): Initialized for user 0 on display 0
+12-14 22:04:16.084 W/UiAutomation( 3831): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-14 22:04:16.088 D/AccessibilityManagerService(  565): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-14 22:04:16.088 I/UiAutomationManager(  565): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-14 22:04:16.105 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:16.105 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:16.111 W/MagnificationConnectionManager(  565): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-14 22:04:16.120 I/AiAiEcho( 1428): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 22:04:16.124 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.124 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.124 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.124 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.124 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.124 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.124 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.124 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.125 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.127 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.127 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.131 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.141 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.141 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.141 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.141 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.141 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.141 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.141 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.142 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.142 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.142 D/BatterySaverPolicy(  565): accessibility changed to true, updating policy.
+12-14 22:04:16.232 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:16.332 W/Looper  (  565): Slow dispatch took 189ms main h=android.os.Handler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda0@219232 m=0
+12-14 22:04:16.332 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:16.332 V/UiAutomation( 3831): Init UiAutomation@3f9ef8d[id=10, displayId=0, flags=0]
+12-14 22:04:16.334 W/MagnificationConnectionManager(  565): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-14 22:04:16.334 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.334 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.335 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.335 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.335 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.335 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.335 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.335 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.337 I/AiAiEcho( 1428): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 22:04:16.337 I/AiAiEcho( 1428): EchoTargets: 
+12-14 22:04:16.337 I/AiAiEcho( 1428): Filtered by AiAi flag check: 
+12-14 22:04:16.337 I/AiAiEcho( 1428): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:16.340 W/Looper  (  806): Slow dispatch took 117ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda0@2873421 m=0
+12-14 22:04:16.359 I/AiAiEcho( 1428): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:16.367 I/AiAiEcho( 1428): #remoteViewsTwiddler: feature disabled.
+12-14 22:04:16.368 I/AiAiEcho( 1428): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 22:04:16.368 I/AiAiEcho( 1428): EchoTargets: 
+12-14 22:04:16.368 I/AiAiEcho( 1428): Filtered by AiAi flag check: 
+12-14 22:04:16.368 I/AiAiEcho( 1428): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:16.368 I/AiAiEcho( 1428): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:16.368 I/AiAiEcho( 1428): #remoteViewsTwiddler: feature disabled.
+12-14 22:04:16.368 I/AiAiEcho( 1428): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 22:04:16.368 I/AiAiEcho( 1428): EchoTargets: 
+12-14 22:04:16.368 I/AiAiEcho( 1428): Filtered by AiAi flag check: 
+12-14 22:04:16.368 I/AiAiEcho( 1428): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:16.368 I/AiAiEcho( 1428): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:16.368 I/AiAiEcho( 1428): #remoteViewsTwiddler: feature disabled.
+12-14 22:04:16.369 I/AiAiEcho( 1428): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-14 22:04:16.370 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.370 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.371 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:16.372 I/AiAiEcho( 1428): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 22:04:16.374 I/AiAiEcho( 1428): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 22:04:16.426 D/SsBaseTemplateCard( 1299): No text view can be set up
+12-14 22:04:16.426 D/SsBaseTemplateCard( 1299): Passed-in item info is null
+12-14 22:04:16.426 D/SsBaseTemplateCard( 1299): Passed-in item info is null
+12-14 22:04:16.426 D/SsBaseTemplateCard( 1299): Passed-in item info is null
+12-14 22:04:16.426 I/SsBaseTemplateCard( 1299): Secondary card pane is null
+12-14 22:04:16.447 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:16.447 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:16.451 D/SsMediaDataProvider(  806): Forwarding Smartspace updates []
+12-14 22:04:16.452 W/PageIndicator(  806): Total number of pages invalid: 0. Assuming 1 page.
+12-14 22:04:16.486 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(8)
+12-14 22:04:16.545 I/AiAiEcho( 1428): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 22:04:16.551 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:16.551 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:16.553 I/HWUI    ( 3673): Davey! duration=788ms; Flags=0, FrameTimelineVsyncId=18030, IntendedVsync=163965576353, Vsync=164215576343, InputEventId=0, HandleInputStart=164240423036, AnimationStart=164240424328, PerformTraversalsStart=164246833286, DrawStart=164246923869, FrameDeadline=164598909661, FrameInterval=164222105744, FrameStartTime=16666666, SyncQueued=164249373744, SyncStart=164407835953, IssueDrawCommandsStart=164408398370, SwapBuffers=164582279786, FrameCompleted=164912645328, DequeueBufferDuration=130125167, QueueBufferDuration=285625, GpuCompleted=164912645328, SwapBuffersCompleted=164713334620, DisplayPresentTime=0, CommandSubmissionCompleted=164582279786, 
+12-14 22:04:18.266 I/AiAiEcho( 1428): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 22:04:18.283 I/AiAiEcho( 1428): EchoTargets: 
+12-14 22:04:18.283 I/AiAiEcho( 1428): Filtered by AiAi flag check: 
+12-14 22:04:18.283 I/AiAiEcho( 1428): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.284 I/AiAiEcho( 1428): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.284 I/AiAiEcho( 1428): #remoteViewsTwiddler: feature disabled.
+12-14 22:04:18.285 I/AiAiEcho( 1428): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 22:04:18.285 I/AiAiEcho( 1428): EchoTargets: 
+12-14 22:04:18.285 I/AiAiEcho( 1428): Filtered by AiAi flag check: 
+12-14 22:04:18.285 I/AiAiEcho( 1428): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.285 I/AiAiEcho( 1428): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.285 I/AiAiEcho( 1428): #remoteViewsTwiddler: feature disabled.
+12-14 22:04:18.285 I/AiAiEcho( 1428): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 22:04:18.285 I/AiAiEcho( 1428): EchoTargets: 
+12-14 22:04:18.285 I/AiAiEcho( 1428): Filtered by AiAi flag check: 
+12-14 22:04:18.285 I/AiAiEcho( 1428): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.285 I/AiAiEcho( 1428): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.294 I/AiAiEcho( 1428): #remoteViewsTwiddler: feature disabled.
+12-14 22:04:18.047 W/[    C1] sched(    0): RT throttling activated
+12-14 22:04:18.295 W/EventThread(  416): Faking VSYNC due to driver stall for thread app
+12-14 22:04:18.302 I/AiAiEcho( 1428): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-14 22:04:18.303 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:18.303 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:18.312 D/SsMediaDataProvider(  806): Forwarding Smartspace updates []
+12-14 22:04:18.313 I/AiAiEcho( 1428): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 22:04:18.322 D/SsBaseTemplateCard( 1299): No text view can be set up
+12-14 22:04:18.322 I/AiAiEcho( 1428): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 22:04:18.323 D/SsBaseTemplateCard( 1299): Passed-in item info is null
+12-14 22:04:18.323 D/SsBaseTemplateCard( 1299): Passed-in item info is null
+12-14 22:04:18.323 D/SsBaseTemplateCard( 1299): Passed-in item info is null
+12-14 22:04:18.323 I/SsBaseTemplateCard( 1299): Secondary card pane is null
+12-14 22:04:18.325 W/PageIndicator(  806): Total number of pages invalid: 0. Assuming 1 page.
+12-14 22:04:18.387 D/EGL_emulation( 3673): app_time_stats: avg=752.15ms min=178.15ms max=1878.88ms count=3
+12-14 22:04:18.408 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:18.408 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:18.415 W/AudioFlinger(  412): write blocked for 1848 msecs, 2 delayed writes, thread 13
+12-14 22:04:18.415 D/AudioFlinger(  412): mixer(0xb400007d5759d8e0) throttle end: throttle time(9)
+12-14 22:04:18.455 W/MagnificationConnectionManager(  565): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-14 22:04:18.457 D/AccessibilityManagerService(  565): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-14 22:04:18.465 D/AudioTrack( 2230): stop(22): called with 90000 frames delivered
+12-14 22:04:18.520 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:18.520 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:18.668 D/AndroidRuntime( 3831): Shutting down VM
+12-14 22:04:18.674 W/system_server(  565): Long monitor contention with owner binder:565_1D (1631) at void com.android.server.accessibility.AccessibilityManagerService.unregisterUiTestAutomationService(android.accessibilityservice.IAccessibilityServiceClient)(AccessibilityManagerService.java:1507) waiters=0 in int com.android.server.accessibility.AccessibilityWindowManager.addAccessibilityInteractionConnection(android.view.IWindow, android.os.IBinder, android.view.accessibility.IAccessibilityInteractionConnection, java.lang.String, int) for 218ms
+12-14 22:04:18.675 I/BistoHotwordHelper( 1444): (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-14 22:04:18.683 W/Looper  (  565): Slow dispatch took 217ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@46d4d2c> m=0
+12-14 22:04:18.689 W/Looper  (  565): Slow delivery took 234ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@c1573f5> m=0
+12-14 22:04:18.689 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.690 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.690 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.691 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.691 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.691 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.691 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.691 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.692 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:18.692 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:18.694 I/AiAiEcho( 1428): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 22:04:18.697 I/AiAiEcho( 1428): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 22:04:18.699 I/AiAiEcho( 1428): EchoTargets: 
+12-14 22:04:18.699 I/AiAiEcho( 1428): Filtered by AiAi flag check: 
+12-14 22:04:18.699 I/AiAiEcho( 1428): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.699 I/AiAiEcho( 1428): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.699 I/AiAiEcho( 1428): #remoteViewsTwiddler: feature disabled.
+12-14 22:04:18.699 I/AiAiEcho( 1428): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 22:04:18.699 I/AiAiEcho( 1428): EchoTargets: 
+12-14 22:04:18.699 I/AiAiEcho( 1428): Filtered by AiAi flag check: 
+12-14 22:04:18.699 I/AiAiEcho( 1428): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.699 I/AiAiEcho( 1428): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.699 I/AiAiEcho( 1428): #remoteViewsTwiddler: feature disabled.
+12-14 22:04:18.699 I/AiAiEcho( 1428): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 22:04:18.699 I/AiAiEcho( 1428): EchoTargets: 
+12-14 22:04:18.699 I/AiAiEcho( 1428): Filtered by AiAi flag check: 
+12-14 22:04:18.699 I/AiAiEcho( 1428): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.699 I/AiAiEcho( 1428): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 22:04:18.699 I/AiAiEcho( 1428): #remoteViewsTwiddler: feature disabled.
+12-14 22:04:18.699 I/AiAiEcho( 1428): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-14 22:04:18.704 I/HWUI    ( 3673): Davey! duration=2622ms; Flags=0, FrameTimelineVsyncId=18066, IntendedVsync=164415576335, Vsync=164898909649, InputEventId=0, HandleInputStart=164909832036, AnimationStart=164909834661, PerformTraversalsStart=164912981411, DrawStart=164913038203, FrameDeadline=165165576305, FrameInterval=164909298245, FrameStartTime=16666666, SyncQueued=164915624953, SyncStart=165071330662, IssueDrawCommandsStart=165071439703, SwapBuffers=166933180746, FrameCompleted=167194016329, DequeueBufferDuration=20542, QueueBufferDuration=2306416, GpuCompleted=167194016329, SwapBuffersCompleted=166981092121, DisplayPresentTime=0, CommandSubmissionCompleted=166933180746, 
+12-14 22:04:18.706 I/AiAiEcho( 1428): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 22:04:18.707 I/AiAiEcho( 1428): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 22:04:18.708 D/SsBaseTemplateCard( 1299): No text view can be set up
+12-14 22:04:18.709 D/SsBaseTemplateCard( 1299): Passed-in item info is null
+12-14 22:04:18.709 D/SsBaseTemplateCard( 1299): Passed-in item info is null
+12-14 22:04:18.709 D/SsBaseTemplateCard( 1299): Passed-in item info is null
+12-14 22:04:18.709 I/SsBaseTemplateCard( 1299): Secondary card pane is null
+12-14 22:04:18.723 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.724 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.725 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.725 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.725 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.725 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.725 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.726 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.726 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.726 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.725 D/SsMediaDataProvider(  806): Forwarding Smartspace updates []
+12-14 22:04:18.726 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.732 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.732 I/Choreographer( 3673): Skipped 129 frames!  The application may be doing too much work on its main thread.
+12-14 22:04:18.747 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.747 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.747 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.747 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.747 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.747 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.747 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.748 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.748 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.748 W/IPCThreadState(  565): Sending oneway calls to frozen process.
+12-14 22:04:18.749 W/Looper  (  565): Drained
+12-14 22:04:18.749 D/BatterySaverPolicy(  565): accessibility changed to false, updating policy.
+12-14 22:04:18.813 W/PageIndicator(  806): Total number of pages invalid: 0. Assuming 1 page.
+12-14 22:04:18.817 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:18.817 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:18.924 D/audioserver(  412): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-14 22:04:18.953 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:18.953 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:18.995 W/Looper  (  806): Drained
+12-14 22:04:18.996 W/Looper  (  806): Slow dispatch took 264ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda0@7f97046 m=0
+12-14 22:04:19.082 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:19.082 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:19.106 W/system_server(  565): Long monitor contention with owner binder:565_8 (895) at void com.android.server.accessibility.AccessibilityWindowManager.removeAccessibilityInteractionConnection(android.view.IWindow)(AccessibilityWindowManager.java:1462) waiters=2 in java.util.List com.android.server.accessibility.AccessibilityManagerService.getEnabledAccessibilityServiceList(int, int) for 248ms
+12-14 22:04:19.129 D/audioserver(  412): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-14 22:04:19.192 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:19.192 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:19.195 I/HWUI    ( 3673): Davey! duration=2559ms; Flags=0, FrameTimelineVsyncId=18102, IntendedVsync=164915576315, Vsync=165115576307, InputEventId=0, HandleInputStart=165128761703, AnimationStart=165128764120, PerformTraversalsStart=166909362787, DrawStart=166909834121, FrameDeadline=167215576223, FrameInterval=165127444703, FrameStartTime=16666666, SyncQueued=166926040121, SyncStart=166989655621, IssueDrawCommandsStart=166989902329, SwapBuffers=167271778371, FrameCompleted=167538627496, DequeueBufferDuration=6253583, QueueBufferDuration=217959, GpuCompleted=167538627496, SwapBuffersCompleted=167282492413, DisplayPresentTime=0, CommandSubmissionCompleted=167271778371, 
+12-14 22:04:19.333 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:19.333 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:19.434 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:19.435 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:19.495 I/HWUI    ( 3673): Davey! duration=2658ms; Flags=0, FrameTimelineVsyncId=18126, IntendedVsync=165148909639, Vsync=167298909553, InputEventId=0, HandleInputStart=167319879621, AnimationStart=167319882788, PerformTraversalsStart=167323549413, DrawStart=167323590204, FrameDeadline=167565576209, FrameInterval=167310186413, FrameStartTime=16666666, SyncQueued=167325153204, SyncStart=167325169079, IssueDrawCommandsStart=167325237038, SwapBuffers=167562020996, FrameCompleted=167807751746, DequeueBufferDuration=196019667, QueueBufferDuration=756041, GpuCompleted=167807751746, SwapBuffersCompleted=167773726413, DisplayPresentTime=0, CommandSubmissionCompleted=167562020996, 
+12-14 22:04:19.601 D/EGL_emulation( 3673): app_time_stats: avg=188.90ms min=45.27ms max=310.39ms count=4
+12-14 22:04:19.624 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:19.624 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:19.730 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:19.730 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:19.954 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:19.954 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:20.063 W/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-14 22:04:20.063 E/android.hardware.audio@7.1-impl.ranchu(  368): pcmWrite:260 failure: -1
+12-14 22:04:20.138 I/logd    (  167): logdr: UID=2000 GID=2000 PID=3845 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

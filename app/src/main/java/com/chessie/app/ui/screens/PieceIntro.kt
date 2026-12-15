@@ -8,6 +8,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,10 +22,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -35,13 +39,17 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.chessie.app.audio.ChessieAudio
 import com.chessie.app.engine.PieceType
 import com.chessie.app.engine.Square
 import com.chessie.app.puzzles.PuzzlePack
@@ -53,6 +61,7 @@ import com.chessie.app.ui.theme.BoardLight
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
 import com.chessie.app.ui.theme.Grass
+import com.chessie.app.ui.theme.LocalHighContrast
 import com.chessie.app.ui.theme.LocalReducedMotion
 import com.chessie.app.ui.theme.Sky
 import com.chessie.app.ui.theme.Sunny
@@ -107,7 +116,7 @@ fun lessonFor(packId: String): PieceLesson? = when (packId) {
     "check" -> PieceLesson(
         "check", PieceType.KING, "Check! Help the king",
         "Move, block, or take the checker!",
-        "Your king is in check! Move away, block the checker, or take it. Ask TIM!",
+        "Your king is in check! Move away, block the checker, or take it.",
         kingNeighbours(),
     )
     "mate1" -> PieceLesson(
@@ -163,6 +172,7 @@ private fun kingNeighbours(): List<Square> {
 @Composable
 fun PieceIntroOverlay(
     pack: PuzzlePack,
+    audio: ChessieAudio,
     onClose: () -> Unit,
     onTry: () -> Unit,
 ) {
@@ -170,20 +180,28 @@ fun PieceIntroOverlay(
         onClose()
         return
     }
-    val scrim = remember { MutableInteractionSource() }
+    LaunchedEffect(pack.id) {
+        audio.speak("${lesson.title}. ${lesson.spoken}", flush = true)
+    }
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Cocoa.copy(alpha = 0.45f))
-            .clickable(interactionSource = scrim, indication = null) { },
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .background(Cocoa.copy(alpha = 0.45f))
+                .pointerInput(Unit) {
+                    detectTapGestures { }
+                },
+        )
         Column(
             modifier = Modifier
                 .widthIn(max = 340.dp)
                 .fillMaxWidth(0.90f)
                 .clip(RoundedCornerShape(28.dp))
                 .background(Cream)
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 18.dp, vertical = 16.dp)
                 .testTag("piece-intro-${pack.id}"),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -195,11 +213,20 @@ fun PieceIntroOverlay(
                 val close = remember { MutableInteractionSource() }
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
-                        .clickable(interactionSource = close, indication = null, onClick = onClose)
+                        .clickable(
+                            interactionSource = close,
+                            indication = null,
+                            role = Role.Button,
+                            onClickLabel = "Close lesson",
+                            onClick = onClose,
+                        )
                         .testTag("intro-close")
-                        .semantics { contentDescription = "Close" },
+                        .semantics {
+                            role = Role.Button
+                            contentDescription = "Close"
+                        },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text("✕", fontSize = 20.sp, color = Cocoa.copy(alpha = 0.7f))
@@ -216,14 +243,38 @@ fun PieceIntroOverlay(
                     lineHeight = 24.sp,
                     modifier = Modifier.weight(1f),
                 )
+                val introSpeakerInteraction = remember { MutableInteractionSource() }
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(Cream)
+                        .clickable(
+                            interactionSource = introSpeakerInteraction,
+                            indication = null,
+                            role = Role.Button,
+                            onClickLabel = "Replay lesson",
+                            onClick = {
+                                audio.speak("${lesson.title}. ${lesson.spoken}", flush = true)
+                            },
+                        )
+                        .testTag("intro-speaker")
+                        .semantics {
+                            role = Role.Button
+                            contentDescription = "Hear the lesson"
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("🔊", fontSize = 22.sp)
+                }
             }
             Spacer(Modifier.height(6.dp))
             Text(
                 text = lesson.caption,
-                color = Cocoa.copy(alpha = 0.78f),
-                fontSize = 14.sp,
+                color = Cocoa.copy(alpha = 0.86f),
+                fontSize = 16.sp,
                 textAlign = TextAlign.Center,
-                lineHeight = 18.sp,
+                lineHeight = 21.sp,
             )
             Spacer(Modifier.height(10.dp))
             PieceDemo(
@@ -251,6 +302,9 @@ fun PieceIntroOverlay(
 @Composable
 private fun PieceDemo(lesson: PieceLesson, modifier: Modifier = Modifier) {
     val reduced = LocalReducedMotion.current
+    val highContrast = LocalHighContrast.current
+    val lightSquare = if (highContrast) Color(0xFFFFF6DC) else BoardLight
+    val darkSquare = if (highContrast) Color(0xFF3F6B3A) else BoardDark
     val transition = rememberInfiniteTransition(label = "piece-demo")
     val pulseRaw by transition.animateFloat(
         initialValue = 0f,
@@ -272,7 +326,7 @@ private fun PieceDemo(lesson: PieceLesson, modifier: Modifier = Modifier) {
                 for (file in 0..7) {
                     val dark = (file + rank) % 2 == 0
                     drawRect(
-                        color = if (dark) BoardDark else BoardLight,
+                        color = if (dark) darkSquare else lightSquare,
                         topLeft = Offset(left + file * square, top + (7 - rank) * square),
                         size = Size(square, square),
                     )

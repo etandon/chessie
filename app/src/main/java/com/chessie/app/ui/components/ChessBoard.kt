@@ -25,7 +25,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
@@ -43,6 +45,7 @@ import com.chessie.app.ui.theme.Berry
 import com.chessie.app.ui.theme.BoardDark
 import com.chessie.app.ui.theme.BoardLight
 import com.chessie.app.ui.theme.Cocoa
+import com.chessie.app.ui.theme.Cream
 import com.chessie.app.ui.theme.LocalHighContrast
 import com.chessie.app.ui.theme.LocalReducedMotion
 import com.chessie.app.ui.theme.Sky
@@ -63,6 +66,12 @@ fun ChessBoard(
     hintDestination: Square?,
     hintPhase: Int,
     wobbleId: Int,
+    solutionArrows: List<Pair<Square, Square>> = emptyList(),
+    solutionProgress: Float = 1f,
+    missSquare: Square? = null,
+    reviewMode: Boolean = false,
+    reviewSource: Square? = null,
+    escapeCrosses: List<Square> = emptyList(),
     onSquareTap: (Square) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -101,7 +110,11 @@ fun ChessBoard(
         label = "pulse",
     )
 
-    val pulse = if (reduced) 0.45f else pulseRaw
+    val pulse = when {
+        reviewMode -> 0f
+        reduced -> 0.45f
+        else -> pulseRaw
+    }
     val destinationSquares = destinations.map { it.to }.toSet()
 
     Box(
@@ -128,11 +141,90 @@ fun ChessBoard(
             }
 
             lastMove?.let { (from, to) ->
-                for (square in listOf(from, to)) {
+                if (reviewMode) {
+                    for (square in listOf(from, to)) {
+                        drawRect(
+                            color = Sunny.copy(alpha = 0.40f),
+                            topLeft = Offset(square.file * squareSize, (7 - square.rank) * squareSize),
+                            size = Size(squareSize, squareSize),
+                        )
+                        val haloInset = squareSize * 0.035f
+                        drawRect(
+                            color = Cream.copy(alpha = 0.95f),
+                            topLeft = Offset(
+                                square.file * squareSize + haloInset,
+                                (7 - square.rank) * squareSize + haloInset,
+                            ),
+                            size = Size(squareSize - haloInset * 2, squareSize - haloInset * 2),
+                            style = Stroke(width = squareSize * 0.075f),
+                        )
+                        val cocoaInset = squareSize * 0.07f
+                        drawRect(
+                            color = Cocoa,
+                            topLeft = Offset(
+                                square.file * squareSize + cocoaInset,
+                                (7 - square.rank) * squareSize + cocoaInset,
+                            ),
+                            size = Size(squareSize - cocoaInset * 2, squareSize - cocoaInset * 2),
+                            style = Stroke(width = squareSize * 0.04f),
+                        )
+                    }
+                } else {
+                    val moveFill = if (highContrast) 0.46f else 0.34f
+                    for (square in listOf(from, to)) {
+                        drawRect(
+                            color = Sunny.copy(alpha = moveFill),
+                            topLeft = Offset(square.file * squareSize, (7 - square.rank) * squareSize),
+                            size = Size(squareSize, squareSize),
+                        )
+                        val inset = squareSize * 0.035f
+                        drawRect(
+                            color = Cocoa.copy(alpha = 0.60f),
+                            topLeft = Offset(
+                                square.file * squareSize + inset,
+                                (7 - square.rank) * squareSize + inset,
+                            ),
+                            size = Size(squareSize - inset * 2, squareSize - inset * 2),
+                            style = Stroke(width = squareSize * 0.035f),
+                        )
+                    }
+                }
+            }
+
+            reviewSource?.let { square ->
+                val inset = squareSize * 0.04f
+                drawRect(
+                    color = Cream.copy(alpha = 0.95f),
+                    topLeft = Offset(
+                        square.file * squareSize + inset,
+                        (7 - square.rank) * squareSize + inset,
+                    ),
+                    size = Size(squareSize - inset * 2, squareSize - inset * 2),
+                    style = Stroke(width = squareSize * 0.085f),
+                )
+                val inner = squareSize * 0.075f
+                drawRect(
+                    color = Cocoa,
+                    topLeft = Offset(
+                        square.file * squareSize + inner,
+                        (7 - square.rank) * squareSize + inner,
+                    ),
+                    size = Size(squareSize - inner * 2, squareSize - inner * 2),
+                    style = Stroke(width = squareSize * 0.05f),
+                )
+            }
+
+            if (!reviewMode) {
+                missSquare?.let { square ->
+                    val inset = squareSize * 0.03f
                     drawRect(
-                        color = Sunny.copy(alpha = 0.20f),
-                        topLeft = Offset(square.file * squareSize, (7 - square.rank) * squareSize),
-                        size = Size(squareSize, squareSize),
+                        color = com.chessie.app.ui.theme.Berry,
+                        topLeft = Offset(
+                            square.file * squareSize + inset,
+                            (7 - square.rank) * squareSize + inset,
+                        ),
+                        size = Size(squareSize - inset * 2, squareSize - inset * 2),
+                        style = Stroke(width = squareSize * 0.065f),
                     )
                 }
             }
@@ -285,6 +377,68 @@ fun ChessBoard(
                 }
             }
 
+            if (solutionArrows.isNotEmpty()) {
+                val perArrow = 1f / solutionArrows.size
+                for ((index, arrow) in solutionArrows.withIndex()) {
+                    val progress = ((solutionProgress - index * perArrow) / perArrow).coerceIn(0f, 1f)
+                    if (progress <= 0f) continue
+                    val start = center(arrow.first)
+                    val destination = center(arrow.second)
+                    val dx = destination.x - start.x
+                    val dy = destination.y - start.y
+                    val fullLength = kotlin.math.sqrt(dx * dx + dy * dy)
+                    if (fullLength < 1f) continue
+                    val ux = dx / fullLength
+                    val uy = dy / fullLength
+                    val arrowLength = (fullLength - squareSize * 0.22f).coerceAtLeast(squareSize * 0.25f)
+                    val tip = Offset(start.x + ux * arrowLength * progress, start.y + uy * arrowLength * progress)
+                    drawLine(
+                        color = Cream.copy(alpha = 0.95f),
+                        start = start,
+                        end = tip,
+                        strokeWidth = squareSize * 0.13f,
+                        cap = StrokeCap.Round,
+                    )
+                    drawLine(
+                        color = Cocoa,
+                        start = start,
+                        end = tip,
+                        strokeWidth = squareSize * 0.075f,
+                        cap = StrokeCap.Round,
+                    )
+                    val headLength = squareSize * 0.24f
+                    val headWidth = squareSize * 0.19f
+                    val base = Offset(tip.x - ux * headLength, tip.y - uy * headLength)
+                    val headPath = Path().apply {
+                        moveTo(tip.x, tip.y)
+                        lineTo(base.x - uy * headWidth, base.y + ux * headWidth)
+                        lineTo(base.x + uy * headWidth, base.y - ux * headWidth)
+                        close()
+                    }
+                    drawPath(headPath, color = Cocoa)
+                    drawPath(headPath, color = Cream.copy(alpha = 0.85f), style = Stroke(width = squareSize * 0.035f))
+                }
+            }
+
+            for (square in escapeCrosses) {
+                val centerPoint = center(square)
+                val occupied = pieceAt(square) != null
+                val crossCenter = if (occupied) {
+                    Offset(centerPoint.x + squareSize * 0.27f, centerPoint.y - squareSize * 0.27f)
+                } else {
+                    centerPoint
+                }
+                val arm = squareSize * if (occupied) 0.12f else 0.16f
+                val startA = Offset(crossCenter.x - arm, crossCenter.y - arm)
+                val endA = Offset(crossCenter.x + arm, crossCenter.y + arm)
+                val startB = Offset(crossCenter.x - arm, crossCenter.y + arm)
+                val endB = Offset(crossCenter.x + arm, crossCenter.y - arm)
+                drawLine(Cream.copy(alpha = 0.95f), startA, endA, strokeWidth = squareSize * 0.085f, cap = StrokeCap.Round)
+                drawLine(Cream.copy(alpha = 0.95f), startB, endB, strokeWidth = squareSize * 0.085f, cap = StrokeCap.Round)
+                drawLine(Cocoa, startA, endA, strokeWidth = squareSize * 0.05f, cap = StrokeCap.Round)
+                drawLine(Cocoa, startB, endB, strokeWidth = squareSize * 0.05f, cap = StrokeCap.Round)
+            }
+
             if (hintPhase > 0 && hintSource != null) {
                 val centerPoint = center(hintSource)
                 drawCircle(
@@ -312,6 +466,7 @@ fun ChessBoard(
             }
         }
 
+        if (!reviewMode) {
         Column(Modifier.fillMaxSize()) {
             for (row in 0..7) {
                 Row(Modifier.weight(1f).fillMaxWidth()) {
@@ -348,6 +503,7 @@ fun ChessBoard(
                     }
                 }
             }
+        }
         }
     }
 }

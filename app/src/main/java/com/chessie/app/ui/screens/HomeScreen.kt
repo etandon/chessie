@@ -1,5 +1,8 @@
 package com.chessie.app.ui.screens
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,15 +11,21 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -39,7 +48,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -47,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
 import com.chessie.app.data.ProgressSnapshot
+import com.chessie.app.puzzles.ParentGate
 import com.chessie.app.puzzles.PuzzlePack
 import com.chessie.app.ui.components.BigButton
 import com.chessie.app.ui.components.StarIcon
@@ -68,12 +80,12 @@ fun HomeScreen(
     onWorld: (String) -> Unit,
     onLockedWorld: (String) -> Unit,
     onSettings: () -> Unit,
-    onReset: () -> Unit,
     onDaily: () -> Unit,
     onStickers: () -> Unit,
+    mapScroll: ScrollState = rememberScrollState(),
 ) {
-    var showReset by remember { mutableStateOf(false) }
     var showGate by remember { mutableStateOf(false) }
+    val fontScale = LocalDensity.current.fontScale
     val checkSolved = packs.firstOrNull { it.id == "check" }
         ?.puzzles?.count { (progress.completed[it.id] ?: 0) > 0 } ?: 0
     val mateLocked = checkSolved < 5
@@ -87,35 +99,54 @@ fun HomeScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(48.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val adultInteraction = remember { MutableInteractionSource() }
-            Text(
-                text = "For grown-ups",
-                color = Cocoa.copy(alpha = 0.55f),
-                fontSize = 9.sp,
+            Box(
                 modifier = Modifier
+                    .height(48.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .clickable(
                         interactionSource = adultInteraction,
                         indication = null,
-                    ) { showReset = true }
-                    .padding(8.dp)
-                    .testTag("parent-link"),
-            )
-            Spacer(Modifier.width(4.dp))
+                        role = Role.Button,
+                        onClickLabel = "Open parent gate",
+                    ) { showGate = true }
+                    .testTag("parent-link")
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = "For grown-ups. Open settings."
+                    }
+                    .padding(horizontal = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "For grown-ups",
+                    color = Cocoa.copy(alpha = 0.80f),
+                    fontSize = 12.sp,
+                )
+            }
+            Spacer(Modifier.width(2.dp))
             val settingsInteraction = remember { MutableInteractionSource() }
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
-                    .clickable(interactionSource = settingsInteraction, indication = null) { showGate = true }
+                    .clickable(
+                        interactionSource = settingsInteraction,
+                        indication = null,
+                        role = Role.Button,
+                        onClickLabel = "Open parent gate",
+                    ) { showGate = true }
                     .testTag("settings-button")
-                    .semantics { contentDescription = "Settings for grown-ups" },
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = "Settings for grown-ups"
+                    },
                 contentAlignment = Alignment.Center,
             ) {
-                Text("⚙️", fontSize = 18.sp)
+                Text("⚙️", fontSize = 20.sp)
             }
             Spacer(Modifier.weight(1f))
             StarPill(stars = progress.stars, onClick = {
@@ -129,8 +160,9 @@ fun HomeScreen(
             Text(
                 text = "Chessie's Adventure",
                 color = Cocoa,
-                fontSize = 22.sp,
+                fontSize = if (fontScale >= 1.5f) 14.sp else 22.sp,
                 fontWeight = FontWeight.Bold,
+                maxLines = 1,
             )
         }
 
@@ -144,12 +176,21 @@ fun HomeScreen(
             Row(
                 modifier = Modifier
                     .weight(1f)
-                    .height(44.dp)
+                    .height(48.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Warm)
-                    .clickable(interactionSource = dailyInteraction, indication = null, onClick = onDaily)
+                    .clickable(
+                        interactionSource = dailyInteraction,
+                        indication = null,
+                        role = Role.Button,
+                        onClickLabel = "Open daily puzzle",
+                        onClick = onDaily,
+                    )
                     .testTag("daily-button")
-                    .semantics { contentDescription = "Daily puzzle" },
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = "Daily puzzle"
+                    },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
             ) {
@@ -159,7 +200,7 @@ fun HomeScreen(
             }
             Row(
                 modifier = Modifier
-                    .height(44.dp)
+                    .height(48.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Sunny.copy(alpha = 0.3f))
                     .padding(horizontal = 10.dp)
@@ -173,61 +214,91 @@ fun HomeScreen(
             val stickerInteraction = remember { MutableInteractionSource() }
             Box(
                 modifier = Modifier
-                    .size(44.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
                     .background(Sunny.copy(alpha = 0.3f))
-                    .clickable(interactionSource = stickerInteraction, indication = null, onClick = onStickers)
+                    .clickable(
+                        interactionSource = stickerInteraction,
+                        indication = null,
+                        role = Role.Button,
+                        onClickLabel = "Open sticker book",
+                        onClick = onStickers,
+                    )
                     .testTag("sticker-button")
-                    .semantics { contentDescription = "Sticker book" },
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = "Sticker book"
+                    },
                 contentAlignment = Alignment.Center,
             ) { Text("📖", fontSize = 19.sp) }
         }
 
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
         ) {
-            MapPath(
-                islandCount = packs.size,
-                modifier = Modifier.fillMaxSize(),
-            )
+            val islandHeight = when {
+                fontScale >= 1.5f -> 112.dp
+                fontScale >= 1.3f -> 108.dp
+                else -> 96.dp
+            }
+            val rowUnit = islandHeight + 6.dp
+            val rows = (packs.size + 1) / 2
+            val contentHeight = maxOf(maxHeight, rowUnit * rows)
             Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.SpaceEvenly,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(mapScroll),
             ) {
-                for (row in 0 until (packs.size + 1) / 2) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(contentHeight),
+                ) {
+                    MapPath(
+                        islandCount = packs.size,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.SpaceEvenly,
                     ) {
-                        for (col in 0 until 2) {
-                            val index = row * 2 + col
-                            val pack = packs.getOrNull(index)
-                            if (pack != null) {
-                                val solved = pack.puzzles.count { (progress.completed[it.id] ?: 0) > 0 }
-                                val locked = pack.id == "mate1" && mateLocked
-                                IslandNode(
-                                    pack = pack,
-                                    number = index + 1,
-                                    solved = solved,
-                                    total = pack.puzzles.size,
-                                    isNext = pack.id == nextPackId && !locked,
-                                    isNew = pack.id == "mate1" && !locked && solved == 0,
-                                    locked = locked,
-                                    gateDone = checkSolved,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = {
-                                        if (locked) {
-                                            onLockedWorld("Escape $checkSolved of 5 safe kings first!")
-                                        } else {
-                                            onWorld(pack.id)
-                                        }
-                                    },
-                                )
-                            } else {
-                                Spacer(Modifier.weight(1f))
+                        for (row in 0 until rows) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                for (col in 0 until 2) {
+                                    val index = row * 2 + col
+                                    val pack = packs.getOrNull(index)
+                                    if (pack != null) {
+                                        val solved = pack.puzzles.count { (progress.completed[it.id] ?: 0) > 0 }
+                                        val locked = pack.id == "mate1" && mateLocked
+                                        IslandNode(
+                                            pack = pack,
+                                            number = index + 1,
+                                            solved = solved,
+                                            total = pack.puzzles.size,
+                                            isNext = pack.id == nextPackId && !locked,
+                                            isNew = pack.id == "mate1" && !locked && solved == 0,
+                                            locked = locked,
+                                            gateDone = checkSolved,
+                                            height = islandHeight,
+                                            modifier = Modifier.weight(1f),
+                                            onClick = {
+                                                if (locked) {
+                                                    onLockedWorld("Escape $checkSolved of 5 safe kings first!")
+                                                } else {
+                                                    onWorld(pack.id)
+                                                }
+                                            },
+                                        )
+                                    } else {
+                                        Spacer(Modifier.weight(1f))
+                                    }
+                                }
                             }
                         }
                     }
@@ -251,32 +322,69 @@ fun HomeScreen(
 
     if (showGate) {
         val holdScope = rememberCoroutineScope()
+        val holdProgress = remember { Animatable(0f) }
         AlertDialog(
             onDismissRequest = { showGate = false },
             containerColor = Cream,
             title = { Text("For grown-ups", color = Cocoa, fontWeight = FontWeight.Bold) },
-            text = { Text("Hold the button for 2 seconds to open settings.", color = Cocoa.copy(alpha = 0.8f)) },
+            text = { Text(ParentGate.COPY, color = Cocoa.copy(alpha = 0.86f)) },
             confirmButton = {
                 Box(
                     modifier = Modifier
-                        .height(52.dp)
+                        .height(56.dp)
+                        .widthIn(min = 180.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .background(Sunny)
                         .pointerInput(Unit) {
                             detectTapGestures(onPress = {
+                                var finished = false
                                 val job = holdScope.launch {
-                                    delay(1600)
+                                    holdProgress.snapTo(0f)
+                                    holdProgress.animateTo(
+                                        targetValue = 1f,
+                                        animationSpec = tween(
+                                            durationMillis = ParentGate.HOLD_MILLIS.toInt(),
+                                            easing = LinearEasing,
+                                        ),
+                                    )
+                                    finished = true
                                     showGate = false
                                     onSettings()
                                 }
                                 tryAwaitRelease()
-                                job.cancel()
+                                if (!finished) {
+                                    job.cancel()
+                                    holdScope.launch {
+                                        holdProgress.animateTo(0f, animationSpec = tween(120))
+                                    }
+                                }
                             })
                         }
-                        .testTag("parent-gate-hold"),
+                        .testTag("parent-gate-hold")
+                        .semantics {
+                            role = Role.Button
+                            contentDescription = ParentGate.HOLD_DESCRIPTION
+                        }
+                        .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Hold to open", color = Cocoa, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Hold to open", color = Cocoa, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        Spacer(Modifier.height(4.dp))
+                        val filled = (holdProgress.value * 3f).toInt().coerceIn(0, 3)
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            for (i in 0 until 3) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(8.dp)
+                                        .clip(CircleShape)
+                                        .background(
+                                            if (i < filled || holdProgress.value >= 0.99f) Cocoa else Cocoa.copy(alpha = 0.25f)
+                                        ),
+                                )
+                            }
+                        }
+                    }
                 }
             },
             dismissButton = {
@@ -285,40 +393,6 @@ fun HomeScreen(
         )
     }
 
-    if (showReset) {
-        AlertDialog(
-            onDismissRequest = { showReset = false },
-            containerColor = Cream,
-            title = {
-                Text("Start over?", color = Cocoa, fontWeight = FontWeight.Bold)
-            },
-            text = {
-                Text(
-                    "This clears every star and starts the adventure again.",
-                    color = Cocoa.copy(alpha = 0.8f),
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showReset = false
-                        onReset()
-                    },
-                    modifier = Modifier.testTag("reset-confirm"),
-                ) {
-                    Text("Start over", color = Cocoa)
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showReset = false },
-                    modifier = Modifier.testTag("reset-cancel"),
-                ) {
-                    Text("Keep my stars", color = Cocoa)
-                }
-            },
-        )
-    }
 }
 
 @Composable
@@ -373,6 +447,7 @@ private fun IslandNode(
     isNew: Boolean,
     locked: Boolean,
     gateDone: Int,
+    height: androidx.compose.ui.unit.Dp,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
@@ -393,7 +468,8 @@ private fun IslandNode(
     }
     Box(
         modifier = modifier
-            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .padding(horizontal = 8.dp, vertical = 3.dp)
+            .height(height)
             .clip(RoundedCornerShape(24.dp))
             .background(if (locked) Color.White.copy(alpha = 0.45f) else accent.copy(alpha = 0.55f))
             .border(
@@ -405,11 +481,19 @@ private fun IslandNode(
                 },
                 shape = RoundedCornerShape(24.dp),
             )
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                role = Role.Button,
+                onClickLabel = "Open ${pack.title}",
+                onClick = onClick,
+            )
             .testTag("world-${pack.id}")
-            .semantics { contentDescription = description }
-            .padding(horizontal = 8.dp, vertical = 8.dp)
-            .height(102.dp),
+            .semantics {
+                role = Role.Button
+                contentDescription = description
+            }
+            .padding(horizontal = 6.dp, vertical = 4.dp),
     ) {
         Box(
             modifier = Modifier
@@ -419,14 +503,14 @@ private fun IslandNode(
                 .background(if (locked) Cocoa.copy(alpha = 0.3f) else Sunny),
             contentAlignment = Alignment.Center,
         ) {
-            Text("$number", color = Cocoa, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            Text("$number", color = Cocoa, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         }
         if (isNext) {
             Text("🦊", fontSize = 20.sp, modifier = Modifier.align(Alignment.TopEnd))
         } else if (locked) {
             Text("🔒", fontSize = 17.sp, modifier = Modifier.align(Alignment.TopEnd))
         } else if (isNew) {
-            Text("NEW", fontSize = 8.sp, color = Cocoa, fontWeight = FontWeight.Bold,
+            Text("NEW", fontSize = 11.sp, color = Cocoa, fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .background(Sunny, RoundedCornerShape(6.dp))
@@ -444,7 +528,8 @@ private fun IslandNode(
                 Text(
                     text = pack.title,
                     color = Cocoa,
-                    fontSize = 10.sp,
+                    fontSize = 11.sp,
+                    lineHeight = 13.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     textAlign = TextAlign.Center,
@@ -458,7 +543,7 @@ private fun IslandNode(
             Text(
                 text = if (locked) "$gateDone of 5" else "$solved/$total",
                 color = Cocoa.copy(alpha = 0.75f),
-                fontSize = 9.sp,
+                fontSize = 11.sp,
             )
         }
     }
@@ -469,12 +554,22 @@ private fun StarPill(stars: Int, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     Row(
         modifier = Modifier
+            .heightIn(min = 48.dp)
             .testTag("star-count")
             .clip(RoundedCornerShape(22.dp))
             .background(Sunny)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                role = Role.Button,
+                onClickLabel = "Hear star count",
+                onClick = onClick,
+            )
             .padding(horizontal = 12.dp, vertical = 6.dp)
-            .semantics { contentDescription = "You have $stars stars" },
+            .semantics {
+                role = Role.Button
+                contentDescription = "You have $stars stars"
+            },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text("⭐", fontSize = 16.sp)

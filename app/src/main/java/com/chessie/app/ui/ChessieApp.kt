@@ -2,6 +2,7 @@ package com.chessie.app.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -31,9 +32,20 @@ import com.chessie.app.audio.ChessieAudio
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.data.SharedPrefsProgressStore
 import com.chessie.app.puzzles.DailyPuzzle
+import com.chessie.app.puzzles.DailyCelebration
+import com.chessie.app.puzzles.NavTarget
 import com.chessie.app.puzzles.PuzzleKind
 import com.chessie.app.puzzles.PuzzlePack
 import com.chessie.app.puzzles.PuzzleRepository
+import com.chessie.app.puzzles.SolveBackOutcome
+import com.chessie.app.puzzles.SolveFlow
+import com.chessie.app.puzzles.SolvePhase
+import com.chessie.app.puzzles.SolvedSnapshot
+import com.chessie.app.puzzles.SolveSession
+import com.chessie.app.puzzles.StickerOrigin
+import com.chessie.app.puzzles.lastMoveUci
+import com.chessie.app.puzzles.nextPuzzleId
+import com.chessie.app.puzzles.solveTitle
 import com.chessie.app.ui.screens.CelebrationOverlay
 import com.chessie.app.ui.screens.DailyScreen
 import com.chessie.app.ui.screens.HomeScreen
@@ -41,17 +53,25 @@ import com.chessie.app.ui.screens.PackScreen
 import com.chessie.app.ui.screens.PieceIntroOverlay
 import com.chessie.app.ui.screens.PuzzleScreen
 import com.chessie.app.ui.screens.SettingsScreen
+import com.chessie.app.ui.screens.SolvedPuzzleScreen
 import com.chessie.app.ui.screens.StickerBookScreen
 import com.chessie.app.ui.theme.Cocoa
 import com.chessie.app.ui.theme.Cream
 import com.chessie.app.ui.theme.LocalHighContrast
 import com.chessie.app.ui.theme.LocalReducedMotion
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import java.time.LocalDate
 
 private sealed interface Screen {
     data object Home : Screen
     data class Pack(val packId: String) : Screen
-    data class Puzzle(val packId: String, val puzzleId: String, val isDaily: Boolean = false) : Screen
+    data class Puzzle(
+        val packId: String,
+        val puzzleId: String,
+        val isDaily: Boolean = false,
+        val openSolved: Boolean = false,
+    ) : Screen
     data object Settings : Screen
     data object Daily : Screen
     data object Stickers : Screen
@@ -64,6 +84,9 @@ private data class CelebrationState(
     val kind: PuzzleKind,
     val detail: String?,
     val isDaily: Boolean = false,
+    val phase: SolvePhase = SolvePhase.CELEBRATION,
+    val fresh: Boolean = true,
+    val daily: DailyCelebration? = null,
 )
 
 private data class Praise(val text: String, val spoken: String)
@@ -81,7 +104,7 @@ private fun pieceCount(fen: String): Int = fen.takeWhile { it != ' ' }.count { i
 
 private val PRAISES = listOf(
     Praise("Yay!", "Yay! You did it!"),
-    Praise("High five!", "High five! Pawn power!"),
+    Praise("High five!", "High five! Great job!"),
     Praise("Wow!", "Wow! Look at you go!"),
 )
 
@@ -96,8 +119,13 @@ fun ChessieApp() {
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
     var celebration by remember { mutableStateOf<CelebrationState?>(null) }
     var introPackId by remember { mutableStateOf<String?>(null) }
-    val today = remember { LocalDate.now() }
-    val dailyRef = remember(repository) { DailyPuzzle.pick(today, repository.packs) }
+    var stickerOrigin by remember { mutableStateOf(StickerOrigin.HOME) }
+    val homeMapScroll = rememberScrollState()
+    var today by remember { mutableStateOf(LocalDate.now()) }
+    val dailyRef = remember(today, repository) { DailyPuzzle.pick(today, repository.packs) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        today = LocalDate.now()
+    }
 
     DisposableEffect(Unit) {
         onDispose { audio.shutdown() }
@@ -132,9 +160,14 @@ fun ChessieApp() {
         }
     }
 
-    fun openPuzzle(packId: String, puzzleId: String, isDaily: Boolean = false) {
+    fun openPuzzle(
+        packId: String,
+        puzzleId: String,
+        isDaily: Boolean = false,
+        openSolved: Boolean = false,
+    ) {
         progress = progressStore.setLastPack(packId)
-        screen = Screen.Puzzle(packId, puzzleId, isDaily)
+        screen = Screen.Puzzle(packId, puzzleId, isDaily, openSolved)
     }
 
     fun nextUnfinished(packId: String) = displayPack(packId)?.let { pack ->
@@ -157,6 +190,30 @@ fun ChessieApp() {
         openPuzzle(packId, puzzle.id)
     }
 
+    fun navigateTo(target: NavTarget) {
+        when (target) {
+            is NavTarget.Puzzle -> openPuzzle(target.packId, target.puzzleId, target.isDaily, target.openSolved)
+            is NavTarget.Pack -> screen = Screen.Pack(target.packId)
+            NavTarget.Daily -> screen = Screen.Daily
+            NavTarget.Home -> screen = Screen.Home
+        }
+    }
+
+    fun finishSolve(state: CelebrationState) {
+        val pack = displayPack(state.packId)
+        val target = if (pack == null) {
+            NavTarget.Home
+        } else {
+            SolveFlow.nextTarget(
+                packId = state.packId,
+                nextPuzzleId = nextPuzzleId(pack, state.puzzleId),
+                isDaily = state.isDaily,
+            )
+        }
+        celebration = null
+        navigateTo(target)
+    }
+
     BackHandler(enabled = screen != Screen.Home || celebration != null || introPackId != null) {
         val activeIntro = introPackId
         val activeCelebration = celebration
@@ -164,13 +221,30 @@ fun ChessieApp() {
             progress = progressStore.markIntroSeen(activeIntro)
             introPackId = null
         } else if (activeCelebration != null) {
-            celebration = null
-            screen = Screen.Pack(activeCelebration.packId)
+            val session = SolveSession(
+                packId = activeCelebration.packId,
+                puzzleId = activeCelebration.puzzleId,
+                isDaily = activeCelebration.isDaily,
+                phase = activeCelebration.phase,
+            )
+            when (val outcome = SolveFlow.systemBack(session)) {
+                is SolveBackOutcome.KeepSession -> {
+                    celebration = activeCelebration.copy(
+                        phase = outcome.session.phase,
+                        fresh = false,
+                    )
+                }
+                is SolveBackOutcome.Leave -> {
+                    celebration = null
+                    navigateTo(outcome.target)
+                }
+            }
         } else {
             when (val current = screen) {
-                is Screen.Puzzle -> screen = Screen.Pack(current.packId)
+                is Screen.Puzzle -> navigateTo(SolveFlow.puzzleBackTarget(current.packId, current.isDaily))
                 is Screen.Pack -> screen = Screen.Home
-                Screen.Settings, Screen.Daily, Screen.Stickers -> screen = Screen.Home
+                Screen.Settings, Screen.Daily -> screen = Screen.Home
+                Screen.Stickers -> navigateTo(SolveFlow.stickersBackTarget(stickerOrigin))
                 Screen.Home -> Unit
             }
         }
@@ -217,14 +291,11 @@ fun ChessieApp() {
                     },
                     onSettings = { screen = Screen.Settings },
                     onDaily = { screen = Screen.Daily },
-                    onStickers = { screen = Screen.Stickers },
-                    onReset = {
-                        progress = progressStore.reset()
-                        screen = Screen.Home
-                        celebration = null
-                        introPackId = null
-                        audio.speak("A new adventure!", flush = true)
+                    onStickers = {
+                        stickerOrigin = StickerOrigin.HOME
+                        screen = Screen.Stickers
                     },
+                    mapScroll = homeMapScroll,
                 )
             }
             is Screen.Pack -> {
@@ -238,7 +309,13 @@ fun ChessieApp() {
                         audio = audio,
                         onBack = { screen = Screen.Home },
                         onIntro = { introPackId = pack.id },
-                        onPuzzle = { puzzle -> openPuzzle(pack.id, puzzle.id) },
+                        onPuzzle = { puzzle ->
+                            openPuzzle(
+                                packId = pack.id,
+                                puzzleId = puzzle.id,
+                                openSolved = (progress.completed[puzzle.id] ?: 0) > 0,
+                            )
+                        },
                     )
                 }
             }
@@ -254,12 +331,18 @@ fun ChessieApp() {
                     onPlay = {
                         if (daily != null) openPuzzle(daily.packId, daily.puzzleId, isDaily = true)
                     },
-                    onStickers = { screen = Screen.Stickers },
+                    onStickers = {
+                        stickerOrigin = StickerOrigin.DAILY
+                        screen = Screen.Stickers
+                    },
                     onBack = { screen = Screen.Home },
                 )
             }
             Screen.Stickers -> {
-                StickerBookScreen(progress = progress, onBack = { screen = Screen.Home })
+                StickerBookScreen(
+                    progress = progress,
+                    onBack = { navigateTo(SolveFlow.stickersBackTarget(stickerOrigin)) },
+                )
             }
             Screen.Settings -> {
                 SettingsScreen(
@@ -284,25 +367,87 @@ fun ChessieApp() {
                 val puzzle = repository.getPuzzle(current.puzzleId)
                 if (pack == null || puzzle == null) {
                     PuzzleDataError("Missing puzzle ${current.puzzleId}")
+                } else if (current.openSolved) {
+                    SolvedPuzzleScreen(
+                        pack = pack,
+                        puzzle = puzzle,
+                        progress = progress,
+                        audio = audio,
+                        onPlayAgain = {
+                            screen = Screen.Puzzle(pack.id, puzzle.id, current.isDaily, openSolved = false)
+                        },
+                        onBack = {
+                            navigateTo(SolveFlow.puzzleBackTarget(pack.id, current.isDaily))
+                        },
+                        onDone = {
+                            navigateTo(SolveFlow.nextTarget(pack.id, nextPuzzleId = null, isDaily = current.isDaily))
+                        },
+                    )
                 } else {
+                    val active = celebration
+                    val isReview = active != null &&
+                        active.phase == SolvePhase.REVIEW &&
+                        active.packId == pack.id &&
+                        active.puzzleId == puzzle.id
+                    val hasNext = nextPuzzleId(pack, puzzle.id) != null
+                    val isDaily = active?.isDaily ?: current.isDaily
+                    val reviewNextLabel = SolveFlow.nextButtonLabel(pack, isDaily, hasNext)
+                    val reviewNextDescription = SolveFlow.nextButtonShort(isDaily, hasNext)
+                    val reviewNextOnClickLabel = SolveFlow.nextButtonOnClickLabel(isDaily, hasNext)
                     PuzzleScreen(
                         pack = pack,
                         puzzle = puzzle,
                         audio = audio,
-                        onBack = { screen = Screen.Pack(pack.id) },
-                        onSolved = { stars ->
-                            progress = progressStore.recordSolve(puzzle.id, stars)
+                        onBack = {
+                            navigateTo(SolveFlow.puzzleBackTarget(pack.id, current.isDaily))
+                        },
+                        onSolved = { snapshot: SolvedSnapshot ->
+                            progress = progressStore.recordSolve(
+                                puzzleId = puzzle.id,
+                                stars = snapshot.stars,
+                                lastMove = lastMoveUci(snapshot.lastMove),
+                                finalFen = snapshot.position.toFen(),
+                            )
+                            var dailyExtra: DailyCelebration? = null
                             if (current.isDaily) {
+                                val beforeDaily = progress
                                 progress = progressStore.recordDailySolve(today.toString())
+                                val newSticker = (progress.stickers - beforeDaily.stickers).firstOrNull()
+                                dailyExtra = DailyCelebration(
+                                    streak = progress.streak,
+                                    newStickerId = newSticker,
+                                )
                             }
                             celebration = CelebrationState(
-                                pack.id,
-                                puzzle.id,
-                                stars,
-                                puzzle.kind,
-                                if (puzzle.kind == PuzzleKind.MATE1 || puzzle.kind == PuzzleKind.TACTIC) puzzle.explanation else null,
-                                current.isDaily,
+                                packId = pack.id,
+                                puzzleId = puzzle.id,
+                                stars = snapshot.stars,
+                                kind = puzzle.kind,
+                                detail = if (
+                                    (puzzle.kind == PuzzleKind.MATE1 || puzzle.kind == PuzzleKind.TACTIC) &&
+                                    puzzle.explanation.isNotBlank()
+                                ) {
+                                    puzzle.explanation
+                                } else {
+                                    null
+                                },
+                                isDaily = current.isDaily,
+                                phase = SolvePhase.CELEBRATION,
+                                fresh = true,
+                                daily = dailyExtra,
                             )
+                        },
+                        reviewMode = isReview,
+                        reviewNextLabel = reviewNextLabel,
+                        reviewNextDescription = reviewNextDescription,
+                        reviewNextOnClickLabel = reviewNextOnClickLabel,
+                        onReviewBack = {
+                            celebration = celebration?.let {
+                                it.copy(phase = SolvePhase.CELEBRATION, fresh = false)
+                            }
+                        },
+                        onReviewNext = {
+                            celebration?.let { finishSolve(it) }
                         },
                     )
                 }
@@ -314,6 +459,7 @@ fun ChessieApp() {
             if (pack != null) {
                 PieceIntroOverlay(
                     pack = pack,
+                    audio = audio,
                     onClose = {
                         progress = progressStore.markIntroSeen(packId)
                         introPackId = null
@@ -329,38 +475,32 @@ fun ChessieApp() {
         }
 
         celebration?.let { state ->
-            val pack = displayPack(state.packId)
-            val index = pack?.puzzles?.indexOfFirst { it.id == state.puzzleId } ?: -1
-            val next = if (index >= 0) pack?.puzzles?.getOrNull(index + 1) else null
-            val praise = PRAISES[(index.coerceAtLeast(0)) % PRAISES.size]
-            val title = when (state.kind) {
-                PuzzleKind.MATE1 -> "Checkmate!"
-                PuzzleKind.CHECK -> "Safe king!"
-                PuzzleKind.TACTIC -> "Tricky trick!"
-                else -> "You did it!"
+            if (state.phase == SolvePhase.CELEBRATION) {
+                val pack = displayPack(state.packId)
+                val index = pack?.puzzles?.indexOfFirst { it.id == state.puzzleId } ?: -1
+                val nextId = nextPuzzleId(pack, state.puzzleId)
+                val praise = PRAISES[(index.coerceAtLeast(0)) % PRAISES.size]
+                val title = solveTitle(state.kind)
+                val hasNext = nextId != null && !state.isDaily
+                CelebrationOverlay(
+                    stars = state.stars,
+                    title = title,
+                    detail = state.detail,
+                    praiseText = praise.text,
+                    spokenPraise = praise.spoken,
+                    hasNext = hasNext,
+                    doneLabel = SolveFlow.nextButtonLabel(pack, state.isDaily, hasNext),
+                    audio = audio,
+                    fresh = state.fresh,
+                    daily = state.daily,
+                    onReview = {
+                        celebration = state.copy(phase = SolvePhase.REVIEW)
+                    },
+                    onNext = {
+                        finishSolve(state)
+                    },
+                )
             }
-            CelebrationOverlay(
-                stars = state.stars,
-                title = title,
-                detail = state.detail,
-                praiseText = praise.text,
-                spokenPraise = praise.spoken,
-                hasNext = next != null && !state.isDaily,
-                doneLabel = if (state.isDaily) "Home ▶" else "Pawn Party ▶",
-                audio = audio,
-                onNext = {
-                    celebration = null
-                    if (state.isDaily) {
-                        screen = Screen.Home
-                    } else if (pack != null && next != null) {
-                        openPuzzle(pack.id, next.id)
-                    } else if (pack != null) {
-                        screen = Screen.Pack(pack.id)
-                    } else {
-                        screen = Screen.Home
-                    }
-                },
-            )
         }
     }
     }

@@ -12,10 +12,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -25,8 +28,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -56,21 +62,41 @@ fun DailyScreen(
     onStickers: () -> Unit,
     onBack: () -> Unit,
 ) {
+    val fontScale = LocalDensity.current.fontScale
     Column(
-        modifier = Modifier.fillMaxSize().background(Cream).padding(horizontal = 16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Cream)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(64.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val back = remember { MutableInteractionSource() }
             Box(
                 modifier = Modifier.size(52.dp).clip(CircleShape)
-                    .clickable(interactionSource = back, indication = null, onClick = onBack)
-                    .testTag("daily-back").semantics { contentDescription = "Back" },
+                    .clickable(
+                        interactionSource = back,
+                        indication = null,
+                        role = Role.Button,
+                        onClickLabel = "Back to home",
+                        onClick = onBack,
+                    )
+                    .testTag("daily-back").semantics {
+                        role = Role.Button
+                        contentDescription = "Back"
+                    },
                 contentAlignment = Alignment.Center,
             ) { Text("◀", fontSize = 22.sp, color = Cocoa) }
-            Text("Daily Puzzle", color = Cocoa, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(
+                "Daily Puzzle",
+                color = Cocoa,
+                fontSize = if (fontScale >= 1.5f) 14.sp else 24.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+            )
             Spacer(Modifier.weight(1f))
             Row(
                 modifier = Modifier
@@ -87,11 +113,31 @@ fun DailyScreen(
             }
         }
 
-        Text(
-            text = "A little chess every day.",
-            color = Cocoa.copy(alpha = 0.7f),
-            fontSize = 13.sp,
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = if (progress.streak >= 2) "🔥 ${progress.streak} days in a row!" else "A new start! Day one.",
+                color = Cocoa,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            if (progress.lastDaily == today.toString()) {
+                Text(
+                    text = "✓ Done today",
+                    color = Cocoa,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Sunny.copy(alpha = 0.45f))
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .testTag("daily-done"),
+                )
+            }
+        }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (i in 6 downTo 0) {
@@ -145,7 +191,7 @@ fun DailyScreen(
             )
             Spacer(Modifier.height(14.dp))
             BigButton(
-                text = if (progress.lastDaily == today.toString()) "Play again ▶" else "Play today ▶",
+                text = if (progress.lastDaily == today.toString()) "PLAY AGAIN ▶" else "PLAY TODAY ▶",
                 onClick = onPlay,
                 modifier = Modifier.fillMaxWidth().height(64.dp).testTag("daily-play"),
                 containerColor = Grass,
@@ -161,12 +207,22 @@ fun DailyScreen(
             val stickerInteraction = remember { MutableInteractionSource() }
             Row(
                 modifier = Modifier
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Sunny.copy(alpha = 0.25f))
-                    .clickable(interactionSource = stickerInteraction, indication = null, onClick = onStickers)
+                    .clickable(
+                        interactionSource = stickerInteraction,
+                        indication = null,
+                        role = Role.Button,
+                        onClickLabel = "Open sticker book",
+                        onClick = onStickers,
+                    )
                     .padding(horizontal = 12.dp, vertical = 7.dp)
                     .testTag("sticker-button")
-                    .semantics { contentDescription = "Open sticker book" },
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = "Open sticker book"
+                    },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text("📖", fontSize = 16.sp)
@@ -180,18 +236,29 @@ fun DailyScreen(
                 .ifEmpty { Stickers.all.take(3) }
             for (sticker in recent) {
                 val unlocked = sticker.id in progress.stickers
+                val stickerTap = remember { MutableInteractionSource() }
                 Box(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(CircleShape)
-                        .background(if (unlocked) Sunny.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.5f)),
+                        .background(if (unlocked) Sunny.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.5f))
+                        .clickable(
+                            interactionSource = stickerTap,
+                            indication = null,
+                            role = androidx.compose.ui.semantics.Role.Button,
+                            onClickLabel = "Open sticker book",
+                            onClick = onStickers,
+                        )
+                        .semantics {
+                            contentDescription = if (unlocked) "Sticker: ${sticker.name}" else "Locked sticker"
+                        },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(if (unlocked) sticker.emoji else "🔒", fontSize = 22.sp)
                 }
             }
         }
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(20.dp))
     }
 }
 
@@ -200,21 +267,37 @@ fun StickerBookScreen(
     progress: ProgressSnapshot,
     onBack: () -> Unit,
 ) {
+    val fontScale = LocalDensity.current.fontScale
     Column(
         modifier = Modifier.fillMaxSize().background(Cream).padding(horizontal = 16.dp),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(64.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val back = remember { MutableInteractionSource() }
             Box(
                 modifier = Modifier.size(52.dp).clip(CircleShape)
-                    .clickable(interactionSource = back, indication = null, onClick = onBack)
-                    .testTag("stickers-back").semantics { contentDescription = "Back" },
+                    .clickable(
+                        interactionSource = back,
+                        indication = null,
+                        role = Role.Button,
+                        onClickLabel = "Back",
+                        onClick = onBack,
+                    )
+                    .testTag("stickers-back").semantics {
+                        role = Role.Button
+                        contentDescription = "Back"
+                    },
                 contentAlignment = Alignment.Center,
             ) { Text("◀", fontSize = 22.sp, color = Cocoa) }
-            Text("Sticker Book", color = Cocoa, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(
+                "Sticker Book",
+                color = Cocoa,
+                fontSize = if (fontScale >= 1.5f) 14.sp else 24.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+            )
             Spacer(Modifier.weight(1f))
             Text("${progress.stickers.size}/12", color = Cocoa, fontSize = 14.sp)
         }
@@ -258,11 +341,11 @@ private fun StickerCard(sticker: Sticker, unlocked: Boolean) {
         Text(
             text = if (unlocked) sticker.name else "???",
             color = Cocoa,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             maxLines = 2,
-            lineHeight = 13.sp,
+            lineHeight = 14.sp,
         )
     }
 }

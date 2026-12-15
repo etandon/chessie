@@ -13,13 +13,20 @@ data class ProgressSnapshot(
     val lastDaily: String? = null,
     val dailyDates: Set<String> = emptySet(),
     val stickers: Set<String> = emptySet(),
+    val lastMoves: Map<String, String> = emptyMap(),
+    val lastFens: Map<String, String> = emptyMap(),
 )
 
 interface ProgressStore {
     fun snapshot(): ProgressSnapshot
 
     /** Records a solve, keeping the best star result. Returns the new snapshot. */
-    fun recordSolve(puzzleId: String, stars: Int): ProgressSnapshot
+    fun recordSolve(
+        puzzleId: String,
+        stars: Int,
+        lastMove: String? = null,
+        finalFen: String? = null,
+    ): ProgressSnapshot
 
     fun setSound(enabled: Boolean): ProgressSnapshot
 
@@ -43,11 +50,23 @@ class InMemoryProgressStore(initial: ProgressSnapshot = ProgressSnapshot()) : Pr
 
     override fun snapshot(): ProgressSnapshot = state
 
-    override fun recordSolve(puzzleId: String, stars: Int): ProgressSnapshot {
+    override fun recordSolve(
+        puzzleId: String,
+        stars: Int,
+        lastMove: String?,
+        finalFen: String?,
+    ): ProgressSnapshot {
         val existing = state.completed[puzzleId] ?: 0
         val best = maxOf(existing, stars.coerceIn(1, 3))
         val completed = state.completed + (puzzleId to best)
-        state = state.copy(completed = completed, stars = completed.values.sum())
+        val lastMoves = if (lastMove != null) state.lastMoves + (puzzleId to lastMove) else state.lastMoves
+        val lastFens = if (finalFen != null) state.lastFens + (puzzleId to finalFen) else state.lastFens
+        state = state.copy(
+            completed = completed,
+            stars = completed.values.sum(),
+            lastMoves = lastMoves,
+            lastFens = lastFens,
+        )
         state = state.copy(stickers = state.stickers + Stickers.unlockedFor(state.completed, state.streak))
         return state
     }
@@ -115,12 +134,24 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         return parse(raw)
     }
 
-    override fun recordSolve(puzzleId: String, stars: Int): ProgressSnapshot {
+    override fun recordSolve(
+        puzzleId: String,
+        stars: Int,
+        lastMove: String?,
+        finalFen: String?,
+    ): ProgressSnapshot {
         val current = snapshot()
         val existing = current.completed[puzzleId] ?: 0
         val best = maxOf(existing, stars.coerceIn(1, 3))
         val completed = current.completed + (puzzleId to best)
-        var next = current.copy(completed = completed, stars = completed.values.sum())
+        val lastMoves = if (lastMove != null) current.lastMoves + (puzzleId to lastMove) else current.lastMoves
+        val lastFens = if (finalFen != null) current.lastFens + (puzzleId to finalFen) else current.lastFens
+        var next = current.copy(
+            completed = completed,
+            stars = completed.values.sum(),
+            lastMoves = lastMoves,
+            lastFens = lastFens,
+        )
         next = next.copy(stickers = next.stickers + Stickers.unlockedFor(next.completed, next.streak))
         save(next)
         return next
@@ -197,12 +228,14 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
     private fun toJson(snapshot: ProgressSnapshot): String {
         val completed = org.json.JSONObject()
         for ((id, stars) in snapshot.completed) completed.put(id, stars)
+        val lastMoves = org.json.JSONObject()
+        for ((id, move) in snapshot.lastMoves) lastMoves.put(id, move)
+        val lastFens = org.json.JSONObject()
+        for ((id, fen) in snapshot.lastFens) lastFens.put(id, fen)
         return org.json.JSONObject()
             .put("completed", completed)
             .put("stars", snapshot.stars)
-            .put("streak", 0)
-            .put("lastDaily", org.json.JSONObject.NULL)
-            .put("stickers", org.json.JSONArray())
+            .put("stickers", org.json.JSONArray(snapshot.stickers.toList()))
             .put("settings", org.json.JSONObject().put("sound", snapshot.sound).put("voice", snapshot.voice))
             .put("lastPack", snapshot.lastPackId ?: "")
             .put("reducedMotion", snapshot.reducedMotion)
@@ -211,7 +244,8 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             .put("streak", snapshot.streak)
             .put("lastDaily", snapshot.lastDaily ?: "")
             .put("dailyDates", org.json.JSONArray(snapshot.dailyDates.toList()))
-            .put("stickers", org.json.JSONArray(snapshot.stickers.toList()))
+            .put("lastMoves", lastMoves)
+            .put("lastFens", lastFens)
             .toString()
     }
 
@@ -241,6 +275,24 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         root.optJSONArray("stickers")?.let { array ->
             for (i in 0 until array.length()) array.optString(i).takeIf { it.isNotBlank() }?.let { stickers.add(it) }
         }
+        val lastMoves = LinkedHashMap<String, String>()
+        root.optJSONObject("lastMoves")?.let { objectJson ->
+            val keys = objectJson.keys()
+            while (keys.hasNext()) {
+                val key = keys.next()
+                val value = objectJson.optString(key)
+                if (value.isNotBlank()) lastMoves[key] = value
+            }
+        }
+        val lastFens = LinkedHashMap<String, String>()
+        root.optJSONObject("lastFens")?.let { objectJson ->
+            val keys = objectJson.keys()
+            while (keys.hasNext()) {
+                val key = keys.next()
+                val value = objectJson.optString(key)
+                if (value.isNotBlank()) lastFens[key] = value
+            }
+        }
         val lastPack = root.optString("lastPack").takeIf { it.isNotBlank() }
         val introSeen = LinkedHashSet<String>()
         root.optJSONArray("introSeen")?.let { array ->
@@ -261,6 +313,8 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             lastDaily = lastDaily,
             dailyDates = dailyDates,
             stickers = stickers,
+            lastMoves = lastMoves,
+            lastFens = lastFens,
         )
     }.getOrDefault(ProgressSnapshot())
 

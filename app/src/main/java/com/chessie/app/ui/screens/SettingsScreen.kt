@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,10 +31,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
@@ -58,6 +63,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
 ) {
     var showReset by remember { mutableStateOf(false) }
+    val fontScale = LocalDensity.current.fontScale
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -66,7 +72,7 @@ fun SettingsScreen(
             .padding(horizontal = 18.dp),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(64.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val back = remember { MutableInteractionSource() }
@@ -74,14 +80,29 @@ fun SettingsScreen(
                 modifier = Modifier
                     .size(52.dp)
                     .clip(CircleShape)
-                    .clickable(interactionSource = back, indication = null, onClick = onBack)
+                    .clickable(
+                        interactionSource = back,
+                        indication = null,
+                        role = Role.Button,
+                        onClickLabel = "Back to home",
+                        onClick = onBack,
+                    )
                     .testTag("settings-back")
-                    .semantics { contentDescription = "Back" },
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = "Back"
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Text("◀", fontSize = 22.sp, color = Cocoa)
             }
-            Text("For grown-ups", color = Cocoa, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(
+                "For grown-ups",
+                color = Cocoa,
+                fontSize = if (fontScale >= 1.5f) 14.sp else 24.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+            )
         }
         Text(
             "Chessie is calm, offline, and ad-free. You can change how she sounds.",
@@ -144,23 +165,23 @@ fun SettingsScreen(
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             TextButton(
                 onClick = { audio.star() },
-                modifier = Modifier.testTag("settings-test-sound"),
+                modifier = Modifier.heightIn(min = 48.dp).testTag("settings-test-sound"),
             ) { Text("Try a sound", color = Cocoa) }
             TextButton(
                 onClick = { audio.speak("Hi! I'm Chessie. Let's play!", flush = true) },
-                modifier = Modifier.testTag("settings-test-voice"),
+                modifier = Modifier.heightIn(min = 48.dp).testTag("settings-test-voice"),
             ) { Text("Hear Chessie", color = Cocoa) }
         }
         Spacer(Modifier.height(18.dp))
         TextButton(
             onClick = { showReset = true },
-            modifier = Modifier.testTag("settings-reset"),
-        ) { Text("Start the adventure over", color = Cocoa.copy(alpha = 0.7f)) }
+            modifier = Modifier.heightIn(min = 48.dp).testTag("settings-reset"),
+        ) { Text("Start the adventure over", color = Cocoa.copy(alpha = 0.85f)) }
         Spacer(Modifier.height(16.dp))
         Text(
             "No ads. No accounts. No internet needed.",
-            color = Cocoa.copy(alpha = 0.45f),
-            fontSize = 11.sp,
+            color = Cocoa.copy(alpha = 0.75f),
+            fontSize = 12.sp,
             modifier = Modifier.padding(bottom = 18.dp),
         )
     }
@@ -170,12 +191,18 @@ fun SettingsScreen(
             onDismissRequest = { showReset = false },
             containerColor = Cream,
             title = { Text("Start over?", color = Cocoa) },
-            text = { Text("This clears every star. Sound and voice settings stay.", color = Cocoa.copy(alpha = 0.8f)) },
+            text = { Text("This clears stars, stickers, and daily streaks. Sound, voice, calm motion and high contrast stay.", color = Cocoa.copy(alpha = 0.86f)) },
             confirmButton = {
-                TextButton(onClick = { showReset = false; onReset() }) { Text("Start over", color = Cocoa) }
+                TextButton(
+                    onClick = { showReset = false; onReset() },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("reset-confirm"),
+                ) { Text("Start over", color = Cocoa) }
             },
             dismissButton = {
-                TextButton(onClick = { showReset = false }) { Text("Keep my stars", color = Cocoa) }
+                TextButton(
+                    onClick = { showReset = false },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("reset-cancel"),
+                ) { Text("Keep my stars", color = Cocoa) }
             },
         )
     }
@@ -192,7 +219,14 @@ private fun StatTile(emoji: String, value: String, label: String, modifier: Modi
     ) {
         Text(emoji, fontSize = 16.sp)
         Text(value, color = Cocoa, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-        Text(label, color = Cocoa.copy(alpha = 0.65f), fontSize = 9.sp)
+        Text(
+            label,
+            color = Cocoa.copy(alpha = 0.78f),
+            fontSize = 11.sp,
+            lineHeight = 12.sp,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+        )
     }
 }
 
@@ -204,18 +238,27 @@ private fun SettingRow(
     tag: String,
     onChecked: (Boolean) -> Unit,
 ) {
+    val interaction = remember { MutableInteractionSource() }
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 56.dp)
             .padding(vertical = 6.dp)
             .clip(RoundedCornerShape(18.dp))
             .background(Sunny.copy(alpha = 0.18f))
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                role = Role.Switch,
+                onClickLabel = "Toggle $title",
+                onClick = { onChecked(!checked) },
+            )
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
             Text(title, color = Cocoa, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-            Text(detail, color = Cocoa.copy(alpha = 0.65f), fontSize = 12.sp)
+            Text(detail, color = Cocoa.copy(alpha = 0.78f), fontSize = 12.sp)
         }
         Switch(
             checked = checked,

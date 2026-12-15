@@ -30,8 +30,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -59,11 +61,12 @@ fun PackScreen(
     onIntro: () -> Unit,
     onPuzzle: (Puzzle) -> Unit,
 ) {
+    val fontScale = LocalDensity.current.fontScale
     Column(Modifier.fillMaxSize().background(Cream)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(72.dp)
+                .heightIn(min = 72.dp)
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -75,6 +78,8 @@ fun PackScreen(
                     .clickable(
                         interactionSource = backInteraction,
                         indication = null,
+                        role = androidx.compose.ui.semantics.Role.Button,
+                        onClickLabel = "Back to map",
                         onClick = onBack,
                     )
                     .testTag("pack-back")
@@ -86,7 +91,7 @@ fun PackScreen(
             Text(
                 text = "${pack.emoji} ${pack.title}",
                 color = Cocoa,
-                fontSize = 24.sp,
+                fontSize = if (fontScale >= 1.5f) 12.sp else 24.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 modifier = Modifier.weight(1f),
@@ -97,9 +102,18 @@ fun PackScreen(
                     .size(56.dp)
                     .clip(CircleShape)
                     .background(Sunny.copy(alpha = 0.35f))
-                    .clickable(interactionSource = infoInteraction, indication = null, onClick = onIntro)
+                    .clickable(
+                        interactionSource = infoInteraction,
+                        indication = null,
+                        role = androidx.compose.ui.semantics.Role.Button,
+                        onClickLabel = "How does this piece move?",
+                        onClick = onIntro,
+                    )
                     .testTag("pack-info")
-                    .semantics { contentDescription = "How does this piece move?" },
+                    .semantics {
+                        role = androidx.compose.ui.semantics.Role.Button
+                        contentDescription = "How does this piece move?"
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Text("ⓘ", fontSize = 26.sp, color = Cocoa, fontWeight = FontWeight.Bold)
@@ -221,8 +235,14 @@ private fun StableTile(
             .background(if (completed) Warm else Cream)
             .border(if (completed) 3.dp else 1.5.dp, borderColor, shape)
             .testTag("puzzle-card-${puzzle.id}")
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .semantics { contentDescription = description }
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                role = androidx.compose.ui.semantics.Role.Button,
+                onClickLabel = "Open puzzle ${index + 1}",
+                onClick = onClick,
+            )
+            .semantics(mergeDescendants = true) { contentDescription = description }
             .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
