@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
+import com.chessie.app.audio.SpeechLines
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.puzzles.PuzzlePack
 import com.chessie.app.ui.theme.Cocoa
@@ -168,7 +169,7 @@ fun SettingsScreen(
                 modifier = Modifier.heightIn(min = 48.dp).testTag("settings-test-sound"),
             ) { Text("Try a sound", color = Cocoa) }
             TextButton(
-                onClick = { audio.speak("Hi! I'm Chessie. Let's play!", flush = true) },
+                onClick = { audio.speak(SpeechLines.GREETING, flush = true) },
                 modifier = Modifier.heightIn(min = 48.dp).testTag("settings-test-voice"),
             ) { Text("Hear Chessie", color = Cocoa) }
         }

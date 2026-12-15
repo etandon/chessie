@@ -84,6 +84,7 @@ fun SolvedPuzzleScreen(
         (storedMove != null && finalPosition != null)
 
     BackHandler(enabled = reviewing) {
+        audio.stopSpeech()
         reviewing = false
     }
 
@@ -101,7 +102,10 @@ fun SolvedPuzzleScreen(
                 reviewNextLabel = "DONE ▶",
                 reviewNextDescription = "Done",
                 reviewNextOnClickLabel = "Back to puzzles",
-                onBack = { reviewing = false },
+                onBack = {
+                    audio.stopSpeech()
+                    reviewing = false
+                },
                 onNext = onDone,
                 backDescription = "Back to solved card",
             )

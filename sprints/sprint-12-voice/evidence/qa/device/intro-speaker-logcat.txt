@@ -1,0 +1,301 @@
+--------- beginning of main
+12-14 23:12:08.669 D/AndroidRuntime( 3504): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 23:12:08.674 I/AndroidRuntime( 3504): Using default boot image
+12-14 23:12:08.674 I/AndroidRuntime( 3504): Leaving lock profiling enabled
+12-14 23:12:08.675 I/app_process( 3504): Core platform API reporting enabled, enforcing=false
+12-14 23:12:08.676 I/app_process( 3504): Using CollectorTypeCMC GC.
+12-14 23:12:08.745 D/nativeloader( 3504): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-14 23:12:08.753 D/nativeloader( 3504): Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-14 23:12:08.753 D/app_process( 3504): u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-14 23:12:08.753 D/app_process( 3504): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-14 23:12:08.755 D/nativeloader( 3504): Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-14 23:12:08.756 D/nativeloader( 3504): Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-14 23:12:08.758 W/app_process( 3504): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-14 23:12:08.759 W/app_process( 3504): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-14 23:12:08.775 D/nativeloader( 3504): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-14 23:12:08.776 D/AndroidRuntime( 3504): Calling main entry com.android.commands.uiautomator.Launcher
+12-14 23:12:08.779 D/UiAutomationConnection( 3504): Created on user UserHandle{0}
+12-14 23:12:08.779 I/UiAutomation( 3504): Initialized for user 0 on display 0
+12-14 23:12:08.779 W/UiAutomation( 3504): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+--------- beginning of system
+12-14 23:12:08.782 D/AccessibilityManagerService(  570): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-14 23:12:08.783 I/UiAutomationManager(  570): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-14 23:12:08.784 W/MagnificationConnectionManager(  570): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-14 23:12:08.785 I/AiAiEcho( 1405): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 23:12:08.786 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.786 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:12:08.786 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:12:08.786 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:12:08.786 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.787 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.787 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.788 V/UiAutomation( 3504): Init UiAutomation@adb04c7[id=6, displayId=0, flags=0]
+12-14 23:12:08.789 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.789 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.789 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.789 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/MagnificationConnectionManager(  570): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:08.797 D/BatterySaverPolicy(  570): accessibility changed to true, updating policy.
+12-14 23:12:08.819 I/AiAiEcho( 1405): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 23:12:08.822 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:12:08.823 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:12:08.823 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:12:08.823 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:12:08.823 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:12:08.823 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:12:08.823 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:12:08.823 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:12:08.823 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:12:08.823 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:12:08.823 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:12:08.823 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:12:08.823 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.823 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:12:08.824 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:12:08.824 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:12:08.824 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:12:08.824 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.824 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:08.824 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:12:08.824 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-14 23:12:08.825 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 23:12:08.825 D/SsMediaDataProvider(  804): Forwarding Smartspace updates []
+12-14 23:12:08.825 W/PageIndicator(  804): Total number of pages invalid: 0. Assuming 1 page.
+12-14 23:12:08.826 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 23:12:08.826 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-14 23:12:08.826 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 23:12:08.826 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 23:12:08.827 W/PageIndicator(  804): Total number of pages invalid: 0. Assuming 1 page.
+12-14 23:12:08.827 D/SsMediaDataProvider(  804): Forwarding Smartspace updates []
+12-14 23:12:08.827 D/SsBaseTemplateCard( 1274): No text view can be set up
+12-14 23:12:08.827 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:12:08.827 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:12:08.827 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:12:08.851 I/SsBaseTemplateCard( 1274): Secondary card pane is null
+12-14 23:12:08.851 D/SsBaseTemplateCard( 1274): No text view can be set up
+12-14 23:12:08.851 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:12:08.851 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:12:08.851 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:12:08.851 I/SsBaseTemplateCard( 1274): Secondary card pane is null
+12-14 23:12:09.149 D/EGL_emulation( 3297): app_time_stats: avg=15.98ms min=4.64ms max=43.70ms count=27
+12-14 23:12:10.155 D/EGL_emulation( 3297): app_time_stats: avg=17.87ms min=5.80ms max=40.22ms count=28
+12-14 23:12:11.203 D/EGL_emulation( 3297): app_time_stats: avg=24.41ms min=4.61ms max=46.97ms count=26
+12-14 23:12:11.297 W/AccessibilityNodeInfoDumper( 3504): Fetch time: 1325ms
+12-14 23:12:11.300 W/MagnificationConnectionManager(  570): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-14 23:12:11.300 D/AccessibilityManagerService(  570): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-14 23:12:11.300 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.300 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.301 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.302 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.303 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.303 D/AndroidRuntime( 3504): Shutting down VM
+12-14 23:12:11.303 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.303 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.304 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.304 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.304 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.304 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.304 W/IPCThreadState(  570): Sending oneway calls to frozen process.
+12-14 23:12:11.305 D/BatterySaverPolicy(  570): accessibility changed to false, updating policy.
+12-14 23:12:11.317 I/AiAiEcho( 1405): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 23:12:11.317 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:12:11.317 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:12:11.317 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:12:11.317 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:11.317 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:11.317 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:12:11.317 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:12:11.317 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:12:11.317 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:12:11.317 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:11.317 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:11.317 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:12:11.317 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:12:11.317 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:12:11.317 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:12:11.317 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:11.317 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:12:11.317 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:12:11.318 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-14 23:12:11.318 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 23:12:11.318 W/PageIndicator(  804): Total number of pages invalid: 0. Assuming 1 page.
+12-14 23:12:11.319 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 23:12:11.319 D/SsMediaDataProvider(  804): Forwarding Smartspace updates []
+12-14 23:12:11.322 D/SsBaseTemplateCard( 1274): No text view can be set up
+12-14 23:12:11.322 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:12:11.322 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:12:11.322 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:12:11.322 I/SsBaseTemplateCard( 1274): Secondary card pane is null
+12-14 23:12:12.215 D/EGL_emulation( 3297): app_time_stats: avg=28.30ms min=9.37ms max=60.86ms count=27
+12-14 23:12:12.255 D/NuPlayerDriver(  438): NuPlayerDriver(0xb4000075c3945d90) created, clientPid(3297)
+12-14 23:12:12.256 I/hwservicemanager(  158): getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-14 23:12:12.256 D/MediaPlayerService(  438): OMX service is not available
+12-14 23:12:12.277 D/GenericSource(  438): FileSource remote
+12-14 23:12:12.283 D/ChessieAudio( 3297): clip start hash=d90d2935db2b85d9b6316586ab5c53e84f077cc6a745f7998c50b32357450f8e token=5
+12-14 23:12:12.283 I/GenericSource(  438): start
+12-14 23:12:12.293 D/CCodec  (  438): allocate(c2.android.mp3.decoder)
+12-14 23:12:12.300 I/CCodec  (  438): setting up 'default' as default (vendor) store
+12-14 23:12:12.301 D/BufferPoolAccessor2.0(  438): bufferpool2 0xb40000757394d348 : 0(0 size) total buffers - 0(0 size) used buffers - 125/133 (recycle/alloc) - 8/262 (fetch/transfer)
+12-14 23:12:12.301 D/BufferPoolAccessor2.0(  438): Destruction - bufferpool2 0xb40000757394d348 cached: 0/0M, 0/0% in use; allocs: 133, 94% recycled; transfers: 262, 97% unfetched
+12-14 23:12:12.302 I/CCodec  (  438): Created component [c2.android.mp3.decoder]
+12-14 23:12:12.302 D/CCodecConfig(  438): read media type: audio/mpeg
+12-14 23:12:12.302 D/ReflectedParamUpdater(  438): extent() != 1 for single value type: algo.buffers.max-count.values
+12-14 23:12:12.302 D/ReflectedParamUpdater(  438): extent() != 1 for single value type: output.subscribed-indices.values
+12-14 23:12:12.302 D/ReflectedParamUpdater(  438): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-14 23:12:12.302 D/ReflectedParamUpdater(  438): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-14 23:12:12.302 D/ReflectedParamUpdater(  438): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-14 23:12:12.302 D/ReflectedParamUpdater(  438): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-14 23:12:12.302 D/ReflectedParamUpdater(  438): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-14 23:12:12.303 I/CCodecConfig(  438): query failed after returning 8 values (BAD_INDEX)
+12-14 23:12:12.303 D/CCodecConfig(  438): c2 config diff is Dict {
+12-14 23:12:12.303 D/CCodecConfig(  438):   c2::u32 coded.bitrate.value = 64000
+12-14 23:12:12.303 D/CCodecConfig(  438):   c2::u32 input.buffers.max-size.value = 8192
+12-14 23:12:12.303 D/CCodecConfig(  438):   c2::u32 input.delay.value = 0
+12-14 23:12:12.303 D/CCodecConfig(  438):   string input.media-type.value = "audio/mpeg"
+12-14 23:12:12.303 D/CCodecConfig(  438):   c2::u32 output.large-frame.max-size = 0
+12-14 23:12:12.303 D/CCodecConfig(  438):   c2::u32 output.large-frame.threshold-size = 0
+12-14 23:12:12.303 D/CCodecConfig(  438):   string output.media-type.value = "audio/raw"
+12-14 23:12:12.303 D/CCodecConfig(  438):   c2::u32 raw.channel-count.value = 2
+12-14 23:12:12.303 D/CCodecConfig(  438):   c2::u32 raw.sample-rate.value = 44100
+12-14 23:12:12.303 D/CCodecConfig(  438): }
+12-14 23:12:12.312 D/CCodec  (  438): [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-14 23:12:12.312 D/CCodecConfig(  438): no c2 equivalents for durationUs
+12-14 23:12:12.312 D/CCodecConfig(  438): no c2 equivalents for encoder-delay
+12-14 23:12:12.312 D/CCodecConfig(  438): no c2 equivalents for encoder-padding
+12-14 23:12:12.312 D/CCodecConfig(  438): no c2 equivalents for flags
+12-14 23:12:12.312 D/CCodecConfig(  438): c2 config diff is   c2::u32 raw.channel-count.value = 1
+12-14 23:12:12.312 W/Codec2Client(  438): query -- param skipped: index = 1107298332.
+12-14 23:12:12.312 D/CCodec  (  438): encoding statistics level = 0
+12-14 23:12:12.312 D/CCodec  (  438): setup formats input: AMessage(what = 0x00000000) = {
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t bitrate = 64000
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t channel-count = 1
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t max-input-size = 8192
+12-14 23:12:12.312 D/CCodec  (  438):   string mime = "audio/mpeg"
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t sample-rate = 44100
+12-14 23:12:12.312 D/CCodec  (  438): }
+12-14 23:12:12.312 D/CCodec  (  438): setup formats output: AMessage(what = 0x00000000) = {
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t buffer-batch-max-output-size = 0
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t buffer-batch-threshold-output-size = 0
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t channel-count = 1
+12-14 23:12:12.312 D/CCodec  (  438):   string mime = "audio/raw"
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t sample-rate = 44100
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t encoder-delay = 576
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t encoder-padding = 832
+12-14 23:12:12.312 D/CCodec  (  438):   int32_t android._config-pcm-encoding = 2
+12-14 23:12:12.312 D/CCodec  (  438): }
+12-14 23:12:12.312 I/CCodecConfig(  438): query failed after returning 8 values (BAD_INDEX)
+12-14 23:12:12.312 I/MediaCodec(  438): MediaCodec will operate in async mode
+12-14 23:12:12.312 D/MediaCodec(  438): keep callback message for reclaim
+12-14 23:12:12.312 W/Codec2Client(  438): query -- param skipped: index = 1342179345.
+12-14 23:12:12.312 W/Codec2Client(  438): query -- param skipped: index = 2415921170.
+12-14 23:12:12.313 D/BufferPoolAccessor2.0(  442): bufferpool2 0xb400006e7c24ca68 : 0(0 size) total buffers - 0(0 size) used buffers - 127/132 (recycle/alloc) - 5/132 (fetch/transfer)
+12-14 23:12:12.313 D/CCodecBufferChannel(  438): [c2.android.mp3.decoder#196] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
+12-14 23:12:12.313 I/CCodecBufferChannel(  438): [c2.android.mp3.decoder#196] Created output block pool with allocatorID 16 => poolID 42 - OK
+12-14 23:12:12.313 D/BufferPoolAccessor2.0(  442): Destruction - bufferpool2 0xb400006e7c24ca68 cached: 0/0M, 0/0% in use; allocs: 132, 96% recycled; transfers: 132, 96% unfetched
+12-14 23:12:12.314 D/CCodecBufferChannel(  438): [c2.android.mp3.decoder#196] Configured output block pool ids 42 => OK
+12-14 23:12:12.314 E/Codec2-ComponentInterface(  442): We have a failed config
+12-14 23:12:12.315 D/SimpleC2Component(  442): Using output block pool with poolID 42 => got 42 - 0
+12-14 23:12:12.316 I/C2SoftMp3Dec(  442): Reconfiguring decoder: 0->44100 Hz, 0->1 channels
+12-14 23:12:12.331 D/AudioFlinger(  415): Client defaulted notificationFrames to 11488 for frameCount 22977
+12-14 23:12:12.341 D/audioserver(  415): logFgsApiBegin: FGS Logger Transaction failed, -129
+12-14 23:12:12.369 D/AudioTrack(  438): getTimestamp_l(18): device stall time corrected using current time 243912812366
+12-14 23:12:13.232 D/EGL_emulation( 3297): app_time_stats: avg=20.09ms min=9.22ms max=35.46ms count=29
+--------- beginning of kernel
+12-14 23:12:13.776 W/healthd (  383): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-14 23:12:14.185 W/BpBinder( 3540): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-14 23:12:14.185 W/ProcessState( 3540): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 23:12:14.231 I/servicemanager(  157): Caller(pid=3540,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-14 23:12:14.237 I/hwservicemanager(  158): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-14 23:12:14.237 I/Gralloc4( 3540): mapper 4.x is not supported
+12-14 23:12:14.242 D/EGL_emulation( 3297): app_time_stats: avg=16.00ms min=2.45ms max=39.37ms count=27
+12-14 23:12:15.247 D/EGL_emulation( 3297): app_time_stats: avg=23.06ms min=10.51ms max=51.47ms count=30
+12-14 23:12:15.319 D/CCodecBufferChannel(  438): [c2.android.mp3.decoder#196] buffers after EOS ignored (0 us)
+12-14 23:12:15.319 D/CCodecBufferChannel(  438): [c2.android.mp3.decoder#196] buffers after EOS ignored (0 us)
+12-14 23:12:15.326 D/AudioTrack(  438): stop(18): called with 149504 frames delivered
+12-14 23:12:15.898 D/ChessieAudio( 3297): clip complete hash=d90d2935db2b85d9b6316586ab5c53e84f077cc6a745f7998c50b32357450f8e token=5
+12-14 23:12:15.899 V/MediaPlayer( 3297): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-14 23:12:15.899 V/MediaPlayer( 3297): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-14 23:12:15.900 D/NuPlayerDriver(  438): reset(0xb4000075c3945d90) at state 6
+12-14 23:12:15.902 I/hw-BpHwBinder(  438): onLastStrongRef automatically unlinking death recipients
+12-14 23:12:15.902 I/hw-BpHwBinder(  442): onLastStrongRef automatically unlinking death recipients
+12-14 23:12:15.902 I/hw-BpHwBinder(  442): onLastStrongRef automatically unlinking death recipients
+12-14 23:12:15.903 D/BufferPoolAccessor2.0(  442): Destruction - bufferpool2 0xb400006e7c248508 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-14 23:12:15.905 D/NuPlayerDriver(  438): notifyResetComplete(0xb4000075c3945d90)
+12-14 23:12:15.906 W/AMessage(  438): failed to post message as target looper for handler 0 is gone.
+12-14 23:12:15.907 W/MediaPlayer( 3297): mediaplayer went away with unhandled events
+12-14 23:12:15.926 D/audioserver(  415): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-14 23:12:15.941 D/audioserver(  415): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-14 23:12:16.263 D/EGL_emulation( 3297): app_time_stats: avg=18.55ms min=8.95ms max=47.77ms count=30

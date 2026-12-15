@@ -1,0 +1,8 @@
+clips=286 fails=0
+decode_ok=286/286
+duration_min=0.836 duration_max=4.458 intro_max=3.669
+lufs_min=-17.00 lufs_max=-15.70 lufs_mean=-16.44
+true_peak_min=-3.80 true_peak_max=-1.00
+sample_peak_max=-1.01
+leading_max_ms=0 trailing_max_ms=364 internal_max_ms=391
+bitrates=[64000] sample_rates=[44100] channels=[1]

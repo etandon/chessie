@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
+import com.chessie.app.audio.SpeechLines
 import com.chessie.app.engine.Square
 import com.chessie.app.puzzles.Puzzle
 import com.chessie.app.puzzles.PuzzleKind
@@ -74,20 +75,22 @@ fun PuzzleScreen(
     var hintVisible by remember { mutableStateOf(false) }
     var missMark by remember { mutableStateOf<Square?>(null) }
     val instruction = when (puzzle.kind) {
-        PuzzleKind.MATE1 -> "Trap the black king in one move!"
-        PuzzleKind.CHECK -> "Your king is in check! Find a safe move."
+        PuzzleKind.MATE1 -> SpeechLines.MATE1_INSTRUCTION
+        PuzzleKind.CHECK -> SpeechLines.CHECK_INSTRUCTION
         else -> puzzle.instruction
     }
 
     LaunchedEffect(puzzle.id) {
-        audio.speak(instruction, flush = true)
+        // Queue behind a just-started navigation line ("Let's play!" / "Puzzle one!")
+        // so that line is not clipped after ~50 ms; starts immediately when idle.
+        audio.speak(instruction, flush = false)
     }
     LaunchedEffect(viewModel.wobbleId) {
         if (viewModel.wobbleId > 0) {
             audio.gentleRetry()
             missMark = viewModel.missSquare
             if (viewModel.misses % 2 == 1) {
-                audio.speak("Hmm. Try another square.", flush = true)
+                audio.speak(SpeechLines.TRY_ANOTHER, flush = true)
             }
             delay(500)
             missMark = null
@@ -96,8 +99,8 @@ fun PuzzleScreen(
     LaunchedEffect(viewModel.almostId) {
         if (viewModel.almostId > 0) {
             val line = when (puzzle.kind) {
-                PuzzleKind.TACTIC -> "Almost! Look for a trick."
-                else -> "Almost! The king got away. Look for a check."
+                PuzzleKind.TACTIC -> SpeechLines.ALMOST_TACTIC
+                else -> SpeechLines.ALMOST_CHECK
             }
             audio.speak(line, flush = true)
             almostMessage = "Almost! Try another move."

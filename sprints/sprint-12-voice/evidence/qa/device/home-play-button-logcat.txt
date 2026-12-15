@@ -1,0 +1,4 @@
+12-14 23:22:36.201 I/com.chessie.app( 7215): Compiler allocated 5219KB to compile void com.chessie.app.ui.screens.PuzzleScreenKt.PuzzleScreen(com.chessie.app.puzzles.PuzzlePack, com.chessie.app.puzzles.Puzzle, com.chessie.app.audio.ChessieAudio, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, boolean, java.lang.String, java.lang.String, java.lang.String, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
+12-14 23:22:36.223 D/ChessieAudio( 7215): clip start hash=1be3bab5f6b515ee15d19b6bb6a0b5795bf4dc34313da392b76875545143941a token=10
+12-14 23:22:36.275 D/ChessieAudio( 7215): clip start hash=1a27b1c8c3ce5689325501d8c9dda8afdf0ff84a24fed2e3b764b9e597a0a4f9 token=11
+12-14 23:22:38.014 D/ChessieAudio( 7215): clip complete hash=1a27b1c8c3ce5689325501d8c9dda8afdf0ff84a24fed2e3b764b9e597a0a4f9 token=11

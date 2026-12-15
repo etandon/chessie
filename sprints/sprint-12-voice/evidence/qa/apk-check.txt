@@ -1,0 +1,2 @@
+debug: voice_entries=286 stored=286 deflated=0 extra=0 missing=0 byte_mismatch=0 total_bytes=4665993 other_assets=['assets/puzzles/puzzles.json']
+release: voice_entries=286 stored=286 deflated=0 extra=0 missing=0 byte_mismatch=0 total_bytes=4665993 other_assets=['assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm', 'assets/puzzles/puzzles.json']

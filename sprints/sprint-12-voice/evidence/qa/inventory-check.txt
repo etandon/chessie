@@ -1,0 +1,8 @@
+entries=286
+unique_texts=286 unique_hashes=286
+blanks=0 digits=0 nonascii=0 badhash=0
+files=286 missing=0 orphans=0 empty=0
+total_bytes=4665993 total_mib=4.450
+stars=101 puzzles=50 escape=6 celebrations=36 intros=9
+packs=9 puzzles_json=157
+adjacent_duplicate_suspects=0

@@ -1,0 +1,10 @@
+voice	slug	file	text	duration_s	lufs	true_peak_db	bitrate_bps	sample_rate	channels	leading_ms	trailing_ms	asr_transcript	asr_verdict
+jade	checkmate-three-stars	jade-checkmate-three-stars.mp3	Checkmate! You got three stars! Yay! Super job!	3.344	-16.80	-1.75	64000	44100	1	0	318	Checkmate, you got three stars. Yay, super job.	PASS
+jade	trap-king	jade-trap-king.mp3	Trap the black king in one move!	1.811	-16.41	-2.06	64000	44100	1	0	207	Trap the Black King in one move.	PASS
+jade	queen-traps	jade-queen-traps.mp3	The queen traps the king. Checkmate! No way out!	3.251	-16.78	-1.14	64000	44100	1	0	350	The queen traps the king. Checkmate. No way out.	PASS
+darian	checkmate-three-stars	darian-checkmate-three-stars.mp3	Checkmate! You got three stars! Yay! Super job!	3.158	-16.55	-1.74	64000	44100	1	0	313	Checkmate, you got three stars. Yay, super job.	PASS
+darian	trap-king	darian-trap-king.mp3	Trap the black king in one move!	1.765	-16.39	-3.48	64000	44100	1	0	163	Trap the Black King in one move.	PASS
+darian	queen-traps	darian-queen-traps.mp3	The queen traps the king. Checkmate! No way out!	2.833	-16.43	-3.19	64000	44100	1	0	370	The queen traps the king. Checkmate. No way out.	PASS
+akshara	checkmate-three-stars	akshara-checkmate-three-stars.mp3	Checkmate! You got three stars! Yay! Super job!	2.601	-16.84	-1.78	64000	44100	1	157	258	Checkmate. You got three stars. Yay. Super job.	PASS
+akshara	trap-king	akshara-trap-king.mp3	Trap the black king in one move!	2.136	-16.67	-1.58	64000	44100	1	144	244	trap the Black King in one move.	PASS
+akshara	queen-traps	akshara-queen-traps.mp3	The queen traps the king. Checkmate! No way out!	2.879	-16.78	-1.95	64000	44100	1	0	165	The queen traps the king. Checkmate! No way out!	PASS

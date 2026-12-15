@@ -1,0 +1,32 @@
+{
+  "chosen_voice_name": "Jade",
+  "chosen_voice_id": "g7LVvkPWALzPxOQbF6OE",
+  "model_id": "eleven_multilingual_v2",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.0,
+    "use_speaker_boost": true,
+    "speed": 0.94
+  },
+  "request_output_format": "mp3_44100_128",
+  "delivery": {
+    "codec": "mp3",
+    "bitrate": "64k",
+    "sample_rate": 44100,
+    "channels": 1,
+    "loudness": "two-pass ffmpeg loudnorm I=-16:TP=-1.5:LRA=7 (linear); transparent look-ahead peak conditioning for high-crest short lines; TP lowered to -2.0/-2.5 only when MP3 true-peak overshoot requires headroom"
+  },
+  "audition_voices": {
+    "jade": "g7LVvkPWALzPxOQbF6OE",
+    "darian": "gOupLcAkjEnguROwi4oS",
+    "akshara": "aIJPH7rAblwzFztVmhbK"
+  },
+  "audition_hero_lines": {
+    "checkmate-three-stars": "Checkmate! You got three stars! Yay! Super job!",
+    "trap-king": "Trap the black king in one move!",
+    "queen-traps": "The queen traps the king. Checkmate! No way out!"
+  },
+  "inventory_count": 286,
+  "key_handling": "ELEVENLABS_API_KEY environment variable only; key never stored or logged"
+}

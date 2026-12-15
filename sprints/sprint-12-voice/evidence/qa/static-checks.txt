@@ -1,0 +1,108 @@
+Sprint 12 Voice — offline static QA checks
+Date: 2026-12-15 (evidence device runs: 2026-12-14 23:11–23:22 local emulator clock)
+Working dir: chessie/ (repo workspaces/experimental/surat)
+No app code/tests/other sprint docs modified; no commit; no API key read or printed.
+
+1. UNIT TESTS / PUZZLES
+- Command: export JAVA_HOME=/opt/homebrew/opt/openjdk@17 ANDROID_HOME=/opt/homebrew/share/android-commandlinetools && ./gradlew :app:testDebugUnitTest -q
+  Result: EXIT=0; 12 test suites, 94 tests, 0 failures, 0 errors, 0 skipped (from app/build/test-results/testDebugUnitTest/*.xml).
+  Suites: ClipPathTest 3, SpeechLinesTest 5, SpeechQueueTest 13, VoiceInventoryTest 4,
+          ProgressStoreTest 7, FenTest 5, PerftTest 6, RulesTest 14, DailyPuzzleTest 1,
+          PuzzleDataTest 10, ReviewLogicTest 13, PuzzleViewModelTest 13.
+- Puzzle data: app/src/main/assets/puzzles/puzzles.json = 9 packs, 157 puzzles.
+- Existing evidence/qa/gradle-build.log: BUILD SUCCESSFUL, EXIT=0; :app:assembleDebug + :app:assembleRelease (final log shows tasks up-to-date).
+
+2. BUILD OUTPUTS / VERSION
+- app/build/outputs/apk/debug/app-debug.apk:
+    size 14,555,886 bytes (13.88 MiB / 14.56 MB)
+    sha256 abcc8ebf3073bce6d06d0909db78db6692037955009c3994e7991447d3515a73
+- app/build/outputs/apk/release/app-release.apk:
+    size 11,392,110 bytes (10.86 MiB / 11.39 MB)
+    sha256 acc0fc160d9f3872f742df0aab5c80debd5202b96324070a8f90de66e51558b2
+- aapt2 dump badging (both APKs): package com.chessie.app, versionCode=2, versionName=1.1.0, minSdk=26, targetSdk=36.
+- Installed emulator debug APK sha256 recorded in device/installed-apk-sha256.txt:
+    abcc8ebf3073bce6d06d0909db78db6692037955009c3994e7991447d3515a73 (matches current debug APK).
+  dumpsys package com.chessie.app on emulator-5554 after QA: versionCode=2, versionName=1.1.0.
+
+3. INVENTORY / BUDGET
+- Command: python3 tools/generate_voice.py --verify  -> EXIT=0, PASS:
+    inventory=286 present=286 missing=0 empty=0 orphans=0
+    total_bytes=4665993 total_mb=4.450 target_6mb=ok hard_cap_8mb=ok
+- evidence/qa/inventory-check.txt:
+    entries=286 unique_texts=286 unique_hashes=286; blanks=0 digits=0 nonascii=0 badhash=0
+    files=286 missing=0 orphans=0 empty=0
+    total_bytes=4665993 total_mib=4.450
+    stars=101 puzzles=50 escape=6 celebrations=36 intros=9 packs=9 puzzles_json=157
+    adjacent_duplicate_suspects=0
+- Voice assets directory: 286 MP3 files.
+
+4. APK PACKAGING (Stored MP3s)
+- Re-verified with Python zipfile on both APKs:
+    debug:   voice_entries=286 stored=286 deflated=0 total_bytes=4665993
+    release: voice_entries=286 stored=286 deflated=0 total_bytes=4665993
+- evidence/qa/unzip-debug-voice.txt and unzip-release-voice.txt: 286 files, all "Stored", total 4665993.
+- evidence/qa/apk-check.txt: byte_mismatch=0, extra=0, missing=0 for both.
+- Other assets: debug only puzzles.json; release puzzles.json + dexopt baseline.prof/profm.
+
+5. PERMISSIONS / MERGED MANIFESTS
+- Files checked:
+    app/build/intermediates/merged_manifests/{debug,release}/.../AndroidManifest.xml
+    app/build/intermediates/packaged_manifests/{debug,release}/.../AndroidManifest.xml
+    app/build/intermediates/merged_manifest/{debug,release}/.../AndroidManifest.xml
+  Each has only: <uses-permission android:name="com.chessie.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+  android.permission.INTERNET occurrence count: 0 in every debug/release manifest.
+- aapt2 dump permissions on both APKs: only com.chessie.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION.
+- APK AndroidManifest.xml bytes: b'INTERNET' not present in debug or release.
+- Version in manifests: versionCode 2 / versionName 1.1.0; app/build.gradle.kts versionCode=2, versionName="1.1.0", androidResources noCompress += "mp3".
+
+6. SECRET / KEY SCAN (counts only; no secret values printed)
+- Pattern `sk_[A-Za-z0-9]{32,}`:
+    working tree (332 text files, excluding .git/.gradle/build/.context/.idea and binaries): 0 hits
+    sprint-12 voice evidence (157 files, skipping png/mp3): 0 hits
+    git history (`git log -p --all`): 0 hits
+    `git grep -l -E 'sk_[A-Za-z0-9]{32,}'`: 0 files
+    debug APK (401 entries, all entry contents scanned): 0 hits
+    release APK (394 entries, all entry contents scanned): 0 hits
+- Voice ID scan in APKs (g7LVvkPWALzPxOQbF6OE): 0 hits in debug and release APK entries.
+  Voice ID appears only in docs/debate/plan/ux/generator config metadata and evidence/audition/voice-config.json.
+- .gitignore contains: `.context/` (line 17), `*.key` (line 18), `.env` (line 19).
+- No key value was read, printed, or written by this QA pass; `.context/tmp/elevenlabs.key` was not touched.
+- Note: `sprints/sprint-12-voice/evidence/qa/scripts/__pycache__/` exists as Python bytecode cache; it is not needed evidence and should be excluded from commit.
+
+7. AUDIO PIPELINE (evidence/qa/audio-summary.txt, audio-failures.txt, clip-probe.tsv, loudness.tsv)
+- clips=286 fails=0; audio-failures.txt = "none".
+- decode_ok=286/286; codec/format mp3; bitrates [64000]; sample_rates [44100]; channels [1].
+- duration_min=0.836 s, duration_max=4.458 s, intro_max=3.669 s.
+- LUFS min -17.00, max -15.70, mean -16.44 (within -16 +/-1).
+- true peak min -3.80, max -1.00 dBFS (<= -1); astats sample peak max -1.01.
+- leading silence max 0 ms, trailing max 364 ms, internal gap max 391 ms.
+- Note: dev-log documents alimiter conditioning for high-crest short lines to meet the mandatory loudness/peak bounds; all final clips pass bounds.
+
+8. ASR
+- Raw full-inventory pass: 286 clips, 271 PASS (94.8%), 12 REVIEW, 3 FAIL; 15 mismatches in asr-mismatches.tsv
+  (asr-raw.jsonl has 286 records; asr-run.log DONE 286 EXIT=0).
+- Biased recheck of all 15: generic chess-aware prompt resolved 10/15; 5 persisted and were rechecked with a
+  lexically primed prompt containing the exact target words, resolving 5/5. See asr-mismatches-biased.tsv.
+- Raw mismatch categories: ASR homophones (knight/night, piece/peace, pawn/pond), ordinal formatting (eighth -> 8th),
+  past-tense reduction (walked -> walk), pack-title function word (King in Check -> King and check).
+- No confirmed audio defect; 0 clips regenerated; human listening remains deferred per consensus.
+
+9. DOCS / SCOPE
+- README.md feature bullet updated: bundled pre-rendered ElevenLabs voice + lazy on-device TTS fallback, no INTERNET.
+- docs/PRIVACY.md Speech paragraph updated to bundled recorded clips + on-device TTS fallback only; "applies to Chessie 1.1.0".
+- app/src/main/java/com/chessie/app/ui/screens/PieceIntro.kt: two speak sites use lesson.spoken only.
+- app/src/main/java/com/chessie/app/audio/ChessieAudio.kt: MediaPlayer USAGE_MEDIA / CONTENT_TYPE_SPEECH; debug log tags
+  clip start/complete/missing/error/fallback, tts complete/error/unavailable; stopSpeech/voiceEnabled handling present.
+- app/src/main/java/com/chessie/app/ui/ChessieApp.kt: Lifecycle ON_STOP -> audio.stopSpeech(); stopSpeech wired on navigation/back/screens.
+- ReviewLogic.kt is unmodified in git status (copy preserved).
+
+10. DEVICE / EMULATOR SUMMARY (see device/ logs for facts)
+- Serial emulator-5554, model sdk_gphone64_arm64 (emu64a), Android 15 / API 35, arm64-v8a, 1080x2400.
+- Normal-flow logcats: 0 "clip fallback", 0 "tts ...", 0 "clip missing/error"; all normal clip lines resolve to expected
+  inventory text by sha256 (see qa-report for per-flow mapping).
+- Crash scan over all device .txt logs: FATAL EXCEPTION=0, ANR in com.chessie=0; expected fault logs contain the injected
+  MediaPlayer error only (fault-corrupt-star-zero: 2 E/MediaPlayer lines, clip error + 1 fallback + 1 tts complete, no crash).
+- Fault injection: temp copy at .context/tmp/voice-fault; greeting clip hash 7408... deleted from copy; star-zero clip hash
+  f4c4... truncated to 100 bytes; fault debug APK sha 383b2588... differs from original; tests show 1 missing/error + 1 fallback
+  + 1 TTS attempt; second greeting trigger skips clip (bad hash remembered) and falls directly back once. Original APK reinstalled
+  (original-reinstall.log Success; installed sha matches original debug APK).

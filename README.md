@@ -10,6 +10,9 @@ to deliver mate in one. Ten sprints, 157 validated puzzles, one calm adventure.
   with python-chess and re-checked in Kotlin.
 - **Real rules engine** with perft verification; tap-tap only; no illegal moves.
 - **Daily puzzle, streak, 12-sticker book.**
+- **Warm recorded voice**: every instruction, hint, lesson, celebration and review line is a
+  pre-rendered clip bundled in the APK (ElevenLabs at build time) with a lazy on-device
+  TextToSpeech safety fallback only when a clip is missing or fails. Fully offline, no `INTERNET`.
 - **Parent hold gate**: dashboard, sound/voice, calm motion, high contrast, reset.
 - **Offline, no ads, no accounts, no INTERNET permission.**
 

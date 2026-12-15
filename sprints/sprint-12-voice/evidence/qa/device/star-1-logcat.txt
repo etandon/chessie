@@ -1,0 +1,2 @@
+12-14 23:19:12.906 D/ChessieAudio( 5859): clip start hash=3a693448cf73533a6ff2cba76775bb6bad576d13c3c34cd6f35ac1f7ddad5ca1 token=1
+12-14 23:19:14.343 D/ChessieAudio( 5859): clip complete hash=3a693448cf73533a6ff2cba76775bb6bad576d13c3c34cd6f35ac1f7ddad5ca1 token=1

@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
+import com.chessie.app.audio.SpeechLines
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.puzzles.Puzzle
 import com.chessie.app.puzzles.PuzzleKind
@@ -160,11 +161,11 @@ fun PackScreen(
                         unlocked = isUnlocked(globalIndex, pack, progress),
                         onClick = {
                             if (isUnlocked(globalIndex, pack, progress)) {
-                                audio.speak("Puzzle ${globalIndex + 1}!", flush = true)
                                 onPuzzle(puzzle)
+                                audio.speak(SpeechLines.puzzleNumber(globalIndex + 1), flush = true)
                             } else {
                                 audio.gentleRetry()
-                                audio.speak("Finish the one before!", flush = false)
+                                audio.speak(SpeechLines.FINISH_PREVIOUS, flush = false)
                             }
                         },
                     )

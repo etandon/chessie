@@ -1,0 +1,5 @@
+--------- beginning of main
+12-15 05:07:05.768 10081 10081 D ChessieAudio: clip start hash=1be3bab5f6b515ee15d19b6bb6a0b5795bf4dc34313da392b76875545143941a token=2
+12-15 05:07:06.843 10081 10081 D ChessieAudio: clip complete hash=1be3bab5f6b515ee15d19b6bb6a0b5795bf4dc34313da392b76875545143941a token=2
+12-15 05:07:06.865 10081 10081 D ChessieAudio: clip start hash=1a27b1c8c3ce5689325501d8c9dda8afdf0ff84a24fed2e3b764b9e597a0a4f9 token=3
+12-15 05:07:08.560 10081 10081 D ChessieAudio: clip complete hash=1a27b1c8c3ce5689325501d8c9dda8afdf0ff84a24fed2e3b764b9e597a0a4f9 token=3

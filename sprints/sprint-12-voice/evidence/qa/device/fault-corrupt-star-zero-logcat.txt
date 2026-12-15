@@ -1,0 +1,164 @@
+--------- beginning of main
+12-14 23:20:57.412 D/NuPlayerDriver(  438): NuPlayerDriver(0xb4000075c3945850) created, clientPid(6651)
+12-14 23:20:57.413 I/hwservicemanager(  158): getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-14 23:20:57.413 D/MediaPlayerService(  438): OMX service is not available
+12-14 23:20:57.416 D/GenericSource(  438): FileSource remote
+12-14 23:20:57.417 W/Parcel  (  438): Expecting binder but got null!
+12-14 23:20:57.417 E/GenericSource(  438): initFromDataSource, cannot create extractor!
+12-14 23:20:57.417 E/GenericSource(  438): Failed to init from data source!
+12-14 23:20:57.417 E/MediaPlayerNative( 6651): error (1, -2147483648)
+12-14 23:20:57.418 E/MediaPlayer( 6651): Error (1,-2147483648)
+12-14 23:20:57.418 V/MediaPlayer( 6651): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-14 23:20:57.418 V/MediaPlayer( 6651): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-14 23:20:57.418 D/NuPlayerDriver(  438): reset(0xb4000075c3945850) at state 2
+12-14 23:20:57.418 D/NuPlayerDriver(  438): notifyResetComplete(0xb4000075c3945850)
+12-14 23:20:57.419 D/ChessieAudio( 6651): clip error hash=f4c4e832cd5dc7a4621dc47744ebfab03301e5950e1b650756bac27e055b8edd token=1 reason=error(1,-2147483648)
+12-14 23:20:57.419 D/ChessieAudio( 6651): clip fallback hash=f4c4e832cd5dc7a4621dc47744ebfab03301e5950e1b650756bac27e055b8edd token=2
+12-14 23:20:57.422 I/TextToSpeech( 6651): Sucessfully bound to com.google.android.tts
+--------- beginning of system
+12-14 23:20:57.423 D/TextToSpeechManagerPerUserService(  570): Trying to start connection to TTS engine: com.google.android.tts
+12-14 23:20:57.423 V/GrammaticalInflectionUtils(  570): AttributionSource: AttributionSource { uid = 10150, packageName = null, attributionTag = null, token = android.os.Binder@1bd1446, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-14 23:20:57.426 D/Zygote  (  375): Forked child process 6705
+12-14 23:20:57.426 I/ActivityManager(  570): Start proc 6705:com.google.android.tts/u0a150 for service {com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTtsService}
+12-14 23:20:57.438 I/netd    (  374): tetherGetStats() -> {[]} <0.30ms>
+12-14 23:20:57.442 I/gle.android.tts( 6705): Using CollectorTypeCMC GC.
+12-14 23:20:57.443 E/gle.android.tts( 6705): Not starting debugger since process cannot load the jdwp agent.
+12-14 23:20:57.444 D/nativeloader( 6705): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-14 23:20:57.446 D/CompatChangeReporter( 6705): Compat change id reported: 242716250; UID 10150; state: ENABLED
+12-14 23:20:57.448 D/ApplicationLoaders( 6705): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-14 23:20:57.448 D/ApplicationLoaders( 6705): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-14 23:20:57.451 D/nativeloader( 6705): InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-aarch64-android.so:libclang_rt.hwasan-aarch64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvendorsupport.so:libvndksupport.so:libvulkan.so
+12-14 23:20:57.451 D/nativeloader( 6705): Configuring product-clns-7 for unbundled product apk /product/app/GoogleTTS/GoogleTTS.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/GoogleTTS/lib/arm64:/product/app/GoogleTTS/GoogleTTS.apk!/lib/arm64-v8a:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.tts:/product/lib64:/system/product/lib64
+12-14 23:20:57.452 D/nativeloader( 6705): InitVndkspLibrariesProduct: VNDK is deprecated with product
+12-14 23:20:57.453 V/GraphicsEnvironment( 6705): Currently set values for:
+12-14 23:20:57.453 V/GraphicsEnvironment( 6705):   angle_gl_driver_selection_pkgs=[]
+12-14 23:20:57.453 V/GraphicsEnvironment( 6705):   angle_gl_driver_selection_values=[]
+12-14 23:20:57.453 V/GraphicsEnvironment( 6705): Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-14 23:20:57.453 V/GraphicsEnvironment( 6705): Neither updatable production driver nor prerelease driver is supported.
+12-14 23:20:57.454 I/MultiDex( 6705): VM with version 2.1.0 has multidex support
+12-14 23:20:57.454 I/MultiDex( 6705): Installing application
+12-14 23:20:57.454 I/MultiDex( 6705): VM has multidex support, MultiDex support library is disabled.
+12-14 23:20:57.454 I/MultiDex( 6705): Installing application
+12-14 23:20:57.454 I/MultiDex( 6705): VM has multidex support, MultiDex support library is disabled.
+12-14 23:20:57.455 I/carui   ( 6705): CarUi plugin is disabled
+12-14 23:20:57.457 D/CompatChangeReporter( 6705): Compat change id reported: 3400644; UID 10150; state: ENABLED
+12-14 23:20:57.459 I/Analytics( 6705): Running on TYPE_PHONE
+12-14 23:20:57.459 D/CompatChangeReporter(  570): Compat change id reported: 261072174; UID 10150; state: ENABLED
+12-14 23:20:57.460 I/fjx     ( 6705): SslGuard completed installation.
+12-14 23:20:57.460 I/NativeLibraryLoader( 6705): Beginning load of tts_android...
+12-14 23:20:57.462 D/CompatChangeReporter(  570): Compat change id reported: 161145287; UID 10150; state: ENABLED
+12-14 23:20:57.465 D/FileUtils(  570): Rounded bytes from 2592759808 to 4000000000
+12-14 23:20:57.472 D/nativeloader( 6705): Load /product/app/GoogleTTS/GoogleTTS.apk!/lib/arm64-v8a/libtts_android.so using ns product-clns-7 from class loader (caller=/product/app/GoogleTTS/GoogleTTS.apk): ok
+12-14 23:20:57.472 I/NativeLibraryLoader( 6705): tts_android (null) was loaded normally!
+12-14 23:20:57.475 I/VoiceDataDownloader( 6705): Not already initialized. Initializing Superpacks.
+12-14 23:20:57.475 I/GoogleTtsServicePeer( 6705): Creating Google TTS service, version googletts.google-speech-apk_20240319.00_p0.617183227
+12-14 23:20:57.476 I/ExoPlayerImpl( 6705): Init 26d8631 [AndroidXMedia3/1.3.0] [emu64a, sdk_gphone64_arm64, Google, 35]
+12-14 23:20:57.476 I/VoiceDataDownloader( 6705): Superpack object built.
+12-14 23:20:57.477 I/VoiceDataDownloader( 6705): Superpack slicing strategy registered
+12-14 23:20:57.477 I/VoiceDataDownloader( 6705): Superpack quota set for all voices.
+12-14 23:20:57.477 I/VoiceDataDownloader( 6705): Got bundled voice en-us-x-multi-r70
+12-14 23:20:57.479 I/SP      ( 6705): Registering ttsvoices.2530, url: null, constraints: *:*:*:*, flags: *, requested: 2530, current: 2530
+12-14 23:20:57.482 I/VoiceDataDownloader( 6705): Superpacks created and default voices checked.
+12-14 23:20:57.482 I/VoiceDataDownloader( 6705): Successfully initialized Superpacks.
+12-14 23:20:57.483 I/ExoPlayerImpl( 6705): Init 2f6208 [AndroidXMedia3/1.3.0] [emu64a, sdk_gphone64_arm64, Google, 35]
+12-14 23:20:57.499 I/VoiceDataManager( 6705): Explicitly adding voicepack to downloads: en-us-x-multi-seanet
+12-14 23:20:57.499 I/VoiceDataDownloader( 6705): voicesToFetch en-us
+12-14 23:20:57.499 I/VoiceDataDownloader( 6705): fetchVoiceInternal en-us
+12-14 23:20:57.502 I/VoiceDataManager( 6705): start to download voice en-us
+12-14 23:20:57.502 I/VoiceDataDownloader( 6705): Download of en-us started.
+12-14 23:20:57.502 I/VoiceDataDownloader( 6705): Registered slicing strategy for en-us
+12-14 23:20:57.503 I/VoiceDataDownloader( 6705): Getting pack name en-us-x-multi-r70
+12-14 23:20:57.503 I/VoiceDataDownloader( 6705): Adding pack en-us-x-multi-r70 to superpack.
+12-14 23:20:57.503 I/VoiceDataDownloader( 6705): Getting pack name en-us-x-multi-seanet-r70
+12-14 23:20:57.504 I/VoiceDataDownloader( 6705): Adding pack en-us-x-multi-seanet-r70 to superpack.
+12-14 23:20:57.504 I/VoiceDataDownloader( 6705): Getting pack name en-us-x-afh-r70
+12-14 23:20:57.504 I/VoiceDataDownloader( 6705): Adding pack en-us-x-afh-r70 to superpack.
+12-14 23:20:57.505 I/VoiceDataDownloader( 6705): Getting pack name en-us-x-fis-r70
+12-14 23:20:57.505 I/VoiceDataDownloader( 6705): Adding pack en-us-x-fis-r70 to superpack.
+12-14 23:20:57.505 I/VoiceDataDownloader( 6705): Getting pack name en-us-x-afh-seanet-r70
+12-14 23:20:57.505 I/GoogleTTSServiceImpl( 6705): currentLocale = en-US
+12-14 23:20:57.505 D/TextToSpeechManagerPerUserService(  570): Connected successfully to TTS engine: com.google.android.tts
+12-14 23:20:57.505 I/VoiceDataDownloader( 6705): Adding pack en-us-x-afh-seanet-r70 to superpack.
+12-14 23:20:57.505 I/VoiceDataDownloader( 6705): Getting pack name en-us-x-fis-seanet-r70
+12-14 23:20:57.505 I/VoiceDataDownloader( 6705): Adding pack en-us-x-fis-seanet-r70 to superpack.
+12-14 23:20:57.505 I/VoiceDataDownloader( 6705): Getting pack name en-us-x-news-lemonbalm-r70
+12-14 23:20:57.506 I/TextToSpeech( 6651): Connected to TTS engine
+12-14 23:20:57.506 I/VoiceDataDownloader( 6705): Adding pack en-us-x-news-lemonbalm-r70 to superpack.
+12-14 23:20:57.506 I/VoiceDataDownloader( 6705): Getting pack name en-us-x-news-darwinnrio-lemonbalm-r70
+12-14 23:20:57.506 I/VoiceDataDownloader( 6705): Adding pack en-us-x-news-darwinnrio-lemonbalm-r70 to superpack.
+12-14 23:20:57.506 I/VoiceDataDownloader( 6705): Getting pack name en-us-x-multi-locomel-r70
+12-14 23:20:57.506 I/VoiceDataDownloader( 6705): Adding pack en-us-x-multi-locomel-r70 to superpack.
+12-14 23:20:57.506 I/VoiceDataDownloader( 6705): Syncing superpack en-us
+12-14 23:20:57.506 I/SP      ( 6705): Registering en-us.70, url: null, constraints: *:*:*:*, flags: *, requested: 70, current: 70
+12-14 23:20:57.510 W/RankedDispatcher( 6705): The requested voice is not available for this app identifier
+12-14 23:20:57.510 I/GoogleTTSServiceImpl( 6705): currentLocale = en-US
+12-14 23:20:57.513 I/SP      ( 6705): Syncing en-us (70) with slices: [{en-us-x-multi-r70, m:*:*:*}, {en-us-x-multi-seanet-r70, m:*:*:*}], metadata: false
+12-14 23:20:57.514 W/RankedDispatcher( 6705): The requested voice is not available for this app identifier
+12-14 23:20:57.515 I/GoogleTTSServiceImpl( 6705): For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-14 23:20:57.515 I/TextToSpeech( 6651): Setting up the connection to TTS engine...
+12-14 23:20:57.518 W/RankedDispatcher( 6705): The requested voice is not available for this app identifier
+12-14 23:20:57.518 I/GoogleTTSServiceImpl( 6705): currentLocale = en-US
+12-14 23:20:57.519 W/RankedDispatcher( 6705): The requested voice is not available for this app identifier
+12-14 23:20:57.519 I/GoogleTTSServiceImpl( 6705): currentLocale = en-US
+12-14 23:20:57.520 W/RankedDispatcher( 6705): The requested voice is not available for this app identifier
+12-14 23:20:57.521 I/GoogleTTSServiceImpl( 6705): For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-14 23:20:57.522 W/RankedDispatcher( 6705): The requested voice is not available for this app identifier
+12-14 23:20:57.522 I/GoogleTTSServiceImpl( 6705): currentLocale = en-US
+12-14 23:20:57.526 I/VoiceDataManager( 6705): Already downloading en-us, ignoring async download request...
+12-14 23:20:57.537 I/SP      ( 6705): Sync for en-us succeeded in 31 ms: no changes
+12-14 23:20:57.538 I/SP      ( 6705): GC for 'en-us' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-14 23:20:57.538 I/VoiceDataDownloader( 6705): Superpack download completed.
+12-14 23:20:57.538 I/VoiceDataDownloader( 6705): Download en-us Success true
+12-14 23:20:57.538 I/VoiceDataManager( 6705): Downloaded voice en-us
+12-14 23:20:57.540 I/VoiceDataDownloader( 6705): getAvailableVoicesInfo en-us
+12-14 23:20:57.540 I/VoiceGenerator( 6705): Cache cleared
+12-14 23:20:57.540 I/VoiceDataManager( 6705): onVoicesDataChange
+12-14 23:20:57.569 I/GoogleTTSServiceImpl( 6705): Synthesis request for locale eng-USA and name en-US-language
+12-14 23:20:57.573 I/GoogleTTSServiceImpl( 6705): TTS dispatch: en-us-x-iog-lstm-embedded
+12-14 23:20:57.573 I/PipelineReaderImpl( 6705): Initializing en-us-x-iog-lstm-embedded from disk
+12-14 23:20:57.705 I/tflite  ( 6705): Initialized TensorFlow Lite runtime.
+12-14 23:20:57.707 W/libc    ( 6705): Access denied finding property "ro.hardware.chipname"
+12-14 23:20:57.707 E/tflite  ( 6705): third_party/tensorflow/lite/core/subgraph.cc:1059 tensor.data.raw != nullptr was not true.
+12-14 23:20:57.876 I/ComposerWrapperImpl( 6705): Done initializing en-us-x-iog-lstm-embedded
+12-14 23:20:57.881 I/tflite  ( 6705): Created TensorFlow Lite XNNPACK delegate for CPU.
+12-14 23:20:57.881 W/tflite  ( 6705): Attempting to use a delegate that only supports static-sized tensors with a graph that has dynamic-sized tensors (tensor#26 is a dynamic-sized tensor).
+12-14 23:20:57.895 D/AudioFlinger(  415): Client defaulted notificationFrames to 2048 for frameCount 4096
+12-14 23:20:57.898 D/audioserver(  415): logFgsApiBegin: FGS Logger Transaction failed, -129
+12-14 23:20:57.969 D/AudioFlinger(  415): mixer(0xb400007b20b7b8e0) throttle end: throttle time(34)
+12-14 23:20:58.355 W/BpBinder( 6746): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-14 23:20:58.355 W/ProcessState( 6746): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 23:20:58.363 I/hwservicemanager(  158): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-14 23:20:58.363 I/Gralloc4( 6746): mapper 4.x is not supported
+--------- beginning of kernel
+12-14 23:20:58.364 I/servicemanager(  157): Caller(pid=6746,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-14 23:20:58.388 E/TaskPersister(  570): File error accessing recents directory (directory doesn't exist?).
+12-14 23:20:58.536 E/dhcpclient(  370): Unable to send message: Failed to send message: Network is down
+12-14 23:20:59.473 D/AudioTrack( 6705): stop(65): called with 38280 frames delivered
+12-14 23:20:59.477 D/ChessieAudio( 6651): tts complete hash=f4c4e832cd5dc7a4621dc47744ebfab03301e5950e1b650756bac27e055b8edd token=2
+12-14 23:20:59.581 D/audioserver(  415): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-14 23:20:59.594 D/audioserver(  415): logFgsApiEnd: FGS Logger Transaction failed, -129
+12-14 23:21:00.026 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:21:00.026 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:21:00.026 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:21:00.026 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:21:00.026 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:21:00.027 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:21:00.027 I/AiAiEcho( 1405): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 23:21:00.027 I/AiAiEcho( 1405): EchoTargets: 
+12-14 23:21:00.027 I/AiAiEcho( 1405): Filtered by AiAi flag check: 
+12-14 23:21:00.027 I/AiAiEcho( 1405): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:21:00.027 I/AiAiEcho( 1405): Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 23:21:00.027 I/AiAiEcho( 1405): #remoteViewsTwiddler: feature disabled.
+12-14 23:21:00.027 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 23:21:00.027 I/AiAiEcho( 1405): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 23:21:00.029 D/SsBaseTemplateCard( 1274): No text view can be set up
+12-14 23:21:00.029 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:21:00.029 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:21:00.029 D/SsBaseTemplateCard( 1274): Passed-in item info is null
+12-14 23:21:00.029 I/SsBaseTemplateCard( 1274): Secondary card pane is null
+12-14 23:21:00.041 W/PageIndicator(  804): Total number of pages invalid: 0. Assuming 1 page.
+12-14 23:21:00.043 D/EGL_emulation(  804): app_time_stats: avg=366.53ms min=0.77ms max=4745.29ms count=15
+12-14 23:21:00.627 D/ProfileInstaller( 6651): Installing profile for com.chessie.app
+12-14 23:21:01.639 I/netd    (  374): tetherGetStats() -> {[]} <0.91ms>
+12-14 23:21:02.163 W/gle.android.gms( 1525): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~_3QgCliBn3zfpkne0To1bQ==/com.chessie.app-fe2nZGFfpaOawHLqkzL5mg==/base.apk' with 1 weak references
+12-14 23:21:02.469 D/android.hardware.audio@7.1-impl.ranchu(  378): threadLoop: entering standby, frames: 8646336

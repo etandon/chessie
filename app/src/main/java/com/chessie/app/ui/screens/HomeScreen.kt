@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
+import com.chessie.app.audio.SpeechLines
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.puzzles.ParentGate
 import com.chessie.app.puzzles.PuzzlePack
@@ -150,7 +151,7 @@ fun HomeScreen(
             }
             Spacer(Modifier.weight(1f))
             StarPill(stars = progress.stars, onClick = {
-                audio.speak("You have ${progress.stars} stars!")
+                audio.speak(SpeechLines.starCount(progress.stars), flush = true)
             })
         }
 
@@ -289,7 +290,7 @@ fun HomeScreen(
                                             modifier = Modifier.weight(1f),
                                             onClick = {
                                                 if (locked) {
-                                                    onLockedWorld("Escape $checkSolved of 5 safe kings first!")
+                                                    onLockedWorld(SpeechLines.escape(checkSolved))
                                                 } else {
                                                     onWorld(pack.id)
                                                 }

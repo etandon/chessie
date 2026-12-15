@@ -10,8 +10,10 @@ Chessie is an offline chess-puzzle app for young children.
 - **Progress** (stars, completed puzzles, streak, stickers, settings) is stored locally on
   the device using Android SharedPreferences. Clearing the app data or using "Start over"
   removes it.
-- **Speech** uses the device's built-in TextToSpeech engine. Text is sent to that on-device
-  service only; Chessie does not record or upload audio.
+- **Speech** plays bundled recorded voice clips stored inside the app. No network is used and
+  no audio or text leaves the device. If a clip is ever unavailable on the device, Chessie falls
+  back to the device's built-in TextToSpeech engine for that line only (still on-device); Chessie
+  does not record or upload audio.
 - **Parents** can open Settings with a two-second hold and reset all progress.
 
-Contact: the app owner via the store listing. This policy applies to Chessie 1.0.0.
+Contact: the app owner via the store listing. This policy applies to Chessie 1.1.0.

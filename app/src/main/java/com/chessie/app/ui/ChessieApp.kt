@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
+import com.chessie.app.audio.SpeechLines
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.data.SharedPrefsProgressStore
 import com.chessie.app.puzzles.DailyPuzzle
@@ -103,9 +104,9 @@ private val MATE_INTRO_ORDER = listOf(
 private fun pieceCount(fen: String): Int = fen.takeWhile { it != ' ' }.count { it.isLetter() }
 
 private val PRAISES = listOf(
-    Praise("Yay!", "Yay! You did it!"),
-    Praise("High five!", "High five! Great job!"),
-    Praise("Wow!", "Wow! Look at you go!"),
+    Praise("Yay!", SpeechLines.PRAISE_YAY_SPOKEN),
+    Praise("High five!", SpeechLines.PRAISE_HIGH_FIVE_SPOKEN),
+    Praise("Wow!", SpeechLines.PRAISE_WOW_SPOKEN),
 )
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -125,6 +126,9 @@ fun ChessieApp() {
     val dailyRef = remember(today, repository) { DailyPuzzle.pick(today, repository.packs) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         today = LocalDate.now()
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        audio.stopSpeech()
     }
 
     DisposableEffect(Unit) {
@@ -153,6 +157,7 @@ fun ChessieApp() {
     }
 
     fun openPack(packId: String, showIntro: Boolean = true) {
+        audio.stopSpeech()
         progress = progressStore.setLastPack(packId)
         screen = Screen.Pack(packId)
         if (showIntro && packId != "pawns" && packId !in progress.introSeen) {
@@ -166,6 +171,7 @@ fun ChessieApp() {
         isDaily: Boolean = false,
         openSolved: Boolean = false,
     ) {
+        audio.stopSpeech()
         progress = progressStore.setLastPack(packId)
         screen = Screen.Puzzle(packId, puzzleId, isDaily, openSolved)
     }
@@ -191,6 +197,7 @@ fun ChessieApp() {
     }
 
     fun navigateTo(target: NavTarget) {
+        audio.stopSpeech()
         when (target) {
             is NavTarget.Puzzle -> openPuzzle(target.packId, target.puzzleId, target.isDaily, target.openSolved)
             is NavTarget.Pack -> screen = Screen.Pack(target.packId)
@@ -200,6 +207,7 @@ fun ChessieApp() {
     }
 
     fun finishSolve(state: CelebrationState) {
+        audio.stopSpeech()
         val pack = displayPack(state.packId)
         val target = if (pack == null) {
             NavTarget.Home
@@ -215,6 +223,7 @@ fun ChessieApp() {
     }
 
     BackHandler(enabled = screen != Screen.Home || celebration != null || introPackId != null) {
+        audio.stopSpeech()
         val activeIntro = introPackId
         val activeCelebration = celebration
         if (activeIntro != null) {
@@ -278,20 +287,27 @@ fun ChessieApp() {
                     nextPackId = nextPackId,
                     audio = audio,
                     onPlay = {
-                        audio.speak("Let's play!", flush = true)
                         startNextPuzzle()
+                        audio.speak(SpeechLines.LETS_PLAY, flush = true)
                     },
                     onWorld = { packId ->
-                        audio.speak(displayPack(packId)?.title ?: "Let's play!", flush = true)
                         openPack(packId)
+                        audio.speak(displayPack(packId)?.title ?: SpeechLines.LETS_PLAY, flush = true)
                     },
                     onLockedWorld = { message ->
                         audio.gentleRetry()
                         audio.speak(message, flush = true)
                     },
-                    onSettings = { screen = Screen.Settings },
-                    onDaily = { screen = Screen.Daily },
+                    onSettings = {
+                        audio.stopSpeech()
+                        screen = Screen.Settings
+                    },
+                    onDaily = {
+                        audio.stopSpeech()
+                        screen = Screen.Daily
+                    },
                     onStickers = {
+                        audio.stopSpeech()
                         stickerOrigin = StickerOrigin.HOME
                         screen = Screen.Stickers
                     },
@@ -307,8 +323,14 @@ fun ChessieApp() {
                         pack = pack,
                         progress = progress,
                         audio = audio,
-                        onBack = { screen = Screen.Home },
-                        onIntro = { introPackId = pack.id },
+                        onBack = {
+                            audio.stopSpeech()
+                            screen = Screen.Home
+                        },
+                        onIntro = {
+                            audio.stopSpeech()
+                            introPackId = pack.id
+                        },
                         onPuzzle = { puzzle ->
                             openPuzzle(
                                 packId = pack.id,
@@ -332,10 +354,14 @@ fun ChessieApp() {
                         if (daily != null) openPuzzle(daily.packId, daily.puzzleId, isDaily = true)
                     },
                     onStickers = {
+                        audio.stopSpeech()
                         stickerOrigin = StickerOrigin.DAILY
                         screen = Screen.Stickers
                     },
-                    onBack = { screen = Screen.Home },
+                    onBack = {
+                        audio.stopSpeech()
+                        screen = Screen.Home
+                    },
                 )
             }
             Screen.Stickers -> {
@@ -354,12 +380,16 @@ fun ChessieApp() {
                     onMotion = { progress = progressStore.setReducedMotion(it) },
                     onContrast = { progress = progressStore.setHighContrast(it) },
                     onReset = {
+                        audio.stopSpeech()
                         progress = progressStore.reset()
                         screen = Screen.Home
                         celebration = null
                         introPackId = null
                     },
-                    onBack = { screen = Screen.Home },
+                    onBack = {
+                        audio.stopSpeech()
+                        screen = Screen.Home
+                    },
                 )
             }
             is Screen.Puzzle -> {
@@ -374,6 +404,7 @@ fun ChessieApp() {
                         progress = progress,
                         audio = audio,
                         onPlayAgain = {
+                            audio.stopSpeech()
                             screen = Screen.Puzzle(pack.id, puzzle.id, current.isDaily, openSolved = false)
                         },
                         onBack = {
@@ -442,6 +473,7 @@ fun ChessieApp() {
                         reviewNextDescription = reviewNextDescription,
                         reviewNextOnClickLabel = reviewNextOnClickLabel,
                         onReviewBack = {
+                            audio.stopSpeech()
                             celebration = celebration?.let {
                                 it.copy(phase = SolvePhase.CELEBRATION, fresh = false)
                             }
@@ -461,10 +493,12 @@ fun ChessieApp() {
                     pack = pack,
                     audio = audio,
                     onClose = {
+                        audio.stopSpeech()
                         progress = progressStore.markIntroSeen(packId)
                         introPackId = null
                     },
                     onTry = {
+                        audio.stopSpeech()
                         progress = progressStore.markIntroSeen(packId)
                         introPackId = null
                         val puzzle = nextUnfinished(packId)
@@ -494,6 +528,7 @@ fun ChessieApp() {
                     fresh = state.fresh,
                     daily = state.daily,
                     onReview = {
+                        audio.stopSpeech()
                         celebration = state.copy(phase = SolvePhase.REVIEW)
                     },
                     onNext = {

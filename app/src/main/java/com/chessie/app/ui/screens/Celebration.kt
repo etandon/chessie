@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
+import com.chessie.app.audio.SpeechLines
 import com.chessie.app.data.Stickers
 import com.chessie.app.puzzles.DailyCelebration
 import com.chessie.app.ui.components.BigButton
@@ -79,8 +80,7 @@ fun CelebrationOverlay(
     val reduced = LocalReducedMotion.current
     val fontScale = LocalDensity.current.fontScale
     val confetti = remember { Animatable(0f) }
-    val starWord = if (stars == 1) "star" else "stars"
-    val celebrationLine = "$title You got $stars $starWord! $spokenPraise"
+    val celebrationLine = SpeechLines.celebrationLine(title, stars, spokenPraise)
 
     LaunchedEffect(Unit) {
         if (fresh) {
@@ -268,7 +268,7 @@ private fun DailyBlock(
         )
         Spacer(Modifier.size(6.dp))
         TomorrowSpeaker(onClick = {
-            audio.speak("Tomorrow has a new puzzle!", flush = true)
+            audio.speak(SpeechLines.TOMORROW, flush = true)
         })
     }
 }

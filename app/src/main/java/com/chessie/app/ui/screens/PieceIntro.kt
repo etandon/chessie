@@ -181,7 +181,8 @@ fun PieceIntroOverlay(
         return
     }
     LaunchedEffect(pack.id) {
-        audio.speak("${lesson.title}. ${lesson.spoken}", flush = true)
+        // Queue behind the pack-title line that just started on the way here.
+        audio.speak(lesson.spoken, flush = false)
     }
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -255,7 +256,7 @@ fun PieceIntroOverlay(
                             role = Role.Button,
                             onClickLabel = "Replay lesson",
                             onClick = {
-                                audio.speak("${lesson.title}. ${lesson.spoken}", flush = true)
+                                audio.speak(lesson.spoken, flush = true)
                             },
                         )
                         .testTag("intro-speaker")
