@@ -67,9 +67,12 @@ object SpeechLines {
         else -> "You have so many stars!"
     }
 
-    /** Puzzle numbers are bounded by the 50-puzzle Checkmate pack. */
-    fun puzzleNumber(n: Int): String =
-        "Puzzle ${numberWords(n.coerceIn(1, 50))}!"
+    /** Bundled puzzle-number clips cover 1..50; higher puzzles use "Let's play!". */
+    fun puzzleNumber(n: Int): String = when {
+        n <= 1 -> "Puzzle one!"
+        n <= 50 -> "Puzzle ${numberWords(n)}!"
+        else -> LETS_PLAY
+    }
 
     /** Locked Checkmate island: 0..5 solved safe-king puzzles. */
     fun escape(solvedKings: Int): String =

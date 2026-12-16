@@ -1,10 +1,13 @@
 package com.chessie.app.data
 
+import com.chessie.app.audio.ChessieVoice
+
 data class ProgressSnapshot(
     val completed: Map<String, Int> = emptyMap(),
     val stars: Int = 0,
     val sound: Boolean = true,
     val voice: Boolean = true,
+    val voiceId: String = ChessieVoice.DEFAULT.id,
     val reducedMotion: Boolean = false,
     val highContrast: Boolean = false,
     val lastPackId: String? = null,
@@ -31,6 +34,8 @@ interface ProgressStore {
     fun setSound(enabled: Boolean): ProgressSnapshot
 
     fun setVoice(enabled: Boolean): ProgressSnapshot
+
+    fun setVoiceId(voiceId: String): ProgressSnapshot
 
     fun setReducedMotion(enabled: Boolean): ProgressSnapshot
 
@@ -81,6 +86,11 @@ class InMemoryProgressStore(initial: ProgressSnapshot = ProgressSnapshot()) : Pr
         return state
     }
 
+    override fun setVoiceId(voiceId: String): ProgressSnapshot {
+        state = state.copy(voiceId = ChessieVoice.fromId(voiceId).id)
+        return state
+    }
+
     override fun setReducedMotion(enabled: Boolean): ProgressSnapshot {
         state = state.copy(reducedMotion = enabled)
         return state
@@ -118,6 +128,7 @@ class InMemoryProgressStore(initial: ProgressSnapshot = ProgressSnapshot()) : Pr
         state = ProgressSnapshot(
             sound = state.sound,
             voice = state.voice,
+            voiceId = state.voiceId,
             reducedMotion = state.reducedMotion,
             highContrast = state.highContrast,
         )
@@ -169,6 +180,12 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         return next
     }
 
+    override fun setVoiceId(voiceId: String): ProgressSnapshot {
+        val next = snapshot().copy(voiceId = ChessieVoice.fromId(voiceId).id)
+        save(next)
+        return next
+    }
+
     override fun setReducedMotion(enabled: Boolean): ProgressSnapshot {
         val next = snapshot().copy(reducedMotion = enabled)
         save(next)
@@ -214,6 +231,7 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         val next = ProgressSnapshot(
             sound = current.sound,
             voice = current.voice,
+            voiceId = current.voiceId,
             reducedMotion = current.reducedMotion,
             highContrast = current.highContrast,
         )
@@ -236,7 +254,7 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             .put("completed", completed)
             .put("stars", snapshot.stars)
             .put("stickers", org.json.JSONArray(snapshot.stickers.toList()))
-            .put("settings", org.json.JSONObject().put("sound", snapshot.sound).put("voice", snapshot.voice))
+            .put("settings", org.json.JSONObject().put("sound", snapshot.sound).put("voice", snapshot.voice).put("voiceId", snapshot.voiceId))
             .put("lastPack", snapshot.lastPackId ?: "")
             .put("reducedMotion", snapshot.reducedMotion)
             .put("highContrast", snapshot.highContrast)
@@ -263,6 +281,7 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
         val settings = root.optJSONObject("settings")
         val sound = settings?.optBoolean("sound", true) ?: true
         val voice = settings?.optBoolean("voice", true) ?: true
+        val voiceId = ChessieVoice.fromId(settings?.optString("voiceId")).id
         val reducedMotion = root.optBoolean("reducedMotion", false)
         val highContrast = root.optBoolean("highContrast", false)
         val streak = root.optInt("streak", 0)
@@ -305,6 +324,7 @@ class SharedPrefsProgressStore(context: android.content.Context) : ProgressStore
             stars = completed.values.sum(),
             sound = sound,
             voice = voice,
+            voiceId = voiceId,
             reducedMotion = reducedMotion,
             highContrast = highContrast,
             lastPackId = lastPack,

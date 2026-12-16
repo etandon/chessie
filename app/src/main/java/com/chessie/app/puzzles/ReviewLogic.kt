@@ -182,7 +182,9 @@ fun buildReviewLine(puzzle: Puzzle, lastMove: Pair<Square, Square>?): ReviewLine
             if (bundled.isEmpty()) {
                 fallback
             } else {
-                val spoken = if (bundled.contains("no way out", ignoreCase = true)) {
+                val spoken = if (bundled.contains("no way out", ignoreCase = true) ||
+                    bundled.contains("no escape", ignoreCase = true)
+                ) {
                     bundled
                 } else {
                     "$bundled No way out!"

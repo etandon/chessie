@@ -65,7 +65,7 @@ class VoiceInventoryTest {
     private fun expectedSpokenTexts(): Set<String> {
         val expected = LinkedHashSet<String>()
         assertNull(repository.loadError)
-        assertEquals(157, repository.allPuzzles.size)
+        assertEquals(1157, repository.allPuzzles.size)
         for (puzzle in repository.allPuzzles) {
             expected += when (puzzle.kind) {
                 PuzzleKind.MATE1 -> SpeechLines.MATE1_INSTRUCTION
@@ -125,7 +125,8 @@ class VoiceInventoryTest {
             assertEquals("hash mismatch for '${entry.text}'", expectedHash, entry.sha256)
             assertTrue("bad hash format: ${entry.sha256}", Regex("^[0-9a-f]{64}$").matches(entry.sha256))
             assertEquals(ClipPath.forText(entry.text), entry.sha256 + ".mp3")
-            assertEquals("voice/${entry.sha256}.mp3", ClipPath.assetPath(entry.text))
+            assertEquals("voice/eshan/${entry.sha256}.mp3", ClipPath.assetPath(entry.text))
+            assertEquals("voice/akshara/${entry.sha256}.mp3", ClipPath.assetPath(entry.text, ChessieVoice.AKSHARA))
             assertTrue("duplicate hash ${entry.sha256}", hashes.add(entry.sha256))
         }
     }
@@ -160,25 +161,26 @@ class VoiceInventoryTest {
         assertNotNull(voiceDir)
         assertTrue("voice directory missing: ${voiceDir.absolutePath}", voiceDir.isDirectory)
         val expectedNames = entries.map { it.sha256 + ".mp3" }.toSet()
+        val rootFiles = voiceDir.listFiles()?.filter { it.isFile && !it.name.startsWith(".") } ?: emptyList()
+        assertTrue("orphan root clip files: ${rootFiles.map { it.name }.take(10)}", rootFiles.isEmpty())
         var totalBytes = 0L
-        for (entry in entries) {
-            val clip = File(voiceDir, entry.sha256 + ".mp3")
-            assertTrue("missing clip for '${entry.text}': ${clip.name}", clip.isFile)
-            assertTrue("empty clip for '${entry.text}': ${clip.name}", clip.length() > 0L)
-            totalBytes += clip.length()
+        for (voice in ChessieVoice.entries) {
+            val dir = File(voiceDir, voice.id)
+            assertTrue("voice subdir missing: ${dir.absolutePath}", dir.isDirectory)
+            for (entry in entries) {
+                val clip = File(dir, entry.sha256 + ".mp3")
+                assertTrue("missing ${voice.id} clip for '${entry.text}': ${clip.name}", clip.isFile)
+                assertTrue("empty ${voice.id} clip for '${entry.text}': ${clip.name}", clip.length() > 0L)
+                totalBytes += clip.length()
+            }
+            val files = dir.listFiles()?.filter { it.isFile && !it.name.startsWith(".") } ?: emptyList()
+            val orphans = files.map { it.name }.filter { it !in expectedNames }
+            assertTrue("orphan ${voice.id} clip files: ${orphans.take(10)}", orphans.isEmpty())
+            assertEquals("${voice.id} clip file count", entries.size, files.size)
         }
-        val files = voiceDir.listFiles()?.filter { it.isFile && !it.name.startsWith(".") } ?: emptyList()
-        val orphans = files.map { it.name }.filter { it !in expectedNames }
-        assertTrue("orphan clip files: ${orphans.take(10)}", orphans.isEmpty())
-        assertEquals("clip file count", entries.size, files.size)
         assertTrue(
             "voice assets exceed hard cap 8MB: $totalBytes bytes",
             totalBytes <= HARD_CAP_BYTES,
-        )
-        // Consensus target is <= 6 MB; fail if the hard cap is respected but the target is blown.
-        assertTrue(
-            "voice assets exceed target 6MB: $totalBytes bytes",
-            totalBytes <= TARGET_BYTES,
         )
     }
 

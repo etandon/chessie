@@ -29,7 +29,8 @@ class ClipPathTest {
         val regex = Regex("^[0-9a-f]{64}\\.mp3$")
         assertTrue("unexpected clip name: $file", regex.matches(file))
         assertEquals(ClipPath.sha256Hex("Let's play!") + ".mp3", file)
-        assertEquals("voice/$file", ClipPath.assetPath("Let's play!"))
+        assertEquals("voice/eshan/$file", ClipPath.assetPath("Let's play!"))
+        assertEquals("voice/akshara/$file", ClipPath.assetPath("Let's play!", ChessieVoice.AKSHARA))
     }
 
     @Test

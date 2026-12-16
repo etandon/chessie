@@ -55,6 +55,9 @@ class SpeechQueue {
     var enabled: Boolean = true
         private set
 
+    var voice: ChessieVoice = ChessieVoice.DEFAULT
+        private set
+
     var current: SpeechRequest? = null
         private set
 
@@ -96,10 +99,21 @@ class SpeechQueue {
         return listOf(commandFor(request))
     }
 
+    fun setVoice(next: ChessieVoice): List<SpeechCommand> {
+        if (voice == next) return emptyList()
+        voice = next
+        badHashes.clear()
+        if (closed) return emptyList()
+        epoch++
+        current = null
+        pending = null
+        return listOf(SpeechCommand.StopClip, SpeechCommand.StopTts)
+    }
+
     fun speak(text: String, flush: Boolean = true): List<SpeechCommand> {
         if (closed || !enabled || text.isBlank()) return emptyList()
         val hash = ClipPath.sha256Hex(text)
-        val clipPath = ClipPath.assetPath(text)
+        val clipPath = ClipPath.assetPath(text, voice)
         if (flush) {
             pending = null
             val commands = ArrayList<SpeechCommand>(3)

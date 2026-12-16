@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
+import com.chessie.app.audio.ChessieVoice
 import com.chessie.app.audio.SpeechLines
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.puzzles.PuzzlePack
@@ -58,6 +59,7 @@ fun SettingsScreen(
     audio: ChessieAudio,
     onSound: (Boolean) -> Unit,
     onVoice: (Boolean) -> Unit,
+    onVoiceId: (String) -> Unit = {},
     onMotion: (Boolean) -> Unit,
     onContrast: (Boolean) -> Unit,
     onReset: () -> Unit,
@@ -148,6 +150,41 @@ fun SettingsScreen(
             tag = "settings-voice",
             onChecked = onVoice,
         )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "Voice",
+                color = Cocoa,
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                modifier = Modifier.weight(1f),
+            )
+            for (option in ChessieVoice.entries) {
+                val selected = ChessieVoice.fromId(progress.voiceId) == option
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (selected) Grass else Sunny.copy(alpha = 0.22f))
+                        .clickable { onVoiceId(option.id) }
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
+                        .testTag("settings-voice-${option.id}"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        option.displayName,
+                        color = if (selected) Cream else Cocoa,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                    )
+                }
+            }
+        }
         SettingRow(
             title = "Calm motion",
             detail = "No bouncing, pulsing or confetti",

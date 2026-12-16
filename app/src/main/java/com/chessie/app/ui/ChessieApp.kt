@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chessie.app.audio.ChessieAudio
+import com.chessie.app.audio.ChessieVoice
 import com.chessie.app.audio.SpeechLines
 import com.chessie.app.data.ProgressSnapshot
 import com.chessie.app.data.SharedPrefsProgressStore
@@ -137,6 +138,7 @@ fun ChessieApp() {
     SideEffect {
         audio.soundEnabled = progress.sound
         audio.voiceEnabled = progress.voice
+        audio.voice = ChessieVoice.fromId(progress.voiceId)
     }
 
     fun displayPack(packId: String): PuzzlePack? {
@@ -377,6 +379,11 @@ fun ChessieApp() {
                     audio = audio,
                     onSound = { progress = progressStore.setSound(it) },
                     onVoice = { progress = progressStore.setVoice(it) },
+                    onVoiceId = {
+                        progress = progressStore.setVoiceId(it)
+                        audio.voice = ChessieVoice.fromId(it)
+                        audio.speak(SpeechLines.GREETING, flush = true)
+                    },
                     onMotion = { progress = progressStore.setReducedMotion(it) },
                     onContrast = { progress = progressStore.setHighContrast(it) },
                     onReset = {

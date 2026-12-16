@@ -52,6 +52,14 @@ class ChessieAudio(context: Context) {
             execute(queue.setEnabled(value))
         }
 
+    var voice: ChessieVoice = ChessieVoice.DEFAULT
+        set(value) {
+            if (field == value) return
+            field = value
+            if (closed) return
+            execute(queue.setVoice(value))
+        }
+
     init {
         toneGenerator = runCatching {
             ToneGenerator(AudioManager.STREAM_MUSIC, 65)

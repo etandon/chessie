@@ -205,7 +205,7 @@ def build_inventory_texts() -> set[str]:
         if kind == "mate1":
             if not explanation:
                 texts.add("You solved it! Great job!")
-            elif "no way out" in explanation.lower():
+            elif "no way out" in explanation.lower() or "no escape" in explanation.lower():
                 texts.add(explanation)
             else:
                 texts.add(f"{explanation} No way out!")
